@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full tables and method</title>
+<meta name="description" content="Every table behind the QuantAscent study of unprofitable companies: the rules set before the run, the companies, the strategies, the scores against random portfolios with their 95% ranges, the seven groups of companies, the two-year periods, the 25 single metrics, and the data, costs and limitations.">
+<link rel="canonical" href="https://quantascent.github.io/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/appendix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuantAscent">
+<meta property="og:title" content="Full tables and method">
+<meta property="og:description" content="Every table behind the QuantAscent study of unprofitable companies: the rules set before the run, the companies, the strategies, the scores against random portfolios with their 95% ranges, the seven groups of companies, the two-year periods, the 25 single metrics, and the data, costs and limitations.">
+<meta property="og:url" content="https://quantascent.github.io/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/appendix/">
+<meta property="og:image" content="https://quantascent.github.io/assets/og-can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Full tables and method">
+<meta name="twitter:description" content="Every table behind the QuantAscent study of unprofitable companies: the rules set before the run, the companies, the strategies, the scores against random portfolios with their 95% ranges, the seven groups of companies, the two-year periods, the 25 single metrics, and the data, costs and limitations.">
+<meta name="twitter:image" content="https://quantascent.github.io/assets/og-can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --body:#c9d1d9;
+        --muted:#8b949e; --accent:#00d4aa; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--body); font-family:Inter, system-ui, -apple-system,
+       "Segoe UI", Roboto, sans-serif; font-size:18px; line-height:1.7; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:hover { color:#5ff0cf; }
+.wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+header.top { border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px;
+                   min-height:64px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+.brand { font-size:20px; font-weight:600; color:var(--accent); text-decoration:none; letter-spacing:-0.01em; }
+.brand b { color:#fff; font-weight:600; }
+nav { display:flex; flex-wrap:wrap; gap:4px 18px; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; }
+nav a:hover { color:var(--text); }
+main { padding:48px 0 32px; }
+.eyebrow { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+           font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; }
+h1 { color:#fff; font-size:38px; line-height:1.18; letter-spacing:-0.02em; margin:0 0 16px; font-weight:700; }
+.subtitle { color:var(--muted); font-size:20px; line-height:1.5; margin:0 0 22px; }
+.meta { color:var(--muted); font-size:15px; margin:0 0 34px; padding-bottom:26px; border-bottom:1px solid var(--line); }
+.meta a { color:var(--muted); }
+.meta a:hover { color:var(--accent); }
+article h2 { color:#fff; font-size:25px; line-height:1.3; margin:44px 0 12px; letter-spacing:-0.01em; }
+article p { margin:0 0 20px; }
+article ul, article ol { margin:0 0 22px; padding-left:24px; }
+article li { margin:0 0 8px; }
+article li p { margin:0; }
+article em { color:var(--muted); font-size:16px; }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:24px 26px; text-decoration:none; color:var(--body); margin:0 0 18px; }
+.card:hover { border-color:var(--accent); color:var(--body); }
+.card .eyebrow { margin-bottom:10px; }
+.card h2 { color:#fff; font-size:23px; line-height:1.3; margin:0 0 10px; }
+.card p { margin:0; color:var(--muted); font-size:17px; }
+.intro { font-size:19px; color:var(--body); margin:0 0 36px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; line-height:1.6; padding:28px 0 44px; }
+footer a { color:var(--muted); }
+footer .links { display:flex; flex-wrap:wrap; gap:6px 18px; }
+footer a:hover { color:var(--accent); }
+footer p { margin:0 0 10px; }
+@media (max-width:560px) {
+  body { font-size:17px; }
+  h1 { font-size:30px; }
+  .subtitle { font-size:18px; }
+  article h2 { font-size:22px; }
+  nav { gap:4px 14px; }
+}
+
+
+.wrap img { max-width: 100%; height: auto; display: block; margin: 1.4em auto; }
+article h3 { color:#fff; font-size:21px; margin:32px 0 10px; }
+article code { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+               font-size:0.92em; background:var(--panel); border:1px solid var(--line);
+               border-radius:5px; padding:1px 6px; color:var(--text); }
+article hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+article strong { color:#fff; }
+.katex { font-size:1.08em; }
+.katex-display { margin:14px 0 18px; overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+article li .katex-display { margin:10px 0 12px; }
+.draft-note { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent);
+              border-radius:8px; padding:14px 18px; color:var(--muted); font-size:16px; margin:0 0 30px; }
+.tbl { overflow-x:auto; margin:22px 0 26px; }
+article table { width:100%; border-collapse:separate; border-spacing:0; background:var(--panel);
+                border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15.5px;
+                font-variant-numeric:tabular-nums; line-height:1.4; }
+article th { text-align:left; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+             color:var(--accent); padding:12px 12px 10px; border-bottom:1px solid var(--line);
+             background:rgba(255,255,255,0.03); vertical-align:bottom; }
+article td { padding:10px 12px; border-top:1px solid rgba(48,54,61,0.55); color:var(--body); vertical-align:top; }
+article tr:first-child td { border-top:0; }
+article tbody tr:nth-child(even) td { background:rgba(255,255,255,0.025); }
+article td:first-child { color:var(--text); }
+.v { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11.5px; letter-spacing:0.05em;
+     font-weight:600; margin-left:5px; vertical-align:1px; white-space:nowrap; }
+.v-good { color:#0d1117; background:var(--accent); }
+.v-mid { color:var(--text); background:#2d333b; border:1px solid var(--line); }
+.v-bad { color:#fff; background:#b23b3b; }
+@media print {
+  html, body, .wrap, article, main { background:#fff !important; color:#111 !important; }
+  body { font-size:12.5pt; }
+  article p, article li, article td, article th, article blockquote { color:#111 !important; }
+  h1, article h2, article h3, article strong, article th { color:#000 !important; }
+  .eyebrow, a { color:#0a7a62 !important; }
+  header.top, footer { display:none; }
+  article code { background:#f3f3f3 !important; border-color:#ddd !important; color:#000 !important; }
+  .draft-note { background:#f7f7f7 !important; border-color:#ccc !important; color:#333 !important; }
+  article em { color:#444 !important; }
+  article table { border-color:#ccc !important; }
+  article td, article th { border-color:#ddd !important; }
+  .wrap img { border:1px solid #ddd; }
+  article table { background:#fff !important; border-color:#ccc !important; }
+  article th { color:#0a7a62 !important; background:#f3f3f3 !important; border-bottom-color:#ccc !important; }
+  article td { color:#111 !important; border-top-color:#e6e6e6 !important; }
+  article tbody tr:nth-child(even) td { background:#fafafa !important; }
+  .v-good { background:#0a7a62 !important; color:#fff !important; }
+  .v-mid { background:#eee !important; color:#333 !important; border-color:#ccc !important; }
+  .v-bad { background:#b23b3b !important; color:#fff !important; }
+}
+
+details { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 16px; margin:0 0 16px; }
+details summary { cursor:pointer; color:#fff; }
+details[open] summary { margin-bottom:10px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Full tables and method", "description": "Every table behind the QuantAscent study of unprofitable companies: the rules set before the run, the companies, the strategies, the scores against random portfolios with their 95% ranges, the seven groups of companies, the two-year periods, the 25 single metrics, and the data, costs and limitations.", "url": "https://quantascent.github.io/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/appendix/", "isPartOf": "https://quantascent.github.io/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/", "datePublished": "2026-12-20", "author": {"@type": "Person", "name": "Brandon Wilson"}, "publisher": {"@type": "Organization", "name": "QuantAscent Technologies LLC", "url": "https://quantascent.io", "logo": "https://quantascent.github.io/assets/apple-touch-icon.png", "sameAs": ["https://www.linkedin.com/company/quantascent", "https://www.crunchbase.com/organization/quantascent", "https://www.youtube.com/@QuantAscent", "https://github.com/quantascent", "https://quantascent.substack.com"]}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><b>Quant</b>Ascent</a>
+<nav><a href="https://quantascent.io">Website</a><a href="https://docs.quantascent.io">Docs</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">QuantAscent &middot; Study data</p>
+<h1>Full tables and method</h1>
+<p class="meta">Published with <a href="/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/">Can a rules-based stock strategy pick the winners among unprofitable companies? I tested 7,422 strategies to find out.</a> &middot; Brandon Wilson &middot; December 20, 2026</p>
+<article>
+<p>This page holds the full results and the method behind the article <a href="/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/">Can a rules-based stock strategy pick the winners among unprofitable companies? I tested 7,422 strategies to find out.</a> Every number is an aggregate across many backtested strategies or across baskets built by a fixed rule. No stock is named, no single strategy is a recommendation, and every return is before trading costs and taxes.</p>
+<p><strong>How to read the tables.</strong> A <strong>score</strong> is how many of 100 random portfolios a strategy beat (section 4). The numbers in brackets are the <strong>95% range</strong>. The rules written before the test turn each result into one word:</p>
+<ul>
+<li>For a score: <strong>met</strong> (60 or more, with the whole range above 50), <strong>harmful</strong> (40 or less, with the whole range below 50), otherwise <strong>not met</strong>.</li>
+<li>For a share of strategies ahead of a benchmark: <strong>ahead</strong> (60% or more, with the whole range above 50%), <strong>behind</strong> (40% or less, with the whole range below 50%), otherwise <strong>tie</strong>.</li>
+<li>For a difference between two groups of strategies: <strong>detected</strong> (5 points or more, with the whole range on one side of zero), otherwise <strong>not detected</strong>.</li>
+</ul>
+<p>The study's written rules (its scorecard) use the words EDGE, HARM and NOT DETECTED for scores; BEATS, TRAILS and TIES for benchmarks; FOUND and AVOIDED for the single-metric questions in section 7; and PERSISTS for a result that held in three of the four two-year periods. This page writes them in plain words.</p>
+<h2 id="the-articles-terms-and-method-in-full">The article's terms and method, in full</h2>
+<p>The article gives one line for each term and step. The full versions are below; click a heading to open it.</p>
+<details style="font-size: 0.92em">
+<summary><strong>Terms</strong></summary>
+<ul>
+<li><strong>Unprofitable companies.</strong> US companies whose net income averaged zero or less over their last five years of quarterly statements, that had filed a statement in the last 135 days, and that were worth more than $100 million and less than $10 billion on the stock market. There were 1,016 a quarter on average. I removed about 3% of their quarterly records where the data vendor's numbers were broken.</li>
+<li><strong>Strategy.</strong> One set of settings in the app's strategy builder, backtested once, which means simulated on past prices and statements. Each quarter it scores every company on metrics from its statements and prices, buys the highest-scoring companies in equal amounts, and holds them until the next quarter. The metrics are sorted into groups, such as margins, debt ratios, growth rates, valuation and recent price change.</li>
+<li><strong>Factor.</strong> One of the app's seven ways to score companies, such as Momentum or Value (the app's builder lists them as templates); each blends three to six metric groups. A strategy uses one factor or a blend of up to six.</li>
+<li><strong>The statistical test.</strong> The part of the builder that chooses which metric stands for each metric group. Every quarter or about every two years (a setting), using only data from before that date, it checks which metrics in a group ranked companies by their later returns in the expected direction, and uses the strongest one that passes. If too few groups have a metric that passes, the strategy holds cash that quarter. Without the test, each group gets one metric chosen at random.</li>
+<li><strong>Random portfolio.</strong> Each quarter, companies drawn at random from the same unprofitable companies, as many as the strategy held that quarter, held in equal amounts and redrawn the next quarter. Each strategy was compared with 500 of them.</li>
+<li><strong>Score.</strong> How many of 100 random portfolios a strategy beat on ten-year annual return. A random portfolio scores 50 on average.</li>
+<li><strong>95% range and the threshold.</strong> To see how much a result depends on this particular decade, I rebuilt the ten years 1,000 times from randomly chosen four-quarter blocks of it and rescored every strategy each time. The 95% range holds the middle 95% of those results. A score met the threshold when it was 60 or more and its whole 95% range was above 50.</li>
+<li><strong>Annual return</strong> is the compound annual growth rate over the ten years. <strong>Worst fall</strong> is the largest drop from a previous high.</li>
+<li><strong>Benchmarks</strong>, over the same quarters: the average unprofitable company (all of them held in equal amounts), 4.2% a year; the equal-weight S&amp;P 500 fund (RSP), 11.3%; and the S&amp;P 500 fund (SPY), 15.0%.</li>
+</ul>
+</details>
+<details style="font-size: 0.92em">
+<summary><strong>Method</strong></summary>
+<ol>
+<li><strong>The companies.</strong> At each of 41 quarterly rebalances from August 2016 to July 2026, I listed the unprofitable companies, using only filings and prices that were public on that date.</li>
+<li><strong>Strategies with the statistical test.</strong> I drew 500 sets of builder settings at random: one to six factors, 5 to 15 holdings (median 10), and random choices for the test's own settings. Each set was backtested once.</li>
+<li><strong>Strategies without the statistical test.</strong> 497 more sets drawn the same way, with each group's metric chosen at random. This shows what the metrics do on their own.</li>
+<li><strong>The app's factors on default settings.</strong> I also tested the app's 7 factors and their 57 blends (64 in all) on its default settings, each holding exactly 10 companies; their results are in the tables below.</li>
+<li><strong>Scoring.</strong> I measured each strategy's annual return and worst fall and scored it against its own 500 random portfolios. Sets drawn the same way, and the same 64 default-settings strategies, ran in six other groups of companies (three size bands, all sizes above $300 million, and minimum share prices of $1 and $5): 7,422 strategies in all.</li>
+<li><strong>One metric at a time.</strong> I took 25 metrics, 23 of them pointed in the direction textbooks say they work and 2 in a direction learned from earlier data; three were named in advance as the main ones: cash runway (quarters of cash at the current rate of loss), new shares issued over the year, and company size. Each quarter each metric ranked the companies, and I held the top fifth, up to about 200. Three questions: did more of them double within a year than all unprofitable companies (10.0%), were more of them up a year later (46.3%), and was the top fifth worth holding, meaning the low end of its 95% range of annual return was above 4.8%. I also held each metric's ten best-ranked companies.</li>
+<li><strong>Rules first.</strong> The definitions, thresholds and decision rules were committed in writing on October 22, 2026, before the first run. In December I re-ran the study on the corrected data and code the app now ships with; every number here is from that run.</li>
+</ol>
+</details>
+<h2 id="1-the-rules-and-when-they-were-set">1. The rules and when they were set</h2>
+<p>The definitions, thresholds, decision rules and the three main single metrics were written down and committed on October 22, 2026, before the first run, and were not changed after any results came in. The study ran that day, again on November 7 on corrected data, and a final time in December on the data and code the app ships with, with the same thresholds, random seeds and groups of companies. Every number on this page is from the December run.</p>
+<p>The data changed between the runs. In October's data, about a quarter of the statement rows and all of the ratio rows were dated 45 days after the quarter ended, whatever day the company actually filed, so where a company filed later than that, a backtest could have used a report before it was public; rows are now dated by the SEC's filing record where they can be matched to it, and otherwise 90 days after the quarter ended. Closed-end funds that the vendor labels as asset managers were removed, and share counts, foreign filers' currencies, and the matching of statements from the same quarter were corrected.</p>
+<p>What changed in December, compared with the two earlier runs:</p>
+<ul>
+<li>The strategies without the statistical test no longer met the threshold on return (score 92.6, range down to 46.8) or on return per unit of risk (96.4, range down to 49.2); they had met both in October and November. They still met it on worst fall and volatility.</li>
+<li>The shipped settings did not meet the threshold on worst fall (90.9, range down to 42.0), and their share ahead of the average unprofitable company is a tie (95%, range down to 42%).</li>
+<li>Holding the ten companies that issued the fewest new shares was harmful at all three minimum share prices.</li>
+<li>Of the 20 single metrics beyond the main three (section 7), 2 found more companies that doubled and 1 found more that were up a year later; in the October run the counts were 3 and 3.</li>
+</ul>
+<p>The main answer did not change in any run: the strategies with the statistical test met the threshold on return, worst fall and return per unit of risk, and no single metric was worth holding.</p>
+<h2 id="2-the-companies">2. The companies</h2>
+<p><strong>Definition.</strong> At each quarterly rebalance, a company was included when all of these held:</p>
+<ul>
+<li>its net income averaged zero or less over the 20 quarterly statements the strategy builder looks back on (five years);</li>
+<li>it had filed a statement in the last 135 days, the builder's own rule;</li>
+<li>its market value was above $100 million and below $10 billion, so the test stayed on small and mid-sized companies and not on large companies having a bad year.</li>
+</ul>
+<p>There was no minimum share price in the main group, because the app ships without one. Minimum prices of $1 and $5 were run as separate groups; they read the price the stock actually traded at on each date, not a price adjusted for later splits.</p>
+<p><strong>Broken data removed.</strong> About 3% of these companies' quarterly rows (1,213 rows) were removed before anything was measured: companies whose price history had been adjusted for later reverse splits without the share count being adjusted, so their market values were wrong; rows where the vendor had no as-traded price; and a few dozen returns that were vendor errors. Those rows were mostly losers: 28% of them were up the next quarter, against 47% of the rest. So the companies as tested read a little better than the raw data, and every strategy and every random portfolio used the same cleaned list.</p>
+<p><strong>Table A1. How many companies, and how often they doubled or rose.</strong> Averages over the scored quarters; "doubled" and "up" are measured one year after each rebalance, on the quarters with a full year after them.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Minimum share price</th>
+<th>Size band</th>
+<th>Companies a quarter</th>
+<th>Doubled within a year</th>
+<th>Up a year later</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>$100M to $300M</td>
+<td>313</td>
+<td>12.0%</td>
+<td>43.7%</td>
+</tr>
+<tr>
+<td>None</td>
+<td>$300M to $2B</td>
+<td>483</td>
+<td>10.1%</td>
+<td>46.7%</td>
+</tr>
+<tr>
+<td>None</td>
+<td>$2B to $10B</td>
+<td>220</td>
+<td>6.7%</td>
+<td>49.5%</td>
+</tr>
+<tr>
+<td>None</td>
+<td>$300M to $10B</td>
+<td>703</td>
+<td>9.1%</td>
+<td>47.6%</td>
+</tr>
+<tr>
+<td>None</td>
+<td>All, $100M to $10B</td>
+<td>1,016</td>
+<td>10.0%</td>
+<td>46.3%</td>
+</tr>
+<tr>
+<td>$1</td>
+<td>All</td>
+<td>992</td>
+<td>9.7%</td>
+<td>46.3%</td>
+</tr>
+<tr>
+<td>$5</td>
+<td>All</td>
+<td>720</td>
+<td>8.4%</td>
+<td>47.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table A2. Unprofitable against profitable companies of the same size range</strong> (one-year returns of single companies, August 2016 on, each return capped at +400%).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Unprofitable</th>
+<th>Profitable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up a year later</td>
+<td>46.3%</td>
+<td>57.7%</td>
+</tr>
+<tr>
+<td>Doubled within a year</td>
+<td>10.0%</td>
+<td>4.1%</td>
+</tr>
+<tr>
+<td>Fell by half or more</td>
+<td>18.0%</td>
+<td>4.3%</td>
+</tr>
+<tr>
+<td>Average gain when up</td>
+<td>+74.8%</td>
+<td>+38.1%</td>
+</tr>
+<tr>
+<td>Average loss when down</td>
+<td>-39.1%</td>
+<td>-23.2%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-the-strategies">3. The strategies</h2>
+<p><strong>The strategy builder.</strong> The app's library of metrics is sorted into groups, such as margins, cash flow yields, valuation multiples, debt ratios, growth rates and recent price change, and each metric has the direction textbooks say it works in. A factor is one of the app's seven ways to score companies (Momentum, Growth, Quality, Value, Financial Strength, Defensive and Equal Weighting; the app's builder lists them as templates), each a set of three to six metric groups with weights; a strategy uses one factor or a blend of up to six (Equal Weighting is used only on its own), and a number of companies to hold. Each quarter it scores every company, holds the highest-scoring ones in equal amounts for one quarter, and repeats.</p>
+<p><strong>The statistical test.</strong> In the builder's adaptive mode, a statistical test chooses which metric stands for each metric group, and re-chooses it on a schedule, using only data from before each date. A metric qualifies when its average rank correlation with companies' next-quarter returns, over the dates in the training window, reaches a minimum strength (in the app, the "signal floor" setting); under the strict stability setting, each half of the window must reach it on its own. The strongest qualifying metric is used. If too few groups have a qualifying metric, the strategy holds cash that quarter. The universe floor, when on, lets the test remove the weaker half of the companies before scoring.</p>
+<p><strong>Three sets of strategies in each group of companies:</strong></p>
+<ol>
+<li><strong>With the statistical test, settings chosen at random</strong> (500 in the main group). The settings were drawn from: one to six factors (each of the 7 on its own, or blends of the 6 that can be blended), 5 to 15 holdings, a training window of all available history or the trailing 12, 16, 20 or 24 quarters, re-choosing every quarter or about every two years, standard or strict stability, a minimum strength of 0.01, 0.02 or 0.03, and the universe floor on or off.</li>
+<li><strong>Without the statistical test</strong> (497 in the main group). The same sampler with its own random seed; each group's metric chosen at random from the group, in its textbook direction, with no floor, and the universe floor off. Draws with identical settings were merged, here and in the set above, which is why some groups have slightly fewer than 500. This is the only code in the study that the app does not run.</li>
+<li><strong>Shipped settings</strong> (64 in each group): the 7 factors on their own and the 57 blends of two to six of the 6 factors that can be blended, each once, on the Build tab's default settings (all available history, re-choosing every quarter, standard stability, minimum strength 0.02, universe floor on), holding 10 companies.</li>
+</ol>
+<p>The strategies with randomly chosen settings held 5 to 15 companies (median 10); the shipped settings held exactly 10. The final run made 7,422 backtests across the seven groups, in 1 hour 37 minutes on six worker processes, with no errors; 6 backtests were refused on the full ten years because too few companies passed the engine's own filters.</p>
+<p><strong>Why settings were drawn at random.</strong> I chose the metrics in the app, and their directions, during the same years the study scores. The directions are the textbook ones, so there was little to fit, but it is still a bias in the strategies' favor that cannot be removed. Drawing every setting at random instead of choosing them, and showing the strategies without the test, shows how much of the result rests on the metrics alone.</p>
+<h2 id="4-random-portfolios-scores-and-ranges">4. Random portfolios, scores and ranges</h2>
+<p><strong>Random portfolios.</strong> For each strategy, 500 random portfolios were drawn from the same companies. Each quarter, each random portfolio held as many companies as the strategy held that quarter, chosen at random and held in equal amounts, and was redrawn the next quarter. The random seed (7) and the drawing method are the ones the app uses for its own comparison with random portfolios.</p>
+<p><strong>Returns.</strong> A company's return for a quarter is its return to the next rebalance, capped at +100%, the engine's convention. A strategy's annual return, worst fall, volatility and return per unit of risk (Sharpe ratio, annualized, with the risk-free rate at zero) are computed on the quarters it held stocks. The comparisons with the benchmarks count any quarter in cash as a 0% return.</p>
+<p><strong>Score.</strong> The share of the strategy's 500 random portfolios it beat, times 100. For worst fall and volatility, beating means a smaller fall or lower volatility. A random portfolio scores 50 on average, and random portfolios' scores spread evenly from 0 to 100.</p>
+<p><strong>95% range.</strong> The 41 quarters were resampled 1,000 times in four-quarter blocks (a circular block bootstrap, seed 20261016), and every strategy and its random portfolios were rescored on each resampled decade. The same resampled decades were used for every set of strategies in a group. The range is the middle 95% of the median score across the 1,000 resamples.</p>
+<p><strong>Benchmarks</strong>, over the same 41 quarters: the average unprofitable company (every company in the group, held in equal amounts, rebalanced quarterly), 4.2% a year in the main group; RSP, the equal-weight S&amp;P 500 fund, 11.3%; SPY, the S&amp;P 500 fund, 15.0%.</p>
+<h2 id="5-the-strategies-on-the-main-group">5. The strategies on the main group</h2>
+<p>All sizes from $100 million to $10 billion, no minimum share price, August 2016 to July 2026.</p>
+<p><strong>Table A3. Scores against random portfolios</strong> [95% range] and result.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Strategies</th>
+<th>Number</th>
+<th>Annual return</th>
+<th>Worst fall</th>
+<th>Volatility</th>
+<th>Return per unit of risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without the statistical test</td>
+<td>497</td>
+<td>92.6 [46.8, 97.2] not met</td>
+<td>88.6 [52.4, 99.6] met</td>
+<td>99.8 [86.8, 99.8] met</td>
+<td>96.4 [49.2, 99.2] not met</td>
+</tr>
+<tr>
+<td>With the test, random settings</td>
+<td>500</td>
+<td>97.2 [71.8, 98.2] met</td>
+<td>98.5 [85.6, 99.8] met</td>
+<td>100.0 [93.3, 100.0] met</td>
+<td>99.4 [81.3, 99.6] met</td>
+</tr>
+<tr>
+<td>With the test, shipped settings</td>
+<td>64</td>
+<td>96.0 [52.1, 99.4] met</td>
+<td>90.9 [42.0, 100.0] not met</td>
+<td>99.0 [75.7, 100.0] met</td>
+<td>98.8 [54.9, 100.0] met</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table A4. The median strategy's values.</strong> Turnover is the share of holdings replaced at each quarterly rebalance.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Strategies</th>
+<th>Annual return</th>
+<th>Worst fall</th>
+<th>Volatility</th>
+<th>Return per unit of risk</th>
+<th>Turnover</th>
+<th>Holdings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without the statistical test</td>
+<td>11.5%</td>
+<td>-44.8%</td>
+<td>25.6%</td>
+<td>0.56</td>
+<td>82%</td>
+<td>10</td>
+</tr>
+<tr>
+<td>With the test, random settings</td>
+<td>14.6%</td>
+<td>-32.5%</td>
+<td>24.6%</td>
+<td>0.68</td>
+<td>66%</td>
+<td>10</td>
+</tr>
+<tr>
+<td>With the test, shipped settings</td>
+<td>13.5%</td>
+<td>-42.9%</td>
+<td>25.9%</td>
+<td>0.63</td>
+<td>60%</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table A5. Differences between the sets</strong> (score points, on the same resampled decades).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Annual return</th>
+<th>Worst fall</th>
+<th>Return per unit of risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>With the test minus without</td>
+<td>+4.6 [-2.1, +28.4] not detected</td>
+<td>+9.9 [-0.2, +36.0] not detected</td>
+<td>+3.0 [-0.7, +33.6] not detected</td>
+</tr>
+<tr>
+<td>Shipped settings minus random settings</td>
+<td>-1.2 [-23.8, +4.5] not detected</td>
+<td>-7.6 [-43.5, +0.6] not detected</td>
+<td>-0.6 [-26.9, +2.2] not detected</td>
+</tr>
+</tbody>
+</table></div>
+<p>A score is a percentile, so when both sets score above 90 the range on their difference is wide, and the 5-point rule cannot be met from there. That is why the article compares the distributions of returns and worst falls (Tables A4 and A6), which have no such upper limit.</p>
+<p><strong>Table A6. Strategies that did badly</strong>, as a share of each set.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Strategies</th>
+<th>Scored below 50 on return</th>
+<th>Made under 5% a year</th>
+<th>Lost money over ten years</th>
+<th>Worst fall 40% or more</th>
+<th>Worst fall 50% or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without the statistical test</td>
+<td>10.9%</td>
+<td>19.9%</td>
+<td>4.4%</td>
+<td>67.2%</td>
+<td>30.2%</td>
+</tr>
+<tr>
+<td>With the test, random settings</td>
+<td>4.0%</td>
+<td>7.4%</td>
+<td>1.8%</td>
+<td>28.6%</td>
+<td>10.4%</td>
+</tr>
+<tr>
+<td>With the test, shipped settings</td>
+<td>3.1%</td>
+<td>4.7%</td>
+<td>1.6%</td>
+<td>64.1%</td>
+<td>32.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the test, the worst 5% of the strategies with random settings made below 3.9% a year, against below 0.2% without it, and the best 5% made above 23.6%, against above 17.8%.</p>
+<p><strong>Table A7. Against the benchmarks.</strong> Share of strategies with a higher ten-year annual return than the benchmark [95% range], quarters in cash counted at 0%. The last column holds each strategy's picks in proportion to their market value each quarter, the arithmetic of the app's Amount per stock setting at 100% toward larger companies; it was set as a side calculation before the run and has no result word.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Strategies</th>
+<th>Ahead of the average unprofitable company (4.2%)</th>
+<th>Ahead of RSP (11.3%)</th>
+<th>Ahead of SPY (15.0%)</th>
+<th>Same picks weighted by size: median return</th>
+<th>Weighted by size, ahead of SPY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without the statistical test</td>
+<td>82% [33%, 93%] tie</td>
+<td>52% [6%, 80%] tie</td>
+<td>20% [1%, 72%] tie</td>
+<td>11.0%</td>
+<td>29% [8%, 61%]</td>
+</tr>
+<tr>
+<td>With the test, random settings</td>
+<td>94% [68%, 97%] ahead</td>
+<td>71% [27%, 86%] tie</td>
+<td>45% [10%, 79%] tie</td>
+<td>10.5%</td>
+<td>18% [7%, 58%]</td>
+</tr>
+<tr>
+<td>With the test, shipped settings</td>
+<td>95% [42%, 98%] tie</td>
+<td>69% [14%, 94%] tie</td>
+<td>39% [3%, 91%] tie</td>
+<td>7.6%</td>
+<td>9% [3%, 52%]</td>
+</tr>
+</tbody>
+</table></div>
+<p>With quarters in cash counted at 0%, the median strategy with the test and random settings made 14.4% a year in equal amounts and 10.5% weighted by size. With 1 point a year taken off every one of those strategies for trading costs, 37% still finished ahead of SPY. The ranges on the benchmark shares are wide because the resampled decades that repeat the worst quarters for these companies put far fewer strategies ahead; 71% ahead of RSP is what happened in the decade that occurred.</p>
+<p><strong>Table A8. Strategies with the test and random settings, grouped by settings.</strong> A blend combines several factors.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Strategies</th>
+<th>Median return score</th>
+<th>Median annual return</th>
+<th>Median worst fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One factor</td>
+<td>69</td>
+<td>85</td>
+<td>11.0%</td>
+<td>-38%</td>
+</tr>
+<tr>
+<td>Two factors</td>
+<td>90</td>
+<td>92</td>
+<td>11.0%</td>
+<td>-39%</td>
+</tr>
+<tr>
+<td>Three to six factors</td>
+<td>341</td>
+<td>98</td>
+<td>15.8%</td>
+<td>-30%</td>
+</tr>
+<tr>
+<td>5 to 7 holdings</td>
+<td>143</td>
+<td>95</td>
+<td>15.7%</td>
+<td>-35%</td>
+</tr>
+<tr>
+<td>8 to 11 holdings</td>
+<td>178</td>
+<td>97</td>
+<td>14.6%</td>
+<td>-33%</td>
+</tr>
+<tr>
+<td>12 to 15 holdings</td>
+<td>179</td>
+<td>98</td>
+<td>14.4%</td>
+<td>-29%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 8 strategies that scored on value metrics alone made 2.8% a year at the median.</p>
+<h2 id="6-size-bands-minimum-prices-and-time-periods">6. Size bands, minimum prices and time periods</h2>
+<p><strong>Table A9. The seven groups of companies: return scores</strong> [95% range] for each set.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Without the test</th>
+<th>With the test, random settings</th>
+<th>Shipped settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All sizes, no minimum price</td>
+<td>92.6 [46.8, 97.2] not met</td>
+<td>97.2 [71.8, 98.2] met</td>
+<td>96.0 [52.1, 99.4] met</td>
+</tr>
+<tr>
+<td>$100M to $300M</td>
+<td>96.8 [71.0, 98.8] met</td>
+<td>99.2 [76.6, 99.8] met</td>
+<td>100.0 [84.2, 100.0] met</td>
+</tr>
+<tr>
+<td>$300M to $2B</td>
+<td>86.0 [32.0, 97.8] not met</td>
+<td>90.0 [50.4, 96.6] met</td>
+<td>88.4 [35.7, 97.8] not met</td>
+</tr>
+<tr>
+<td>$2B to $10B</td>
+<td>73.7 [36.0, 90.2] not met</td>
+<td>79.2 [51.9, 87.0] met</td>
+<td>77.6 [42.6, 92.0] not met</td>
+</tr>
+<tr>
+<td>$300M to $10B</td>
+<td>89.2 [48.6, 96.8] not met</td>
+<td>90.6 [61.0, 95.2] met</td>
+<td>87.0 [33.6, 97.1] not met</td>
+</tr>
+<tr>
+<td>All sizes, $1 minimum</td>
+<td>81.1 [35.6, 95.4] not met</td>
+<td>96.9 [71.3, 98.3] met</td>
+<td>95.6 [50.5, 99.4] met</td>
+</tr>
+<tr>
+<td>All sizes, $5 minimum</td>
+<td>94.4 [57.2, 98.2] met</td>
+<td>94.4 [67.6, 97.0] met</td>
+<td>89.5 [35.0, 98.6] not met</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table A10. The seven groups: strategies with the test and random settings.</strong> Worst-fall and risk-adjusted scores, the median annual return, and the average company in the group.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Strategies</th>
+<th>Worst fall</th>
+<th>Return per unit of risk</th>
+<th>Median annual return</th>
+<th>Average company</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All sizes, no minimum price</td>
+<td>500</td>
+<td>98.5 [85.6, 99.8] met</td>
+<td>99.4 [81.3, 99.6] met</td>
+<td>14.6%</td>
+<td>4.2%</td>
+</tr>
+<tr>
+<td>$100M to $300M</td>
+<td>498</td>
+<td>98.5 [77.0, 100.0] met</td>
+<td>99.8 [81.0, 100.0] met</td>
+<td>15.9%</td>
+<td>0.6%</td>
+</tr>
+<tr>
+<td>$300M to $2B</td>
+<td>497</td>
+<td>90.0 [56.4, 98.8] met</td>
+<td>93.8 [52.0, 98.3] met</td>
+<td>11.2%</td>
+<td>4.7%</td>
+</tr>
+<tr>
+<td>$2B to $10B</td>
+<td>497</td>
+<td>70.0 [53.4, 95.2] met</td>
+<td>87.2 [57.1, 93.4] met</td>
+<td>10.1%</td>
+<td>6.9%</td>
+</tr>
+<tr>
+<td>$300M to $10B</td>
+<td>496</td>
+<td>94.4 [78.5, 99.0] met</td>
+<td>95.7 [68.6, 98.0] met</td>
+<td>12.1%</td>
+<td>5.5%</td>
+</tr>
+<tr>
+<td>All sizes, $1 minimum</td>
+<td>496</td>
+<td>98.0 [83.2, 99.6] met</td>
+<td>99.0 [79.7, 99.4] met</td>
+<td>14.6%</td>
+<td>4.1%</td>
+</tr>
+<tr>
+<td>All sizes, $5 minimum</td>
+<td>497</td>
+<td>95.4 [76.6, 99.4] met</td>
+<td>97.8 [74.6, 99.2] met</td>
+<td>13.4%</td>
+<td>5.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The minimum prices changed little, as expected once every company is worth at least $100 million. The smallest companies are the hardest to buy in large amounts.</p>
+<p><strong>Table A11. The four two-year periods, main group, strategies with the test and random settings.</strong> Each period is scored against random portfolios from the same quarters. The dates are the first and last rebalance in each period.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Return</th>
+<th>Worst fall</th>
+<th>Return per unit of risk</th>
+<th>Median annual return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aug 2018 to May 2020</td>
+<td>52.5 [38.2, 69.8] not met</td>
+<td>68.6 [48.0, 86.3] not met</td>
+<td>46.5 [32.3, 64.4] not met</td>
+<td>-4.9%</td>
+</tr>
+<tr>
+<td>Aug 2020 to May 2022</td>
+<td>92.1 [65.8, 97.2] met</td>
+<td>97.4 [76.8, 99.0] met</td>
+<td>95.0 [76.8, 97.4] met</td>
+<td>16.3%</td>
+</tr>
+<tr>
+<td>Jul 2022 to Apr 2024</td>
+<td>85.2 [64.7, 90.7] met</td>
+<td>95.7 [76.4, 98.4] met</td>
+<td>94.0 [72.7, 96.4] met</td>
+<td>17.0%</td>
+</tr>
+<tr>
+<td>Jul 2024 to Jul 2026</td>
+<td>81.8 [48.7, 90.6] not met</td>
+<td>89.4 [77.8, 91.4] met</td>
+<td>90.8 [60.4, 94.6] met</td>
+<td>20.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eight of the twelve met the threshold. In the first period the median strategy lost 4.9% a year and the random portfolios did about as badly, so there was little to separate. The other sets, by period: without the test, return 22.6 (harmful), 91.4 (met), 66.6 (not met), 85.2 (met); shipped settings, return 15.8 (not met), 98.6 (met), 85.3 (met), 78.6 (not met). On return, the strategies with the test and random settings met the threshold in 2 of the 4 periods in the main group, 3 of 4 for the smallest companies and at the $1 and $5 minimums, 2 of 4 for $300 million to $2 billion, and 1 of 4 for $2 billion to $10 billion and for $300 million to $10 billion.</p>
+<h2 id="7-one-metric-at-a-time">7. One metric at a time</h2>
+<p><strong>The 25 metrics.</strong> Twenty-three metrics from the library with a direction stated in advance: cash runway (quarters of cash at the current rate of loss, most first), new shares issued over the year (fewest first), company size (largest first), average net income, average operating cash flow, net debt, buyback yield, total shareholder yield, stock compensation to revenue, the Piotroski score, accruals, the Altman Z-score, debt to assets, current ratio, quick ratio, interest coverage, asset growth, revenue growth, revenue acceleration, and the growth of gross, operating and net margins and of operating cash flow. Two more, R&amp;D to revenue and capital spending to revenue, had no textbook direction; their direction was learned on earlier data and applied to the next two-year period.</p>
+<p><strong>The rule.</strong> Each quarter, each metric ranked the companies and the top fifth (up to about 200; fewer for metrics some companies lack, such as cash runway, 107 on average) was held in equal amounts. Three questions, each with a 95% range:</p>
+<ol>
+<li><strong>More doubled?</strong> Did more of the top fifth double within a year than all unprofitable companies (10.0%)? Yes when the whole range of the difference is above zero.</li>
+<li><strong>More up a year later?</strong> Were more of the top fifth up a year later than all unprofitable companies (46.3%)? Yes when the whole range is above zero.</li>
+<li><strong>Worth holding?</strong> Was the low end of the top fifth's range of annual return above 4.8% (owning every unprofitable company) or above 11.1% (owning every profitable company)? Both thresholds come from my first look at these companies, before the first run.</li>
+</ol>
+<p>Cash runway, new shares issued and company size were named in advance as the main metrics, with company size as the reference any statement metric had to beat. The other 20 were exploration, with a written rule for a broad claim: more than 3 of the 20 had to answer yes on the main group, and in at least three of the four two-year periods. With 20 tries at the 5% level, 3 or more answer yes by chance about 7.5% of the time, and 4 or more about 1.6%.</p>
+<p><strong>Table A12. The three main metrics, top fifth, main group.</strong> Differences are the top fifth's rate minus all unprofitable companies', in percentage points.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Doubled: top fifth vs all</th>
+<th>Difference</th>
+<th>Up a year later: top fifth vs all</th>
+<th>Difference</th>
+<th>Annual return [95% range]</th>
+<th>Worth holding?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cash runway, most first</td>
+<td>10.3% vs 10.0%</td>
+<td>+0.3 [-2.0, +3.0] no</td>
+<td>44.7% vs 46.3%</td>
+<td>-1.6 [-6.8, +3.4] no</td>
+<td>6.5% [-11.8%, +24.7%]</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New shares issued, fewest first</td>
+<td>8.7% vs 10.0%</td>
+<td>-1.3 [-3.8, +1.5] no</td>
+<td>50.9% vs 46.3%</td>
+<td>+4.6 [-0.2, +9.8] no</td>
+<td>8.2% [-3.5%, +23.5%]</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Company size, largest first</td>
+<td>6.8% vs 10.0%</td>
+<td>-3.2 [-4.0, -2.2] no (fewer)</td>
+<td>49.8% vs 46.3%</td>
+<td>+3.5 [+2.0, +5.1] yes</td>
+<td>6.9% [-5.1%, +19.9%]</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the $1 minimum price the answers were the same. At $5, fewest new shares also answered yes on "more up a year later" (+5.1 [+0.2, +10.2]). Company size's "more up a year later" held in three of the four two-year periods, so it also met the written rule for holding over time; see the weakness below.</p>
+<p><strong>Table A13. The three main metrics held as ten companies</strong> (the ten best-ranked each quarter), score against random ten-company portfolios.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Minimum price</th>
+<th>Annual return</th>
+<th>Score [95% range]</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cash runway</td>
+<td>none</td>
+<td>6.6%</td>
+<td>75.2 [29.2, 94.6]</td>
+<td>not met</td>
+</tr>
+<tr>
+<td>Cash runway</td>
+<td>$1</td>
+<td>6.0%</td>
+<td>70.8 [25.2, 94.0]</td>
+<td>not met</td>
+</tr>
+<tr>
+<td>Cash runway</td>
+<td>$5</td>
+<td>8.6%</td>
+<td>82.0 [34.2, 95.8]</td>
+<td>not met</td>
+</tr>
+<tr>
+<td>New shares issued</td>
+<td>none</td>
+<td>-10.3%</td>
+<td>1.2 [0.2, 41.8]</td>
+<td>harmful</td>
+</tr>
+<tr>
+<td>New shares issued</td>
+<td>$1</td>
+<td>-9.2%</td>
+<td>2.6 [0.4, 43.4]</td>
+<td>harmful</td>
+</tr>
+<tr>
+<td>New shares issued</td>
+<td>$5</td>
+<td>-13.0%</td>
+<td>0.0 [0.0, 19.6]</td>
+<td>harmful</td>
+</tr>
+<tr>
+<td>Company size</td>
+<td>none</td>
+<td>5.1%</td>
+<td>68.2 [23.8, 90.4]</td>
+<td>not met</td>
+</tr>
+<tr>
+<td>Company size</td>
+<td>$1</td>
+<td>4.2%</td>
+<td>59.4 [21.0, 87.4]</td>
+<td>not met</td>
+</tr>
+<tr>
+<td>Company size</td>
+<td>$5</td>
+<td>7.2%</td>
+<td>74.0 [20.4, 95.4]</td>
+<td>not met</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table A14. The other 20 metrics, top fifth, main group,</strong> sorted by the difference in the share that doubled.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Direction</th>
+<th>Doubled: difference</th>
+<th>Up a year later: difference</th>
+<th>Annual return [95% range]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asset growth</td>
+<td>lowest first</td>
+<td>+2.3 [+1.0, +3.4] yes</td>
+<td>-0.8 [-3.4, +2.5]</td>
+<td>5.8% [-7.4%, +22.2%]</td>
+</tr>
+<tr>
+<td>Altman Z-score</td>
+<td>highest first</td>
+<td>+1.3 [-0.8, +3.6]</td>
+<td>-4.2 [-7.8, -0.4] (fewer)</td>
+<td>0.7% [-15.8%, +18.2%]</td>
+</tr>
+<tr>
+<td>Accruals</td>
+<td>lowest first</td>
+<td>+1.3 [+0.5, +2.2] yes</td>
+<td>-0.8 [-2.9, +1.1]</td>
+<td>2.3% [-11.0%, +18.1%]</td>
+</tr>
+<tr>
+<td>Quick ratio</td>
+<td>highest first</td>
+<td>+1.3 [-1.5, +3.9]</td>
+<td>-3.1 [-7.0, +1.0]</td>
+<td>1.8% [-14.5%, +19.7%]</td>
+</tr>
+<tr>
+<td>Revenue growth</td>
+<td>highest first</td>
+<td>+1.3 [-0.6, +2.9]</td>
+<td>-4.0 [-7.8, -0.7] (fewer)</td>
+<td>-1.5% [-18.5%, +16.1%]</td>
+</tr>
+<tr>
+<td>Current ratio</td>
+<td>highest first</td>
+<td>+1.2 [-1.6, +3.8]</td>
+<td>-3.2 [-6.9, +0.8]</td>
+<td>2.4% [-14.0%, +19.9%]</td>
+</tr>
+<tr>
+<td>Revenue acceleration</td>
+<td>highest first</td>
+<td>+0.9 [-0.6, +2.1]</td>
+<td>-2.4 [-5.5, -0.0] (fewer)</td>
+<td>1.9% [-14.2%, +18.9%]</td>
+</tr>
+<tr>
+<td>Debt to assets</td>
+<td>lowest first</td>
+<td>+0.6 [-2.0, +2.9]</td>
+<td>-2.2 [-6.6, +1.6]</td>
+<td>2.2% [-13.7%, +17.8%]</td>
+</tr>
+<tr>
+<td>Gross margin growth</td>
+<td>highest first</td>
+<td>+0.6 [-0.4, +1.2]</td>
+<td>-2.3 [-4.0, -0.7] (fewer)</td>
+<td>0.3% [-12.7%, +15.9%]</td>
+</tr>
+<tr>
+<td>Net debt</td>
+<td>lowest first</td>
+<td>+0.1 [-2.3, +2.3]</td>
+<td>+0.6 [-3.8, +4.6]</td>
+<td>6.1% [-10.8%, +23.0%]</td>
+</tr>
+<tr>
+<td>Stock compensation to revenue</td>
+<td>lowest first</td>
+<td>-0.0 [-1.5, +1.2]</td>
+<td>-3.3 [-5.0, -1.8] (fewer)</td>
+<td>-0.6% [-13.4%, +13.7%]</td>
+</tr>
+<tr>
+<td>Operating margin growth</td>
+<td>highest first</td>
+<td>-0.7 [-1.9, +0.9]</td>
+<td>+1.8 [-0.3, +3.2]</td>
+<td>5.4% [-7.2%, +19.9%]</td>
+</tr>
+<tr>
+<td>Operating cash flow growth</td>
+<td>highest first</td>
+<td>-0.8 [-2.0, +0.3]</td>
+<td>+3.8 [+2.1, +5.6] yes</td>
+<td>10.2% [-2.4%, +24.3%]</td>
+</tr>
+<tr>
+<td>Average operating cash flow</td>
+<td>highest first</td>
+<td>-1.2 [-3.9, +2.0]</td>
+<td>+6.1 [-1.3, +12.5]</td>
+<td>9.0% [-5.1%, +27.0%]</td>
+</tr>
+<tr>
+<td>Net margin growth</td>
+<td>highest first</td>
+<td>-1.4 [-2.5, -0.3] (fewer)</td>
+<td>+1.0 [-0.3, +2.4]</td>
+<td>4.2% [-8.5%, +18.2%]</td>
+</tr>
+<tr>
+<td>Interest coverage</td>
+<td>highest first</td>
+<td>-1.6 [-2.7, -0.3] (fewer)</td>
+<td>+5.3 [-0.1, +9.2]</td>
+<td>11.0% [-0.2%, +25.4%]</td>
+</tr>
+<tr>
+<td>Average net income</td>
+<td>highest first</td>
+<td>-2.1 [-2.6, -1.6] (fewer)</td>
+<td>-0.0 [-0.9, +0.9]</td>
+<td>2.9% [-9.0%, +17.3%]</td>
+</tr>
+<tr>
+<td>Buyback yield</td>
+<td>highest first</td>
+<td>-2.1 [-4.1, +0.2]</td>
+<td>+3.4 [-0.7, +7.3]</td>
+<td>5.7% [-7.0%, +21.5%]</td>
+</tr>
+<tr>
+<td>Total shareholder yield</td>
+<td>highest first</td>
+<td>-2.3 [-5.2, +0.9]</td>
+<td>+4.5 [-1.2, +9.5]</td>
+<td>5.4% [-6.6%, +20.8%]</td>
+</tr>
+<tr>
+<td>Piotroski score</td>
+<td>highest first</td>
+<td>-2.4 [-3.5, -1.4] (fewer)</td>
+<td>+3.3 [-0.0, +5.4]</td>
+<td>8.7% [-3.4%, +22.2%]</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Yes" marks a range entirely above zero; "(fewer)" marks a range entirely below zero, meaning fewer of the top fifth doubled, or fewer were up a year later, than all unprofitable companies. Two of the 20 answered yes on doubling and one on being up a year later, and each of those three also held in three of the four two-year periods. The written rule for a broad claim needed more than three, so no broad claim is made. None of the 20 was worth holding. The two metrics with a learned direction were not worth holding either: R&amp;D to revenue returned -3.9% a year [-21.5%, +16.5%] and capital spending to revenue -5.1% [-20.2%, +11.9%] over the four periods chained together.</p>
+<p><strong>Across every combination.</strong> The 23 metrics with a stated direction, in 5 size bands at 3 minimum prices, make 345 combinations. 27 answered yes on doubling (63 had fewer doubling), 38 answered yes on being up a year later (58 had fewer), none was worth holding, and none answered yes on both questions. With no real effect, about 9 combinations would land on each side of each question by chance (17 on both sides together). Held as ten companies, the same 345 met the threshold in 29, were harmful in 55 and did not meet it in 261. In the main group (the article's Chart 4), the 23 ten-company versions scored from 0.0 to 97.6, with a median of 59.8: 2 met the threshold, 17 did not, and 4 were harmful.</p>
+<p>These are exploration, reported as distributions and not as a ranking, as the written rules require. One metric is worth testing separately: operating cash flow growth answered yes on being up a year later in 12 of its 15 combinations, and its ten-company version met the threshold in 8 of 15. That would need its own test, written in advance.</p>
+<p><strong>A weakness found when scoring.</strong> The one-year outcomes overlap from quarter to quarter, so their ranges were built from eight-quarter blocks. A two-year period is eight quarters, so every resample of a period is the same eight quarters in a different order, and the range shrinks to a single point. Inside the two-year periods, "range above zero" therefore means "value above zero", and the last period has only seven quarters with a one-year outcome, so it has no range at all. Company size's "held in three of four periods" is a sign count in three periods. The ten-year ranges are not affected.</p>
+<h2 id="8-does-a-backtest-predict-what-comes-next">8. Does a backtest predict what comes next?</h2>
+<p>Pick a date and treat it as the present. Each strategy's record up to that date is its backtest, and the two years after it are its future. Rank the strategies by backtest and by future, and measure how well the two rankings agree (a rank correlation: +1 means the same order, 0 means no relation). This is the check from my October study, run on the strategies with the test and random settings in the main group, after the fact and with no result word in this study's rules. The October study's threshold was +0.20 at three of the four dates.</p>
+<p><strong>Table A15. Backtest against the next two years.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Next two years (first to last rebalance)</th>
+<th style="text-align: right;">Strategies</th>
+<th style="text-align: right;">Return: rank correlation</th>
+<th style="text-align: right;">Worst fall: rank correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aug 2018 to May 2020</td>
+<td style="text-align: right;">492</td>
+<td style="text-align: right;">+0.05</td>
+<td style="text-align: right;">+0.22</td>
+</tr>
+<tr>
+<td>Aug 2020 to May 2022</td>
+<td style="text-align: right;">482</td>
+<td style="text-align: right;">-0.11</td>
+<td style="text-align: right;">-0.19</td>
+</tr>
+<tr>
+<td>Jul 2022 to Apr 2024</td>
+<td style="text-align: right;">492</td>
+<td style="text-align: right;">+0.01</td>
+<td style="text-align: right;">+0.27</td>
+</tr>
+<tr>
+<td>Jul 2024 to Jul 2026</td>
+<td style="text-align: right;">499</td>
+<td style="text-align: right;">+0.19</td>
+<td style="text-align: right;">+0.13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Repeated at every quarter from August 2018 (33 dates), with the next quarter as the future, the rank correlation for return averaged +0.02 (standard error 0.03), ranged from -0.42 to +0.33, and reached +0.20 at 2 of the 33 dates. Ranking by return per unit of risk instead (+0.02 on average), or keeping only the 236 diversified strategies with at least two factors and ten or more holdings (-0.00), gave the same answer. The top 10% of strategies by backtest return at each of the four dates finished 0.2 to 3.4 score points behind the rest over the next two years. The app's two pieces of selection advice, keeping only strategies above its luck line and preferring those with smaller worst falls, met the October study's 5-point lead at one of the four dates.</p>
+<p><strong>Table A16. Which parts of a backtest held into the next two years,</strong> ranked by the mean rank correlation at the four dates.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Rank correlation at the four dates</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Dates at +0.20 or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turnover</td>
+<td>+0.65, +0.70, +0.70, +0.67</td>
+<td style="text-align: right;">+0.68</td>
+<td style="text-align: right;">4 of 4</td>
+</tr>
+<tr>
+<td>Share of quarters in cash</td>
+<td>+0.36, +0.66, +0.74, +0.40</td>
+<td style="text-align: right;">+0.54</td>
+<td style="text-align: right;">4 of 4</td>
+</tr>
+<tr>
+<td>Tracking error against SPY</td>
+<td>+0.33, +0.17, +0.35, +0.40</td>
+<td style="text-align: right;">+0.31</td>
+<td style="text-align: right;">3 of 4</td>
+</tr>
+<tr>
+<td>Volatility</td>
+<td>+0.16, +0.00, +0.30, +0.31</td>
+<td style="text-align: right;">+0.19</td>
+<td style="text-align: right;">2 of 4</td>
+</tr>
+<tr>
+<td>Correlation with SPY</td>
+<td>-0.09, +0.27, +0.15, +0.29</td>
+<td style="text-align: right;">+0.15</td>
+<td style="text-align: right;">2 of 4</td>
+</tr>
+<tr>
+<td>Beta against SPY</td>
+<td>-0.03, +0.01, +0.19, +0.30</td>
+<td style="text-align: right;">+0.12</td>
+<td style="text-align: right;">1 of 4</td>
+</tr>
+<tr>
+<td>Worst fall</td>
+<td>+0.22, -0.19, +0.27, +0.13</td>
+<td style="text-align: right;">+0.11</td>
+<td style="text-align: right;">2 of 4</td>
+</tr>
+<tr>
+<td>Alpha against SPY</td>
+<td>+0.08, -0.10, +0.16, +0.27</td>
+<td style="text-align: right;">+0.10</td>
+<td style="text-align: right;">1 of 4</td>
+</tr>
+<tr>
+<td>Return per unit of risk</td>
+<td>+0.18, -0.15, +0.11, +0.17</td>
+<td style="text-align: right;">+0.08</td>
+<td style="text-align: right;">0 of 4</td>
+</tr>
+<tr>
+<td>Return above the average unprofitable company</td>
+<td>+0.06, -0.09, +0.01, +0.20</td>
+<td style="text-align: right;">+0.05</td>
+<td style="text-align: right;">1 of 4</td>
+</tr>
+<tr>
+<td>Return in quarters when SPY fell</td>
+<td>none, -0.15, +0.08, +0.19</td>
+<td style="text-align: right;">+0.04</td>
+<td style="text-align: right;">0 of 3</td>
+</tr>
+<tr>
+<td>Annual return</td>
+<td>+0.05, -0.11, +0.01, +0.19</td>
+<td style="text-align: right;">+0.04</td>
+<td style="text-align: right;">0 of 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tracking error is the annualized standard deviation of the strategy's quarterly return minus SPY's. Beta and alpha come from the regression of quarterly returns on SPY's, with the risk-free rate at zero. The backtest runs from August 2016 to the date, with at least eight quarters behind it, on quarters the strategy held stocks; strategies with fewer than four such quarters in either window are left out. "None" marks a date with no quarter in which SPY fell.</p>
+<h2 id="9-data-costs-and-limits">9. Data, costs and limits</h2>
+<p><strong>Data.</strong> About 7,200 US companies (7,198 in the study's data) from 2009 to mid-2026 from a commercial fundamentals vendor, including companies whose history ends before mid-2026, found through the SEC's delisting filings and, for failed banks, the FDIC's records. Statement and ratio rows are dated by the SEC's filing record (476,834 filings) where they can be matched to it, and otherwise 90 days after the quarter ended, so a backtest uses a report before it was public only when the report could not be matched and was filed more than 90 days after its quarter ended. Coverage of companies that failed or were delisted is thin before 2016, which is why nothing before August 2016 is scored, and partial from 2016 to 2020. Missing failures raise the returns of the strategies, the random portfolios and the average unprofitable company alike, but not the funds'.</p>
+<p><strong>Every pick was out of sample.</strong> At each rebalance, the strategies and the single metrics saw only filings and prices that existed on that date, and the return was measured over the quarter after. The exception is the metric library itself (section 3).</p>
+<p><strong>Costs.</strong> Every number is before trading costs and taxes. The median strategy with the test replaced 66% of its holdings each quarter, about 50 trades a year for ten holdings. My October study estimated, at the app's default cost assumptions, about 1% a year of a $10,000 account for about 60 trades a year; these companies trade at wider spreads than profitable ones, so the real cost here is likely higher. The article's estimate: each strategy sells and buys 2 x 4 x its quarterly turnover times its value a year (5.3 times at the median 66%), so 0.5% slippage on each trade costs it 8 x turnover x 0.5% a year, and a $1 commission costs its trades a year (median 48) x $1 over the account. On a $25,000 account the median strategy's 14.6% becomes about 12.0% (11.7% on $10,000, 12.2% on $100,000). Frequent trading also means nearly every gain is taxed as short-term in a taxable account.</p>
+<p><strong>Why the averages differ.</strong> The average unprofitable company, 4.2% a year, is the equal-weight average of every company in the main group over all 41 quarters, from the engine's own list. The single-metric thresholds, 4.8% (unprofitable) and 11.1% (profitable), are the same calculation from my first look at the October data, over the first 40 quarters, fixed before the first run. On this run's data the first-look calculation gives 5.3% and 11.7%; it stops one quarter earlier than the strategies' test, so it leaves out the 41st quarter, July to October 2026.</p>
+<h2 id="10-sources-and-charts">10. Sources and charts</h2>
+<p>Every number on this page and in the article comes from the study's stored results, computed once from the
+final run and not edited by hand: the table of every strategy's results in every period, published here as
+<a href="/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/runs.csv.gz">runs.csv.gz</a> (one row per strategy per period, with its settings and results; it names
+no companies), the scored report, the table of the single-metric portfolios, the checks of whether a backtest
+predicted the next two years, and the first look at the companies. The random portfolios' own returns, drawn
+for the charts, were drawn again with the scorer's own code and seed and reproduce every stored score exactly.</p>
+<hr />
+<p><em>Hypothetical backtested research statistics about our software, gross of costs and taxes; not investment, financial, or tax advice. Past or simulated performance does not predict future results.</em></p></article>
+</div></main>
+<footer><div class="wrap">
+<p class="links"><a href="https://quantascent.io">quantascent.io</a><a href="https://docs.quantascent.io">Documentation</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a><a href="https://quantascent.substack.com">Substack</a><a href="https://www.linkedin.com/company/quantascent">LinkedIn</a><a href="https://github.com/quantascent">GitHub</a></p>
+<p>&copy; 2026 QuantAscent Technologies LLC. QuantAscent is portfolio management and strategy backtesting software for self-directed investors. It is a software company, not an investment adviser, and nothing here is investment, financial, or tax advice.</p>
+</div></footer>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), tags = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) tags.push([k, v]); });
+    if (!tags.length) {
+      var host = '';
+      try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+      if (!host || /(^|\.)quantascent\.(io|github\.io)$/.test(host) ||
+          !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 100) return;
+      tags = [['utm_source', host], ['utm_medium', 'referral']];
+    }
+    document.querySelectorAll('a[href^="https://quantascent.io"], a[href^="/"]').forEach(function (a) {
+      var u = new URL(a.href);
+      tags.forEach(function (t) { if (!u.searchParams.has(t[0])) u.searchParams.set(t[0], t[1]); });
+      a.href = u.toString();
+    });
+  } catch (e) {}
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2dee3647d02142dc9465d656bad56b8a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
