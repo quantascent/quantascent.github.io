@@ -143,7 +143,7 @@ article td:first-child { color:var(--text); }
 <h1>The scorecard, as committed before the run</h1>
 <p class="meta">Published with <a href="/can-financial-statements-tell-you-which-stocks-to-buy/">Can financial statements tell you which stocks to buy? I tested 31,000 strategies to find out.</a> &middot; Brandon Wilson &middot; October 19, 2026</p>
 <article>
-<p><em>Public copy of the scorecard committed to the QuantAscent repository on 2026-10-15 (commit af41393), with Amendments 1 and 2 (commits 80730ad and 8d95e9c) added the same day, before any strategy was drawn, and Amendment 3 (commit 4b56ccd) added on 2026-10-25, after the run and after the first publication, recording the price-floor correction and the re-run, Amendment 4 (commit 06df636) added on 2026-11-01, withdrawing the chance count across the 88 cells, and Amendment 5 (commit 1db6d668) added on 2026-12-15, recording the final run on the code and data the software ships with. The first run started on 2026-10-15 at 21:21; the re-run on 2026-10-24 at 11:14; the final run on 2026-12-14 at 18:57. Two changes were made for publication: the data vendor's name is replaced with "the data vendor", and this note is added. Nothing else is edited. In this file the three arms carry the study's internal labels. They map to the article as follows: "placebo" is version 2, Library only; "design space" or "sweep" is version 3, Adaptive, any settings; "as designed" is version 4, Adaptive, default settings.</em></p>
+<p><em>Public copy of the scorecard committed to the QuantAscent repository on 2026-10-15 (commit af41393), with Amendments 1 and 2 (commits 80730ad and 8d95e9c) added the same day, before any strategy was drawn, and Amendment 3 (commit 4b56ccd) added on 2026-10-25, after the run and after the first publication, recording the price-floor correction and the re-run, Amendment 4 (commit 06df636) added on 2026-11-01, withdrawing the chance count across the 88 cells, and Amendment 5 (commit 1db6d668) added on 2026-12-15, recording the final run on the code and data the software ships with, and Amendment 6 (commit 65f76622) added on 2026-12-20, narrowing sentences of the write-up that said more than the data shows. The first run started on 2026-10-15 at 21:21; the re-run on 2026-10-24 at 11:14; the final run on 2026-12-14 at 18:57. Two changes were made for publication: the data vendor's name is replaced with "the data vendor", and this note is added. Nothing else is edited. In this file the three arms carry the study's internal labels. They map to the article as follows: "placebo" is version 2, Library only; "design space" or "sweep" is version 3, Adaptive, any settings; "as designed" is version 4, Adaptive, default settings.</em></p>
 <p>Pre-registered 2026-10-15. This file was written and committed before any draw was
 run. The git hash of the commit that first added it is the timestamp. Anything that
 changes after that commit is recorded under <strong>Amendments</strong> at the bottom, with the
@@ -936,6 +936,62 @@ Changes, none of them to a threshold, span, cell, verdict word, or reporting rul
    2026-10-26 stays published beside it as the second version (<code>/second-version/</code>). This run's scores are in
    <code>out/scores/</code>, the 2026-10-31 run's moved to <code>out/rerun_2026_10_31/</code>, and the
    comparisons in <code>out/final_2026_12_13/</code>. Two words also changed to American spelling.</li>
+</ol>
+<p><strong>Amendment 6, 2026-12-20, after the run and after publication.</strong> When the study was written up as a research paper
+for SSRN (December 2026), checks against the stored rows (<code>out/scores/draws.parquet</code>, the report, and the code at
+<code>4538b67c</code>) found sentences in the published write-up that say more than the data shows. Each is narrowed or cut. No
+result, verdict, threshold, span, cell, verdict word, or reporting rule changes, and no number changes.</p>
+<ol>
+<li><strong>"build 31,000 adaptive strategies, the kind where the statistical tests pick the metrics, ... from random
+   combinations of settings"; "Every strategy in this study had its universe, its factors, and its settings drawn at
+   random"; "So every setting was drawn at random".</strong> Now "about 31,000 strategies ..., most from random combinations of
+   settings"; "Most strategies in this study had their factors and settings drawn at random"; "So most settings were
+   drawn at random". Why: the as-designed arm's 576 runs (section 10) use the fixed defaults of section 5, the placebo
+   arm has no statistical test, and the 88 universes are the fixed matrix of section 4.</li>
+<li><strong>"The scorecard records this as Amendment 5, with every changed verdict."</strong> Now "which counts the changed verdicts
+   by type". Why: Amendment 5 gives the headline cell's changes and, for the 88 cells, counts by type; it does not list
+   each of the 65 changes.</li>
+<li><strong>"Six strategies in version 3 never held a single stock in ten years, ... because none of its metrics ever met the
+   floor."</strong> Now "Six strategies in version 3, all on the pure "financial strength" template, held stocks in fewer than
+   four quarters." Why: five held no stock and one held stocks in 2 of the 41 quarters; all six are refused under
+   section 6.</li>
+<li><strong>"Against the sector ETFs, no single universe reached the 60% threshold."</strong> Now "no sector universe read BEATS".
+   Why: six of the 44 single-sector cells had 60% or more of their draws ahead of the sector ETF, and all six read TIES
+   because their intervals include 50%.</li>
+<li><strong>"factors in the blend", "single-factor", "several factors instead of one", "blends of two or more factors",
+   "blending factors", "blended factors", "a single factor", "two factor families"; "from every factor, blends of one to
+   six factors"; "the 64 shipped templates", "64 preset templates".</strong> Now "templates" in the first group; "from every
+   template, one to six templates per structure"; and "structures" for the 64. Why: these count the templates (flavors) in a structure
+   (<code>n_flavors</code>, section 8 F6), not the 19 factors; the 64 are the as-designed arm's structures, 7 templates and 57
+   blends.</li>
+<li><strong>"Samples that came out identical were merged, which is why some universes show 494 to 500 runs rather than exactly
+   500."</strong> Now "... merged, and a strategy that held stocks in fewer than four quarters was left out of the scores, as
+   registered, so the tables show fewer runs than were drawn." Why: the headline cell's 494 is 500 draws less 6 refused
+   (item 3), and the as-designed arm's 63 is 64 less 1.</li>
+<li><strong>"The large-cap universes, the ones a large-cap fund would actually hold"; "the four large-cap universes"; "in the
+   large-cap universes alone".</strong> Now "The four universes in that run"; "four universes of companies above $2 billion";
+   "in the four universes of that run". Why: the Amount per stock run covered four of the six universes
+   limited to companies above $2 billion or $10 billion: A-large-none, A-large-profit, A-large-solvent and
+   A-mid_large-none (Amendment 5, item 4); A-mid_large starts at $2 billion, below the large-cap band.</li>
+<li><strong>"ten-stock" (three places).</strong> Now "a random portfolio", or "a portfolio of 5 to 15 stocks". Why: the draws hold 5
+   to 15 names (section 5), and their random portfolios hold what each draw held (section 7).</li>
+<li><strong>"raised the returns of the software, the random portfolios, and the universe average equally, so the comparison
+   against random was clean".</strong> Now "alike" and "largely unaffected". Why: "largely unaffected" is section 3's word.</li>
+<li><strong>"using the one metric whose top and bottom halves had the biggest gap".</strong> Now "the one metric from a fixed list".
+    Why: the universe floor chooses from a fixed pool of candidates (<code>FLOOR_POOL</code> in <code>quant_engine/library_constraints.py</code>),
+    not from every metric.</li>
+<li><strong>"Everything below is an aggregate across strategies."</strong> Cut. Why: the benchmarks' own returns are not aggregates
+    across draws.</li>
+<li><strong>"Every number, table, and chart below is from this run"</strong> (the notice of 2026-12-15). Now "The tables and charts
+    below are from this run". Why: the method section's account of the October correction quotes the October runs.</li>
+<li><strong>"Every score in this article is from the re-run."</strong> (the method section's account of the October correction) Cut.
+    Why: the scores are from the final run (Amendment 5); the re-run's version 3 return score was 78.1, the final run's
+    88.2.</li>
+<li><strong>"and refused to run factors with no signal"</strong> (the section on what the results mean for a user). Cut. Why: the
+    rows record that six strategies held stocks in fewer than four quarters (item 3), not the reason.</li>
+<li><strong>Reporting.</strong> The write-up is amended in place with a dated notice at the top; the Substack copy carries the same
+    words and a re-rendered Table 5 image (the "templates in the blend" row). The public scorecard, report, per-run
+    table, and the two earlier versions of the article are otherwise unchanged.</li>
 </ol></article>
 </div></main>
 <footer><div class="wrap">
