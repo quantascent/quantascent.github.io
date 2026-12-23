@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first version, as published on December 20, 2026</title>
+<meta name="description" content="The QuantAscent study of unprofitable companies as published from December 20 to December 23, 2026, kept for the record. Its numbers were superseded when the limit on one stock&#x27;s gain in a quarter was taken off.">
+<link rel="canonical" href="https://quantascent.github.io/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/first-version/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuantAscent">
+<meta property="og:title" content="The first version, as published on December 20, 2026">
+<meta property="og:description" content="The QuantAscent study of unprofitable companies as published from December 20 to December 23, 2026, kept for the record. Its numbers were superseded when the limit on one stock&#x27;s gain in a quarter was taken off.">
+<meta property="og:url" content="https://quantascent.github.io/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/first-version/">
+<meta property="og:image" content="https://quantascent.github.io/assets/og-can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The first version, as published on December 20, 2026">
+<meta name="twitter:description" content="The QuantAscent study of unprofitable companies as published from December 20 to December 23, 2026, kept for the record. Its numbers were superseded when the limit on one stock&#x27;s gain in a quarter was taken off.">
+<meta name="twitter:image" content="https://quantascent.github.io/assets/og-can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --body:#c9d1d9;
+        --muted:#8b949e; --accent:#00d4aa; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--body); font-family:Inter, system-ui, -apple-system,
+       "Segoe UI", Roboto, sans-serif; font-size:18px; line-height:1.7; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:hover { color:#5ff0cf; }
+.wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+header.top { border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px;
+                   min-height:64px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+.brand { font-size:20px; font-weight:600; color:var(--accent); text-decoration:none; letter-spacing:-0.01em; }
+.brand b { color:#fff; font-weight:600; }
+nav { display:flex; flex-wrap:wrap; gap:4px 18px; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; }
+nav a:hover { color:var(--text); }
+main { padding:48px 0 32px; }
+.eyebrow { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+           font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; }
+h1 { color:#fff; font-size:38px; line-height:1.18; letter-spacing:-0.02em; margin:0 0 16px; font-weight:700; }
+.subtitle { color:var(--muted); font-size:20px; line-height:1.5; margin:0 0 22px; }
+.meta { color:var(--muted); font-size:15px; margin:0 0 34px; padding-bottom:26px; border-bottom:1px solid var(--line); }
+.meta a { color:var(--muted); }
+.meta a:hover { color:var(--accent); }
+article h2 { color:#fff; font-size:25px; line-height:1.3; margin:44px 0 12px; letter-spacing:-0.01em; }
+article p { margin:0 0 20px; }
+article ul, article ol { margin:0 0 22px; padding-left:24px; }
+article li { margin:0 0 8px; }
+article li p { margin:0; }
+article em { color:var(--muted); font-size:16px; }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:24px 26px; text-decoration:none; color:var(--body); margin:0 0 18px; }
+.card:hover { border-color:var(--accent); color:var(--body); }
+.card .eyebrow { margin-bottom:10px; }
+.card h2 { color:#fff; font-size:23px; line-height:1.3; margin:0 0 10px; }
+.card p { margin:0; color:var(--muted); font-size:17px; }
+.intro { font-size:19px; color:var(--body); margin:0 0 36px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; line-height:1.6; padding:28px 0 44px; }
+footer a { color:var(--muted); }
+footer .links { display:flex; flex-wrap:wrap; gap:6px 18px; }
+footer a:hover { color:var(--accent); }
+footer p { margin:0 0 10px; }
+@media (max-width:560px) {
+  body { font-size:17px; }
+  h1 { font-size:30px; }
+  .subtitle { font-size:18px; }
+  article h2 { font-size:22px; }
+  nav { gap:4px 14px; }
+}
+
+
+.wrap img { max-width: 100%; height: auto; display: block; margin: 1.4em auto; }
+article h3 { color:#fff; font-size:21px; margin:32px 0 10px; }
+article code { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+               font-size:0.92em; background:var(--panel); border:1px solid var(--line);
+               border-radius:5px; padding:1px 6px; color:var(--text); }
+article hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+article strong { color:#fff; }
+.katex { font-size:1.08em; }
+.katex-display { margin:14px 0 18px; overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+article li .katex-display { margin:10px 0 12px; }
+.draft-note { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent);
+              border-radius:8px; padding:14px 18px; color:var(--muted); font-size:16px; margin:0 0 30px; }
+.tbl { overflow-x:auto; margin:22px 0 26px; }
+article table { width:100%; border-collapse:separate; border-spacing:0; background:var(--panel);
+                border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15.5px;
+                font-variant-numeric:tabular-nums; line-height:1.4; }
+article th { text-align:left; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+             color:var(--accent); padding:12px 12px 10px; border-bottom:1px solid var(--line);
+             background:rgba(255,255,255,0.03); vertical-align:bottom; }
+article td { padding:10px 12px; border-top:1px solid rgba(48,54,61,0.55); color:var(--body); vertical-align:top; }
+article tr:first-child td { border-top:0; }
+article tbody tr:nth-child(even) td { background:rgba(255,255,255,0.025); }
+article td:first-child { color:var(--text); }
+.v { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11.5px; letter-spacing:0.05em;
+     font-weight:600; margin-left:5px; vertical-align:1px; white-space:nowrap; }
+.v-good { color:#0d1117; background:var(--accent); }
+.v-mid { color:var(--text); background:#2d333b; border:1px solid var(--line); }
+.v-bad { color:#fff; background:#b23b3b; }
+@media print {
+  html, body, .wrap, article, main { background:#fff !important; color:#111 !important; }
+  body { font-size:12.5pt; }
+  article p, article li, article td, article th, article blockquote { color:#111 !important; }
+  h1, article h2, article h3, article strong, article th { color:#000 !important; }
+  .eyebrow, a { color:#0a7a62 !important; }
+  header.top, footer { display:none; }
+  article code { background:#f3f3f3 !important; border-color:#ddd !important; color:#000 !important; }
+  .draft-note { background:#f7f7f7 !important; border-color:#ccc !important; color:#333 !important; }
+  article em { color:#444 !important; }
+  article table { border-color:#ccc !important; }
+  article td, article th { border-color:#ddd !important; }
+  .wrap img { border:1px solid #ddd; }
+  article table { background:#fff !important; border-color:#ccc !important; }
+  article th { color:#0a7a62 !important; background:#f3f3f3 !important; border-bottom-color:#ccc !important; }
+  article td { color:#111 !important; border-top-color:#e6e6e6 !important; }
+  article tbody tr:nth-child(even) td { background:#fafafa !important; }
+  .v-good { background:#0a7a62 !important; color:#fff !important; }
+  .v-mid { background:#eee !important; color:#333 !important; border-color:#ccc !important; }
+  .v-bad { background:#b23b3b !important; color:#fff !important; }
+}
+
+details { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 16px; margin:0 0 16px; }
+details summary { cursor:pointer; color:#fff; }
+details[open] summary { margin-bottom:10px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The first version, as published on December 20, 2026", "description": "The QuantAscent study of unprofitable companies as published from December 20 to December 23, 2026, kept for the record. Its numbers were superseded when the limit on one stock's gain in a quarter was taken off.", "url": "https://quantascent.github.io/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/first-version/", "isPartOf": "https://quantascent.github.io/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/", "datePublished": "2026-12-20", "author": {"@type": "Person", "name": "Brandon Wilson"}, "publisher": {"@type": "Organization", "name": "QuantAscent Technologies LLC", "url": "https://quantascent.io", "logo": "https://quantascent.github.io/assets/apple-touch-icon.png", "sameAs": ["https://www.linkedin.com/company/quantascent", "https://www.crunchbase.com/organization/quantascent", "https://www.youtube.com/@QuantAscent", "https://github.com/quantascent", "https://quantascent.substack.com"]}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><b>Quant</b>Ascent</a>
+<nav><a href="https://quantascent.io">Website</a><a href="https://docs.quantascent.io">Docs</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">QuantAscent &middot; Study data</p>
+<h1>The first version, as published on December 20, 2026</h1>
+<p class="meta">Published with <a href="/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/">Can a rules-based stock strategy pick the winners among unprofitable companies? I tested 7,422 strategies to find out.</a> &middot; Brandon Wilson &middot; December 20, 2026</p>
+<article>
+<p><em>This is the article as published from December 20 to December 23, 2026, kept here for the record. It counted one stock's gain in a quarter as at most 100%. The corrected article, without that limit, is at <a href="/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/">the main page</a>. The numbers and charts below are the superseded ones.</em></p>
+<h2 id="summary">Summary</h2>
+<p>My October study found that when you pick stocks by their financial statements, most of the gain over random picks comes from one thing: avoiding unprofitable companies. This post asks the opposite question: among unprofitable companies only, can a strategy pick the ones that will rise?</p>
+<p>I tested 7,422 strategies on unprofitable US companies, about 1,000 each quarter from August 2016 to July 2026, and compared each one with 500 random portfolios of the same companies. The main group was 500 strategies from my app's strategy builder, with settings picked at random.</p>
+<ul>
+<li>The median strategy made 14.6% a year and beat 97 of every 100 random portfolios. The median random portfolio made 2.3%.</li>
+<li>Strategies that combined three to six factors, such as Momentum and Value, did best, at 15.8% a year.</li>
+<li>Picking companies by one metric alone, such as cash runway, did much worse: 3.5% a year at the median.</li>
+</ul>
+<h2 id="why-ask">Why ask</h2>
+<p>Unprofitable companies' stock prices move more than profitable companies', both up and down. Over these ten years, about 1 in 10 of them doubled in price within a year, more than twice the rate for profitable companies of the same size. But fewer than half (46%) were higher a year later, against 58% of profitable companies, and the ones that fell lost about 40% on average. In my October study, leaving unprofitable companies out was most of the gain over random picks, but it also leaves out the ones that doubled. This study asks whether a strategy can pick those winners ahead of time.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Unprofitable companies:</strong> US companies worth $100 million to $10 billion with no average profit over five years.</li>
+<li><strong>Strategy builder:</strong> the part of the app that builds a strategy from the factors and settings you choose.</li>
+<li><strong>Strategy:</strong> one set of settings in the strategy builder, tested on the past ten years (a backtest).</li>
+<li><strong>Metric:</strong> one measure of a company, such as how long its cash would last, its debt, or how many new shares it issued.</li>
+<li><strong>Factor:</strong> one of the app's seven ways to score companies, such as Momentum or Value, each built from several metrics.</li>
+<li><strong>Statistical test:</strong> the builder's check that picks which metrics to use, based on earlier data. For comparison, 497 strategies picked their metrics at random instead.</li>
+<li><strong>Random portfolio:</strong> the same number of companies as a strategy, picked at random each quarter.</li>
+<li><strong>Score:</strong> how many of 100 random portfolios a strategy beat. Random picks score 50.</li>
+</ul>
+<h2 id="results">Results</h2>
+<p>I use the three checks from my November post, <a href="https://quantascent.substack.com/p/how-to-tell-if-a-stock-strategy-is">How to tell if a stock strategy is good or just lucky</a>. Results 1 and 2 cover the first two: how the median strategy compares with random portfolios, and whether the whole spread of results moved. The third, whether the strategies beat random portfolios in each part of the decade and not just over all ten years, is in the Limitations section near the end: of four two-year periods, they clearly beat them in two.</p>
+<h3 id="1-the-median-strategy-with-the-statistical-test-made-146-a-year-the-median-random-portfolio-from-the-same-companies-made-23">1. The median strategy with the statistical test made 14.6% a year; the median random portfolio from the same companies made 2.3%.</h3>
+<p><img alt="Histogram of ten-year annual returns: the 500 main strategies and their random portfolios, with RSP and SPY" src="/assets/unprofitable-companies/first-version/fig1_returns_vs_random.png" /></p>
+<p><em>Chart 1. Ten-year annual return of the 500 main strategies (green) and their random portfolios (gray). Vertical lines: the equal-weight S&amp;P 500 fund (RSP) and the S&amp;P 500 fund (SPY).</em></p>
+<p>Only 4% of the random portfolios made more than the median strategy. Measured one strategy at a time, the median strategy beat 97 of its 100 random portfolios. By the rules I set in advance, a score of 60 or more counts if it stays above 50 in nearly all of 1,000 reshuffles of the ten years. This one did, and so did strategies built the same way in six other groups of companies, split by size and share price. The gap was biggest among the smallest companies, worth $100 million to $300 million: the median strategy made 15.9% a year, against 0.6% for the average company there.</p>
+<p>Against the index funds, 71% of the strategies beat RSP and 45% beat SPY over the ten years. By the rules I set, neither counts as a clear win; both are ties.</p>
+<h3 id="2-the-statistical-test-raised-the-whole-spread-of-returns-not-just-the-middle">2. The statistical test raised the whole spread of returns, not just the middle.</h3>
+<p><img alt="Two histograms of ten-year annual returns, without and with the statistical test, each over its random portfolios, with the benchmarks" src="/assets/unprofitable-companies/first-version/fig2_returns.png" /></p>
+<p><em>Chart 2. Ten-year annual return of each strategy, without the statistical test (top) and with it (bottom). Gray: their random portfolios. Vertical lines: the average unprofitable company, RSP and SPY.</em></p>
+<p>Both groups made far more than their random portfolios, which made about 2% a year at the median. With the test:</p>
+<ul>
+<li><strong>The median strategy</strong> made 14.6% a year, against 11.5% without it.</li>
+<li><strong>The weakest 5%</strong> made under 3.9% a year, against under 0.2%.</li>
+<li><strong>The strongest 5%</strong> made over 23.6% a year, against over 17.8%.</li>
+<li><strong>Fewer did badly:</strong> 4% lost to most of their random portfolios, against 11%, and 2% lost money over the ten years, against 4%.</li>
+</ul>
+<p>Because both groups beat over 90 of 100 random portfolios, the score rule I set in advance could not confirm the gap between them; the returns in Chart 2 show it.</p>
+<h3 id="3-the-statistical-test-also-cut-the-deep-falls-29-of-strategies-fell-40-or-more-against-67-without-it">3. The statistical test also cut the deep falls: 29% of strategies fell 40% or more, against 67% without it.</h3>
+<p><img alt="Two histograms of worst fall from a high, without and with the statistical test, each over its random portfolios" src="/assets/unprofitable-companies/first-version/fig3_falls.png" /></p>
+<p><em>Chart 3. Worst fall from a high for each strategy, without the statistical test (top) and with it (bottom). Gray: their random portfolios. Shaded: a fall of 40% or more.</em></p>
+<p>With the test, 29% of the strategies fell 40% or more from a high at some point in the ten years, against 67% without it and over 90% of their random portfolios. The median worst fall was 33% with the test and 45% without it. As with returns, the score rule could not confirm this gap; Chart 3 shows it.</p>
+<h3 id="4-no-single-metric-was-worth-holding-on-its-own">4. No single metric was worth holding on its own.</h3>
+<p><img alt="Five histograms of ten-year annual return: one metric's ten companies, and the builder's strategies by number of factors, without and with the statistical test, each over its random portfolios" src="/assets/unprofitable-companies/first-version/fig4_by_factors.png" /></p>
+<p><em>Chart 4. Ten-year annual return. Top: the ten companies ranked best by each of 23 metrics, re-picked every quarter. Below: builder strategies with one factor or with three to six, with metrics picked at random or by the statistical test. Gray: their random portfolios.</em></p>
+<p>I ranked the companies on each of 25 metrics and held the top fifth. To count as worth holding, a metric's top fifth had to make more than 4.8% a year in nearly all of 1,000 reshuffles of the ten years, a threshold set before the run. None did. The three main metrics I named in advance made 6.5% a year (most cash runway), 8.2% (fewest new shares issued) and 6.9% (largest companies).</p>
+<p>Holding only the ten best-ranked companies on each metric made 3.5% a year at the median, with results from big losses to big gains. The ten companies issuing the fewest new shares lost 10.3% a year.</p>
+<p>Company size shows the problem with one metric. The largest fifth of companies were up a year later more often than unprofitable companies overall (49.8% against 46.3%), but doubled less often (6.8% against 10.0%). No metric, in any size group or at any share price, raised both the share that doubled and the share that were up a year later.</p>
+<p>What worked was combining metrics. One factor with its metrics picked at random made 3.5% a year at the median, the same as one metric alone. With the statistical test picking them, one factor made 11.0%. Three to six factors made 13.1%, and 15.8% with the test. I didn't plan this comparison before the run, but three to six factors with the test had the highest median in most groups of companies and most two-year periods.</p>
+<h2 id="method">Method</h2>
+<ol>
+<li><strong>Companies:</strong> every quarter from August 2016 to July 2026, I listed the unprofitable companies using only data public at the time.</li>
+<li><strong>Strategies:</strong> 500 sets of builder settings picked at random (one to six factors, 5 to 15 companies held), plus 497 with the statistical test replaced by random choices, plus the app's 64 default settings (results in the appendix).</li>
+<li><strong>Scoring:</strong> each strategy against 500 random portfolios of its own, in this group and in six others split by company size and share price: 7,422 strategies in all.</li>
+<li><strong>One metric at a time:</strong> I ranked the companies on each of 25 metrics and held the top fifth and the top ten.</li>
+<li><strong>Rules first:</strong> the thresholds and rules were written down on October 22, 2026, before the first run.</li>
+</ol>
+<p>Full definitions, method and every table: <a href="/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/appendix-first-version/">the appendix</a>.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Backtests, before costs and taxes.</strong> The median strategy replaced about two thirds of its holdings each quarter, about 50 trades a year, in companies that cost more to trade than profitable ones. With 0.5% lost to slippage on each trade (getting a slightly worse price than quoted) and a $1 commission, the median strategy on a $25,000 account would make about 12.0% a year instead of 14.6% (an estimate). Taxes lower it again in a taxable account.</li>
+<li><strong>One decade, and not every part of it.</strong> Of the four two-year periods, the strategies clearly beat their random portfolios in two. From August 2018 to August 2020, which includes the 2020 crash, the median strategy lost 4.9% a year, no better than random.</li>
+<li><strong>Companies that stopped trading.</strong> Data on failed or delisted companies is thin before 2016, which is why the test starts in August 2016, and partial until 2020. Missing failures raise the returns of the strategies and the random portfolios alike, but not the index funds', so the comparison with the funds favors the strategies.</li>
+<li><strong>The app was built during the same decade.</strong> Its library of metrics, and whether higher or lower counts as better for each, was set up while this decade's data was already known. That is why every setting here was picked at random rather than by me, and why strategies with metrics picked at random are shown for comparison.</li>
+</ul>
+<h2 id="what-the-results-show-about-the-apps-settings">What the results show about the app's settings</h2>
+<ul>
+<li><strong>The statistical test.</strong> On unprofitable companies, the median strategy built with it beat 97 of 100 random portfolios. No single metric was worth holding on its own.</li>
+<li><strong>One backtest against many.</strong> A sweep is the app's tool that backtests many settings at once. A strategy's backtest return did not predict its return over the next two years; the backtest did predict how much the strategy would trade.</li>
+<li><strong>Worst falls.</strong> With the test, 29% of the strategies fell 40% or more from a high at some point; without it, 67% did.</li>
+<li><strong>Amount per stock.</strong> Holding the same picks in proportion to company size made 10.5% a year at the median, about 4 points less than holding them in equal amounts.</li>
+<li><strong>Factors and holdings.</strong> Strategies with three to six factors made 15.8% a year at the median, against 11.0% for one. Holding 12 to 15 companies instead of 5 to 7 cut the median worst fall from 35% to 29%, for about a point of return.</li>
+</ul>
+<p>In my October study, on every US stock over $5, the median strategy with the statistical test made 13.5% a year, against 8.0% for random portfolios, with a worst fall of 27%. Keeping only profitable companies improved random picks more than any other rule I tested there. In this study, on unprofitable companies alone, the median strategy made 14.6% a year, against 2.3% for random portfolios, with a worst fall of 33%. The random picks did far worse here; the strategies made slightly more, with deeper falls.</p>
+<p>If you're interested in creating and testing stock strategies yourself, <a href="https://quantascent.io">QuantAscent</a> is the software I used to build and test the strategies in this post. It launched in December 2026.</p>
+<hr />
+<p><em>Hypothetical backtested research statistics about our software, gross of costs and taxes; not investment, financial, or tax advice. Past or simulated performance does not predict future results.</em></p>
+<p>The full tables and method: <a href="/can-a-rules-based-stock-strategy-pick-the-winners-among-unprofitable-companies/appendix-first-version/">the appendix</a>. My October study: <a href="https://quantascent.substack.com/p/can-financial-statements-tell-you">Can financial statements tell you which stocks to buy?</a>. My November post: <a href="https://quantascent.substack.com/p/how-to-tell-if-a-stock-strategy-is">How to tell if a stock strategy is good or just lucky</a>.</p></article>
+</div></main>
+<footer><div class="wrap">
+<p class="links"><a href="https://quantascent.io">quantascent.io</a><a href="https://docs.quantascent.io">Documentation</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a><a href="https://quantascent.substack.com">Substack</a><a href="https://www.linkedin.com/company/quantascent">LinkedIn</a><a href="https://github.com/quantascent">GitHub</a></p>
+<p>&copy; 2026 QuantAscent Technologies LLC. QuantAscent is portfolio management and strategy backtesting software for self-directed investors. It is a software company, not an investment adviser, and nothing here is investment, financial, or tax advice.</p>
+</div></footer>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), tags = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) tags.push([k, v]); });
+    if (!tags.length) {
+      var host = '';
+      try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+      if (!host || /(^|\.)quantascent\.(io|github\.io)$/.test(host) ||
+          !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 100) return;
+      tags = [['utm_source', host], ['utm_medium', 'referral']];
+    }
+    document.querySelectorAll('a[href^="https://quantascent.io"], a[href^="/"]').forEach(function (a) {
+      var u = new URL(a.href);
+      tags.forEach(function (t) { if (!u.searchParams.has(t[0])) u.searchParams.set(t[0], t[1]); });
+      a.href = u.toString();
+    });
+  } catch (e) {}
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2dee3647d02142dc9465d656bad56b8a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
