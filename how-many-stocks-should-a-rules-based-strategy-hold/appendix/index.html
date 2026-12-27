@@ -1,0 +1,4369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full tables and method</title>
+<meta name="description" content="Every table behind the QuantAscent holdings-count study: the rules set before the run, the companies and benchmarks, the lead over random portfolios at each number of stocks with its 95% range on three sets of quarter dates, worst falls, trading costs, the two-year periods and the checks.">
+<link rel="canonical" href="https://quantascent.github.io/how-many-stocks-should-a-rules-based-strategy-hold/appendix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuantAscent">
+<meta property="og:title" content="Full tables and method">
+<meta property="og:description" content="Every table behind the QuantAscent holdings-count study: the rules set before the run, the companies and benchmarks, the lead over random portfolios at each number of stocks with its 95% range on three sets of quarter dates, worst falls, trading costs, the two-year periods and the checks.">
+<meta property="og:url" content="https://quantascent.github.io/how-many-stocks-should-a-rules-based-strategy-hold/appendix/">
+<meta property="og:image" content="https://quantascent.github.io/assets/og-how-many-stocks-should-a-rules-based-strategy-hold.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Full tables and method">
+<meta name="twitter:description" content="Every table behind the QuantAscent holdings-count study: the rules set before the run, the companies and benchmarks, the lead over random portfolios at each number of stocks with its 95% range on three sets of quarter dates, worst falls, trading costs, the two-year periods and the checks.">
+<meta name="twitter:image" content="https://quantascent.github.io/assets/og-how-many-stocks-should-a-rules-based-strategy-hold.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --body:#c9d1d9;
+        --muted:#8b949e; --accent:#00d4aa; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--body); font-family:Inter, system-ui, -apple-system,
+       "Segoe UI", Roboto, sans-serif; font-size:18px; line-height:1.7; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:hover { color:#5ff0cf; }
+.wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+header.top { border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px;
+                   min-height:64px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+.brand { font-size:20px; font-weight:600; color:var(--accent); text-decoration:none; letter-spacing:-0.01em; }
+.brand b { color:#fff; font-weight:600; }
+nav { display:flex; flex-wrap:wrap; gap:4px 18px; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; }
+nav a:hover { color:var(--text); }
+main { padding:48px 0 32px; }
+.eyebrow { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+           font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; }
+h1 { color:#fff; font-size:38px; line-height:1.18; letter-spacing:-0.02em; margin:0 0 16px; font-weight:700; }
+.subtitle { color:var(--muted); font-size:20px; line-height:1.5; margin:0 0 22px; }
+.meta { color:var(--muted); font-size:15px; margin:0 0 34px; padding-bottom:26px; border-bottom:1px solid var(--line); }
+.meta a { color:var(--muted); }
+.meta a:hover { color:var(--accent); }
+article h2 { color:#fff; font-size:25px; line-height:1.3; margin:44px 0 12px; letter-spacing:-0.01em; }
+article p { margin:0 0 20px; }
+article ul, article ol { margin:0 0 22px; padding-left:24px; }
+article li { margin:0 0 8px; }
+article li p { margin:0; }
+article em { color:var(--muted); font-size:16px; }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:24px 26px; text-decoration:none; color:var(--body); margin:0 0 18px; }
+.card:hover { border-color:var(--accent); color:var(--body); }
+.card .eyebrow { margin-bottom:10px; }
+.card h2 { color:#fff; font-size:23px; line-height:1.3; margin:0 0 10px; }
+.card p { margin:0; color:var(--muted); font-size:17px; }
+.intro { font-size:19px; color:var(--body); margin:0 0 36px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; line-height:1.6; padding:28px 0 44px; }
+footer a { color:var(--muted); }
+footer .links { display:flex; flex-wrap:wrap; gap:6px 18px; }
+footer a:hover { color:var(--accent); }
+footer p { margin:0 0 10px; }
+@media (max-width:560px) {
+  body { font-size:17px; }
+  h1 { font-size:30px; }
+  .subtitle { font-size:18px; }
+  article h2 { font-size:22px; }
+  nav { gap:4px 14px; }
+}
+
+
+.wrap img { max-width: 100%; height: auto; display: block; margin: 1.4em auto; }
+article h3 { color:#fff; font-size:21px; margin:32px 0 10px; }
+article code { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+               font-size:0.92em; background:var(--panel); border:1px solid var(--line);
+               border-radius:5px; padding:1px 6px; color:var(--text); }
+article hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+article strong { color:#fff; }
+.katex { font-size:1.08em; }
+.katex-display { margin:14px 0 18px; overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+article li .katex-display { margin:10px 0 12px; }
+.draft-note { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent);
+              border-radius:8px; padding:14px 18px; color:var(--muted); font-size:16px; margin:0 0 30px; }
+.tbl { overflow-x:auto; margin:22px 0 26px; }
+article table { width:100%; border-collapse:separate; border-spacing:0; background:var(--panel);
+                border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15.5px;
+                font-variant-numeric:tabular-nums; line-height:1.4; }
+article th { text-align:left; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+             color:var(--accent); padding:12px 12px 10px; border-bottom:1px solid var(--line);
+             background:rgba(255,255,255,0.03); vertical-align:bottom; }
+article td { padding:10px 12px; border-top:1px solid rgba(48,54,61,0.55); color:var(--body); vertical-align:top; }
+article tr:first-child td { border-top:0; }
+article tbody tr:nth-child(even) td { background:rgba(255,255,255,0.025); }
+article td:first-child { color:var(--text); }
+.v { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11.5px; letter-spacing:0.05em;
+     font-weight:600; margin-left:5px; vertical-align:1px; white-space:nowrap; }
+.v-good { color:#0d1117; background:var(--accent); }
+.v-mid { color:var(--text); background:#2d333b; border:1px solid var(--line); }
+.v-bad { color:#fff; background:#b23b3b; }
+@media print {
+  html, body, .wrap, article, main { background:#fff !important; color:#111 !important; }
+  body { font-size:12.5pt; }
+  article p, article li, article td, article th, article blockquote { color:#111 !important; }
+  h1, article h2, article h3, article strong, article th { color:#000 !important; }
+  .eyebrow, a { color:#0a7a62 !important; }
+  header.top, footer { display:none; }
+  article code { background:#f3f3f3 !important; border-color:#ddd !important; color:#000 !important; }
+  .draft-note { background:#f7f7f7 !important; border-color:#ccc !important; color:#333 !important; }
+  article em { color:#444 !important; }
+  article table { border-color:#ccc !important; }
+  article td, article th { border-color:#ddd !important; }
+  .wrap img { border:1px solid #ddd; }
+  article table { background:#fff !important; border-color:#ccc !important; }
+  article th { color:#0a7a62 !important; background:#f3f3f3 !important; border-bottom-color:#ccc !important; }
+  article td { color:#111 !important; border-top-color:#e6e6e6 !important; }
+  article tbody tr:nth-child(even) td { background:#fafafa !important; }
+  .v-good { background:#0a7a62 !important; color:#fff !important; }
+  .v-mid { background:#eee !important; color:#333 !important; border-color:#ccc !important; }
+  .v-bad { background:#b23b3b !important; color:#fff !important; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Full tables and method", "description": "Every table behind the QuantAscent holdings-count study: the rules set before the run, the companies and benchmarks, the lead over random portfolios at each number of stocks with its 95% range on three sets of quarter dates, worst falls, trading costs, the two-year periods and the checks.", "url": "https://quantascent.github.io/how-many-stocks-should-a-rules-based-strategy-hold/appendix/", "isPartOf": "https://quantascent.github.io/how-many-stocks-should-a-rules-based-strategy-hold/", "datePublished": "2026-12-27", "author": {"@type": "Person", "name": "Brandon Wilson"}, "publisher": {"@type": "Organization", "name": "QuantAscent Technologies LLC", "url": "https://quantascent.io", "logo": "https://quantascent.github.io/assets/apple-touch-icon.png", "sameAs": ["https://www.linkedin.com/company/quantascent", "https://www.crunchbase.com/organization/quantascent", "https://www.youtube.com/@QuantAscent", "https://github.com/quantascent", "https://quantascent.substack.com"]}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><b>Quant</b>Ascent</a>
+<nav><a href="https://quantascent.io">Website</a><a href="https://docs.quantascent.io">Docs</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">QuantAscent &middot; Study data</p>
+<h1>Full tables and method</h1>
+<p class="meta">Published with <a href="/how-many-stocks-should-a-rules-based-strategy-hold/">How many stocks should a rules-based strategy hold? The full study of 500 strategies at 5 to 200 stocks.</a> &middot; Brandon Wilson &middot; December 27, 2026</p>
+<article>
+<p>This page holds the full results and the method behind the article <a href="/how-many-stocks-should-a-rules-based-strategy-hold/">How many stocks should a rules-based strategy hold? The full study of 500 strategies at 5 to 200 stocks.</a> No stock is named, and no single strategy is a recommendation.</p>
+<p><strong>How to read the tables.</strong> Every measure was computed on three sets of quarter dates: the October study's own, and every date moved 30 and 60 days earlier. A number in brackets is its 95% range: the measure was recomputed on 1,000 reshuffles of the quarters, in blocks of four quarters, and the range holds the middle 95% of those results. The same 1,000 reshuffles were used for every count, group of companies and set of dates. "Middle 80%" is the spread across strategies (or across random portfolios): the 10th to the 90th percentile.</p>
+<h2 id="the-articles-numbers">The article's numbers</h2>
+<p>Every number in the two articles is after the app's default trading costs: $1 per trade and 0.10% slippage on a $25,000 account, or on $250,000 where the article says so. It is the average of the three sets of dates, for the whole market unless the text says otherwise.</p>
+<!-- after costs -->
+
+<p><strong>The averages.</strong> In brackets, the value on each set of dates: the October study's, 30 days earlier, 60 days earlier.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' Sharpe ratio</th>
+<th>Random portfolios' Sharpe ratio</th>
+<th>The gap</th>
+<th>Trades per year</th>
+<th>Costs, points per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>0.687 (0.697, 0.659, 0.707)</td>
+<td>0.415 (0.388, 0.416, 0.440)</td>
+<td>0.273 (0.309, 0.242, 0.267)</td>
+<td>27</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.792 (0.781, 0.767, 0.828)</td>
+<td>0.486 (0.451, 0.489, 0.519)</td>
+<td>0.306 (0.330, 0.278, 0.309)</td>
+<td>51</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0.851 (0.830, 0.812, 0.911)</td>
+<td>0.520 (0.480, 0.522, 0.557)</td>
+<td>0.331 (0.350, 0.290, 0.354)</td>
+<td>73</td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.868 (0.837, 0.831, 0.935)</td>
+<td>0.538 (0.496, 0.540, 0.579)</td>
+<td>0.329 (0.341, 0.291, 0.356)</td>
+<td>94</td>
+<td>0.82</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.894 (0.852, 0.866, 0.962)</td>
+<td>0.558 (0.512, 0.560, 0.603)</td>
+<td>0.336 (0.340, 0.307, 0.360)</td>
+<td>136</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.899 (0.851, 0.883, 0.962)</td>
+<td>0.571 (0.522, 0.571, 0.620)</td>
+<td>0.328 (0.330, 0.312, 0.342)</td>
+<td>212</td>
+<td>1.09</td>
+</tr>
+<tr>
+<td>75</td>
+<td>0.890 (0.844, 0.866, 0.959)</td>
+<td>0.572 (0.521, 0.571, 0.623)</td>
+<td>0.318 (0.322, 0.295, 0.336)</td>
+<td>300</td>
+<td>1.33</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.869 (0.819, 0.834, 0.953)</td>
+<td>0.567 (0.516, 0.564, 0.620)</td>
+<td>0.302 (0.303, 0.269, 0.333)</td>
+<td>381</td>
+<td>1.55</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.793 (0.730, 0.763, 0.885)</td>
+<td>0.534 (0.485, 0.528, 0.590)</td>
+<td>0.258 (0.245, 0.236, 0.294)</td>
+<td>671</td>
+<td>2.42</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' worst fall</th>
+<th>Random portfolios' worst fall</th>
+<th>Strategies' return per year</th>
+<th>Random portfolios' return per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>44.1% (43.2, 44.1, 44.9)</td>
+<td>54.1% (54.1, 53.9, 54.2)</td>
+<td>12.1% (12.8, 11.7, 11.7)</td>
+<td>7.9% (7.4, 7.9, 8.4)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>40.4% (40.9, 39.9, 40.4)</td>
+<td>48.4% (48.3, 48.3, 48.6)</td>
+<td>12.8% (13.1, 12.5, 12.9)</td>
+<td>8.9% (8.5, 8.9, 9.4)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>38.5% (39.2, 38.0, 38.5)</td>
+<td>46.4% (46.4, 46.3, 46.7)</td>
+<td>13.2% (13.3, 12.9, 13.5)</td>
+<td>9.2% (8.9, 9.2, 9.7)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>38.2% (38.9, 37.8, 38.0)</td>
+<td>45.5% (45.4, 45.2, 45.7)</td>
+<td>13.3% (13.1, 13.0, 13.7)</td>
+<td>9.4% (9.0, 9.3, 9.8)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>37.6% (38.4, 37.2, 37.1)</td>
+<td>44.5% (44.5, 44.3, 44.8)</td>
+<td>13.1% (12.8, 12.9, 13.7)</td>
+<td>9.5% (9.1, 9.4, 9.9)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>37.1% (37.8, 37.0, 36.7)</td>
+<td>43.8% (43.8, 43.6, 44.1)</td>
+<td>12.9% (12.6, 12.9, 13.3)</td>
+<td>9.5% (9.1, 9.4, 9.9)</td>
+</tr>
+<tr>
+<td>75</td>
+<td>37.1% (37.7, 37.1, 36.4)</td>
+<td>43.5% (43.4, 43.3, 43.8)</td>
+<td>12.5% (12.1, 12.5, 13.1)</td>
+<td>9.3% (9.0, 9.2, 9.8)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>37.4% (38.0, 37.5, 36.6)</td>
+<td>43.3% (43.2, 43.2, 43.7)</td>
+<td>12.1% (11.7, 11.9, 12.8)</td>
+<td>9.2% (8.8, 9.0, 9.7)</td>
+</tr>
+<tr>
+<td>200</td>
+<td>38.0% (38.6, 38.0, 37.4)</td>
+<td>43.5% (43.4, 43.4, 43.9)</td>
+<td>10.9% (10.3, 10.7, 11.7)</td>
+<td>8.4% (8.1, 8.2, 9.0)</td>
+</tr>
+</tbody>
+</table></div>
+<p>RSP over the same quarters: a Sharpe ratio of 0.870 (0.795, 0.861, 0.954), a return per year of 11.7% (11.3, 11.6, 12.3) and a worst fall of 39.0%. It is bought once, with no trading cost taken off.</p>
+<p>Each random portfolio pays, quarter by quarter, what the median strategy with the same number of stocks paid, as on the app's sweep page. It is not charged for its own trades.</p>
+<p><strong>What changes with the number of stocks, and is it clear?</strong> Each cell is the change with its 95% range. A change is clear when its range is on one side of zero on all three sets of dates. When the last column says no, the change could be luck. For a worst fall, a minus sign means a smaller fall. These comparisons were added after the results before costs were known.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+<th>Average</th>
+<th>Clear on all three</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategies' Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.14 [+0.03, +0.33]</td>
+<td>+0.17 [+0.05, +0.40]</td>
+<td>+0.23 [+0.07, +0.55]</td>
+<td>+0.18</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 20 to 100 stocks</td>
+<td>−0.02 [−0.13, +0.12]</td>
+<td>+0.00 [−0.13, +0.21]</td>
+<td>+0.02 [−0.11, +0.26]</td>
+<td>+0.00</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 15 to 100 stocks</td>
+<td>−0.01 [−0.14, +0.17]</td>
+<td>+0.02 [−0.12, +0.27]</td>
+<td>+0.04 [−0.11, +0.35]</td>
+<td>+0.02</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 20 to 200 stocks</td>
+<td>−0.11 [−0.24, +0.06]</td>
+<td>−0.07 [−0.24, +0.16]</td>
+<td>−0.05 [−0.22, +0.24]</td>
+<td>−0.07</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.11 [+0.02, +0.22]</td>
+<td>+0.12 [+0.00, +0.33]</td>
+<td>+0.14 [+0.02, +0.37]</td>
+<td>+0.12</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 20 to 100 stocks</td>
+<td>+0.02 [−0.03, +0.09]</td>
+<td>+0.02 [−0.04, +0.17]</td>
+<td>+0.04 [−0.03, +0.21]</td>
+<td>+0.03</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 15 to 100 stocks</td>
+<td>+0.04 [−0.03, +0.12]</td>
+<td>+0.04 [−0.04, +0.24]</td>
+<td>+0.06 [−0.03, +0.28]</td>
+<td>+0.05</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 20 to 200 stocks</td>
+<td>−0.01 [−0.08, +0.06]</td>
+<td>−0.01 [−0.09, +0.15]</td>
+<td>+0.01 [−0.07, +0.21]</td>
+<td>−0.00</td>
+<td>no</td>
+</tr>
+<tr>
+<td>The gap in Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.03 [−0.04, +0.13]</td>
+<td>+0.05 [−0.02, +0.14]</td>
+<td>+0.09 [−0.01, +0.23]</td>
+<td>+0.06</td>
+<td>no</td>
+</tr>
+<tr>
+<td>The gap in Sharpe ratio, 20 to 100 stocks</td>
+<td>−0.04 [−0.14, +0.06]</td>
+<td>−0.02 [−0.13, +0.09]</td>
+<td>−0.02 [−0.13, +0.07]</td>
+<td>−0.03</td>
+<td>no</td>
+</tr>
+<tr>
+<td>The gap in Sharpe ratio, 15 to 100 stocks</td>
+<td>−0.05 [−0.15, +0.08]</td>
+<td>−0.02 [−0.14, +0.11]</td>
+<td>−0.02 [−0.14, +0.11]</td>
+<td>−0.03</td>
+<td>no</td>
+</tr>
+<tr>
+<td>The gap in Sharpe ratio, 20 to 200 stocks</td>
+<td>−0.10 [−0.22, +0.05]</td>
+<td>−0.05 [−0.21, +0.09]</td>
+<td>−0.06 [−0.22, +0.07]</td>
+<td>−0.07</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' worst fall, points, 5 to 20 stocks</td>
+<td>−4.3 [−9.2, −2.3]</td>
+<td>−6.3 [−10.9, −1.6]</td>
+<td>−6.9 [−10.0, −2.2]</td>
+<td>−5.8</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' worst fall, points, 20 to 100 stocks</td>
+<td>−0.9 [−4.3, +1.7]</td>
+<td>−0.3 [−4.3, +2.1]</td>
+<td>−1.4 [−3.2, +1.4]</td>
+<td>−0.9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' worst fall, points, 15 to 100 stocks</td>
+<td>−1.2 [−5.2, +1.7]</td>
+<td>−0.5 [−5.8, +2.1]</td>
+<td>−2.0 [−4.3, +1.5]</td>
+<td>−1.2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' worst fall, points, 20 to 200 stocks</td>
+<td>−0.4 [−4.7, +3.6]</td>
+<td>+0.2 [−4.6, +4.7]</td>
+<td>−0.6 [−3.7, +3.9]</td>
+<td>−0.2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' worst fall, points, 5 to 20 stocks</td>
+<td>−8.7 [−14.7, −5.0]</td>
+<td>−8.7 [−13.7, −4.5]</td>
+<td>−8.5 [−13.5, −4.5]</td>
+<td>−8.6</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' worst fall, points, 20 to 100 stocks</td>
+<td>−2.2 [−5.3, −0.5]</td>
+<td>−2.1 [−4.6, −0.3]</td>
+<td>−2.1 [−4.9, −0.5]</td>
+<td>−2.1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' worst fall, points, 15 to 100 stocks</td>
+<td>−3.1 [−7.2, −1.2]</td>
+<td>−3.1 [−6.4, −0.8]</td>
+<td>−3.0 [−6.7, −1.0]</td>
+<td>−3.1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' worst fall, points, 20 to 200 stocks</td>
+<td>−2.0 [−5.7, +0.3]</td>
+<td>−1.9 [−4.6, +1.0]</td>
+<td>−1.8 [−5.2, +0.6]</td>
+<td>−1.9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' return per year, points, 5 to 20 stocks</td>
+<td>+0.3 [−0.6, +1.7]</td>
+<td>+1.2 [−0.2, +2.7]</td>
+<td>+2.0 [+0.3, +3.2]</td>
+<td>+1.2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' return per year, points, 20 to 100 stocks</td>
+<td>−1.5 [−3.0, −0.1]</td>
+<td>−1.0 [−2.8, +0.5]</td>
+<td>−0.8 [−2.3, +0.3]</td>
+<td>−1.1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' return per year, points, 15 to 100 stocks</td>
+<td>−1.6 [−3.3, −0.1]</td>
+<td>−0.9 [−3.0, +0.9]</td>
+<td>−0.7 [−2.6, +0.6]</td>
+<td>−1.1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' return per year, points, 20 to 200 stocks</td>
+<td>−2.8 [−5.0, −0.9]</td>
+<td>−2.2 [−4.8, −0.3]</td>
+<td>−1.9 [−4.0, −0.2]</td>
+<td>−2.3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>$10 billion or more: Strategies' Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.12 [+0.00, +0.26]</td>
+<td>+0.13 [−0.01, +0.35]</td>
+<td>+0.16 [+0.02, +0.38]</td>
+<td>+0.14</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: Strategies' Sharpe ratio, 20 to 100 stocks</td>
+<td>−0.09 [−0.19, +0.07]</td>
+<td>+0.00 [−0.11, +0.18]</td>
+<td>+0.03 [−0.10, +0.19]</td>
+<td>−0.02</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: Random portfolios' Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.13 [+0.04, +0.31]</td>
+<td>+0.13 [+0.02, +0.44]</td>
+<td>+0.17 [+0.04, +0.51]</td>
+<td>+0.14</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>$10 billion or more: Random portfolios' Sharpe ratio, 20 to 100 stocks</td>
+<td>+0.02 [−0.02, +0.11]</td>
+<td>+0.03 [−0.02, +0.22]</td>
+<td>+0.04 [−0.01, +0.28]</td>
+<td>+0.03</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: The gap in Sharpe ratio, 5 to 20 stocks</td>
+<td>−0.01 [−0.13, +0.07]</td>
+<td>−0.01 [−0.16, +0.08]</td>
+<td>−0.01 [−0.19, +0.09]</td>
+<td>−0.01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: The gap in Sharpe ratio, 20 to 100 stocks</td>
+<td>−0.11 [−0.20, −0.01]</td>
+<td>−0.02 [−0.13, +0.07]</td>
+<td>−0.02 [−0.15, +0.05]</td>
+<td>−0.05</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: Strategies' worst fall, points, 5 to 20 stocks</td>
+<td>−2.1 [−5.6, +0.7]</td>
+<td>−3.9 [−7.1, +0.1]</td>
+<td>−4.8 [−8.1, −1.3]</td>
+<td>−3.6</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: Strategies' worst fall, points, 20 to 100 stocks</td>
+<td>−0.8 [−3.7, +1.5]</td>
+<td>−1.3 [−4.8, +1.4]</td>
+<td>−2.5 [−5.3, +1.2]</td>
+<td>−1.5</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: Random portfolios' worst fall, points, 5 to 20 stocks</td>
+<td>−3.1 [−8.6, −1.5]</td>
+<td>−3.2 [−7.7, −1.2]</td>
+<td>−3.0 [−8.2, −1.3]</td>
+<td>−3.1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>$10 billion or more: Random portfolios' worst fall, points, 20 to 100 stocks</td>
+<td>−0.4 [−2.5, +0.2]</td>
+<td>−0.3 [−2.3, +0.2]</td>
+<td>−0.1 [−2.6, +0.1]</td>
+<td>−0.3</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: Strategies' return per year, points, 5 to 20 stocks</td>
+<td>+0.4 [−1.3, +1.8]</td>
+<td>+0.5 [−1.9, +2.0]</td>
+<td>+0.5 [−1.4, +2.4]</td>
+<td>+0.5</td>
+<td>no</td>
+</tr>
+<tr>
+<td>$10 billion or more: Strategies' return per year, points, 20 to 100 stocks</td>
+<td>−2.6 [−4.0, −0.8]</td>
+<td>−1.3 [−3.3, +0.5]</td>
+<td>−1.5 [−3.4, +0.5]</td>
+<td>−1.8</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How far apart the results are.</strong> The width of the range that holds the middle 80% of the Sharpe ratios.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies</th>
+<th>Random portfolios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>0.723 (0.686, 0.736, 0.747)</td>
+<td>0.602 (0.584, 0.602, 0.618)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.653 (0.640, 0.648, 0.671)</td>
+<td>0.515 (0.492, 0.518, 0.534)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0.565 (0.544, 0.554, 0.595)</td>
+<td>0.462 (0.437, 0.466, 0.481)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.539 (0.531, 0.522, 0.565)</td>
+<td>0.424 (0.400, 0.429, 0.444)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.485 (0.482, 0.455, 0.517)</td>
+<td>0.374 (0.350, 0.379, 0.394)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.427 (0.430, 0.403, 0.447)</td>
+<td>0.318 (0.293, 0.322, 0.339)</td>
+</tr>
+<tr>
+<td>75</td>
+<td>0.400 (0.372, 0.394, 0.436)</td>
+<td>0.279 (0.253, 0.281, 0.304)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.381 (0.357, 0.387, 0.400)</td>
+<td>0.254 (0.227, 0.253, 0.282)</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.313 (0.288, 0.304, 0.349)</td>
+<td>0.200 (0.175, 0.194, 0.230)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The strategies' Sharpe ratio at three slippage settings,</strong> each at $1 per trade on a $25,000 account.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>0.10%</th>
+<th>0.25%</th>
+<th>0.50%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>0.687 (0.697, 0.659, 0.707)</td>
+<td>0.644 (0.654, 0.612, 0.665)</td>
+<td>0.575 (0.592, 0.546, 0.587)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.792 (0.781, 0.767, 0.828)</td>
+<td>0.748 (0.737, 0.723, 0.783)</td>
+<td>0.675 (0.671, 0.649, 0.706)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0.851 (0.830, 0.812, 0.911)</td>
+<td>0.807 (0.791, 0.765, 0.866)</td>
+<td>0.731 (0.722, 0.690, 0.780)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.868 (0.837, 0.831, 0.935)</td>
+<td>0.827 (0.799, 0.792, 0.890)</td>
+<td>0.748 (0.725, 0.711, 0.810)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.894 (0.852, 0.866, 0.962)</td>
+<td>0.846 (0.808, 0.815, 0.915)</td>
+<td>0.772 (0.739, 0.742, 0.835)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.899 (0.851, 0.883, 0.962)</td>
+<td>0.855 (0.812, 0.838, 0.916)</td>
+<td>0.782 (0.744, 0.759, 0.844)</td>
+</tr>
+<tr>
+<td>75</td>
+<td>0.890 (0.844, 0.866, 0.959)</td>
+<td>0.849 (0.805, 0.825, 0.916)</td>
+<td>0.779 (0.739, 0.754, 0.843)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.869 (0.819, 0.834, 0.953)</td>
+<td>0.830 (0.783, 0.792, 0.914)</td>
+<td>0.758 (0.717, 0.723, 0.836)</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.793 (0.730, 0.763, 0.885)</td>
+<td>0.755 (0.693, 0.726, 0.845)</td>
+<td>0.689 (0.631, 0.659, 0.776)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Slippage</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+<th>Average</th>
+<th>Clear on all three</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategies' Sharpe ratio, 5 to 20 stocks</td>
+<td>0.10%</td>
+<td>+0.14 [+0.03, +0.33]</td>
+<td>+0.17 [+0.05, +0.40]</td>
+<td>+0.23 [+0.07, +0.55]</td>
+<td>+0.18</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 5 to 20 stocks</td>
+<td>0.25%</td>
+<td>+0.14 [+0.03, +0.32]</td>
+<td>+0.18 [+0.05, +0.39]</td>
+<td>+0.23 [+0.06, +0.54]</td>
+<td>+0.18</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 5 to 20 stocks</td>
+<td>0.50%</td>
+<td>+0.13 [+0.03, +0.31]</td>
+<td>+0.16 [+0.05, +0.38]</td>
+<td>+0.22 [+0.06, +0.52]</td>
+<td>+0.17</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 20 to 100 stocks</td>
+<td>0.10%</td>
+<td>−0.02 [−0.13, +0.12]</td>
+<td>+0.00 [−0.13, +0.21]</td>
+<td>+0.02 [−0.11, +0.26]</td>
+<td>+0.00</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 20 to 100 stocks</td>
+<td>0.25%</td>
+<td>−0.02 [−0.12, +0.12]</td>
+<td>+0.00 [−0.12, +0.21]</td>
+<td>+0.02 [−0.10, +0.26]</td>
+<td>+0.00</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 20 to 100 stocks</td>
+<td>0.50%</td>
+<td>−0.01 [−0.12, +0.12]</td>
+<td>+0.01 [−0.11, +0.21]</td>
+<td>+0.03 [−0.09, +0.26]</td>
+<td>+0.01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 5 to 20 stocks</td>
+<td>0.10%</td>
+<td>+0.11 [+0.02, +0.22]</td>
+<td>+0.12 [+0.00, +0.33]</td>
+<td>+0.14 [+0.02, +0.37]</td>
+<td>+0.12</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 5 to 20 stocks</td>
+<td>0.25%</td>
+<td>+0.11 [+0.02, +0.22]</td>
+<td>+0.12 [−0.00, +0.31]</td>
+<td>+0.14 [+0.01, +0.36]</td>
+<td>+0.12</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 5 to 20 stocks</td>
+<td>0.50%</td>
+<td>+0.10 [+0.02, +0.21]</td>
+<td>+0.11 [−0.01, +0.30]</td>
+<td>+0.13 [+0.01, +0.34]</td>
+<td>+0.11</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 20 to 100 stocks</td>
+<td>0.10%</td>
+<td>+0.02 [−0.03, +0.09]</td>
+<td>+0.02 [−0.04, +0.17]</td>
+<td>+0.04 [−0.03, +0.21]</td>
+<td>+0.03</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 20 to 100 stocks</td>
+<td>0.25%</td>
+<td>+0.02 [−0.03, +0.09]</td>
+<td>+0.03 [−0.03, +0.17]</td>
+<td>+0.04 [−0.02, +0.21]</td>
+<td>+0.03</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 20 to 100 stocks</td>
+<td>0.50%</td>
+<td>+0.03 [−0.02, +0.09]</td>
+<td>+0.03 [−0.03, +0.17]</td>
+<td>+0.05 [−0.02, +0.21]</td>
+<td>+0.04</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' return per year, points, 20 to 200 stocks</td>
+<td>0.10%</td>
+<td>−2.8 [−5.0, −0.9]</td>
+<td>−2.2 [−4.8, −0.3]</td>
+<td>−1.9 [−4.0, −0.2]</td>
+<td>−2.3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' return per year, points, 20 to 200 stocks</td>
+<td>0.25%</td>
+<td>−2.7 [−4.8, −0.7]</td>
+<td>−2.0 [−4.6, −0.1]</td>
+<td>−1.8 [−3.8, −0.0]</td>
+<td>−2.2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' return per year, points, 20 to 200 stocks</td>
+<td>0.50%</td>
+<td>−2.4 [−4.5, −0.4]</td>
+<td>−1.6 [−4.2, +0.2]</td>
+<td>−1.6 [−3.5, +0.3]</td>
+<td>−1.9</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>The strategies' Sharpe ratio minus RSP's is not clear at any number of stocks, at any of the three settings.</p>
+<p><strong>Companies worth $10 billion or more,</strong> at the same default costs.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' Sharpe ratio</th>
+<th>Random portfolios' Sharpe ratio</th>
+<th>Strategies' worst fall</th>
+<th>Strategies' return per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>0.767 (0.809, 0.725, 0.769)</td>
+<td>0.610 (0.577, 0.602, 0.651)</td>
+<td>38.9% (37.1, 38.6, 41.1)</td>
+<td>13.5% (13.7, 12.9, 14.0)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.860 (0.881, 0.812, 0.886)</td>
+<td>0.697 (0.658, 0.684, 0.750)</td>
+<td>36.3% (35.4, 36.2, 37.5)</td>
+<td>13.9% (13.6, 13.4, 14.8)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0.892 (0.917, 0.846, 0.913)</td>
+<td>0.734 (0.690, 0.719, 0.793)</td>
+<td>35.5% (34.8, 35.1, 36.4)</td>
+<td>14.1% (14.1, 13.6, 14.5)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.903 (0.929, 0.850, 0.929)</td>
+<td>0.753 (0.707, 0.736, 0.816)</td>
+<td>35.3% (35.0, 34.7, 36.3)</td>
+<td>14.0% (14.1, 13.5, 14.5)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.911 (0.903, 0.879, 0.952)</td>
+<td>0.773 (0.725, 0.754, 0.841)</td>
+<td>34.8% (34.6, 34.5, 35.4)</td>
+<td>13.8% (13.7, 13.4, 14.3)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.912 (0.885, 0.866, 0.986)</td>
+<td>0.786 (0.734, 0.765, 0.858)</td>
+<td>34.4% (34.6, 34.1, 34.6)</td>
+<td>13.2% (12.9, 12.8, 14.0)</td>
+</tr>
+<tr>
+<td>75</td>
+<td>0.899 (0.850, 0.867, 0.981)</td>
+<td>0.787 (0.733, 0.766, 0.862)</td>
+<td>33.9% (34.3, 33.6, 33.9)</td>
+<td>12.8% (12.1, 12.6, 13.6)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.882 (0.839, 0.853, 0.954)</td>
+<td>0.784 (0.729, 0.763, 0.861)</td>
+<td>33.8% (34.1, 33.4, 33.8)</td>
+<td>12.2% (11.5, 12.2, 13.1)</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /after costs -->
+
+<h2 id="the-same-numbers-before-trading-costs-and-at-050-slippage">The same numbers before trading costs, and at 0.50% slippage</h2>
+<p>The study first gave its results before trading costs, and its cost tables used 0.50% slippage. Everything from here on is that record, and each table says which setting it has. Nothing was removed.</p>
+<p><em>The Sharpe ratios and worst falls in the next table are before trading costs. Its two cost columns are at $1 per trade and 0.50% slippage.</em></p>
+<p>These are the averages of the three sets of dates, for the whole market. A strategy value is the median strategy's, a random value is the median random portfolio's, and the gap is the difference between the two. The falls are measured on daily closing prices. The values on each set of dates are in section 6.</p>
+<!-- averages -->
+
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' Sharpe ratio</th>
+<th>Random portfolios' Sharpe ratio</th>
+<th>The gap</th>
+<th>Strategies' worst fall</th>
+<th>Random portfolios' worst fall</th>
+<th>Cost at $25,000 (points per year)</th>
+<th>Cost at $250,000 (points per year)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>0.718</td>
+<td>0.438</td>
+<td>0.280</td>
+<td>43.7%</td>
+<td>53.5%</td>
+<td>3.17</td>
+<td>3.09</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.828</td>
+<td>0.514</td>
+<td>0.314</td>
+<td>40.0%</td>
+<td>47.9%</td>
+<td>3.09</td>
+<td>2.95</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0.887</td>
+<td>0.551</td>
+<td>0.336</td>
+<td>38.4%</td>
+<td>46.0%</td>
+<td>3.06</td>
+<td>2.87</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.911</td>
+<td>0.573</td>
+<td>0.339</td>
+<td>38.0%</td>
+<td>45.0%</td>
+<td>3.06</td>
+<td>2.80</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.946</td>
+<td>0.597</td>
+<td>0.349</td>
+<td>37.4%</td>
+<td>44.1%</td>
+<td>3.05</td>
+<td>2.69</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.961</td>
+<td>0.620</td>
+<td>0.341</td>
+<td>36.9%</td>
+<td>43.3%</td>
+<td>3.11</td>
+<td>2.53</td>
+</tr>
+<tr>
+<td>75</td>
+<td>0.963</td>
+<td>0.632</td>
+<td>0.331</td>
+<td>36.9%</td>
+<td>42.9%</td>
+<td>3.24</td>
+<td>2.43</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.957</td>
+<td>0.638</td>
+<td>0.319</td>
+<td>37.1%</td>
+<td>42.7%</td>
+<td>3.39</td>
+<td>2.34</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.936</td>
+<td>0.648</td>
+<td>0.289</td>
+<td>37.7%</td>
+<td>42.4%</td>
+<td>4.09</td>
+<td>2.16</td>
+</tr>
+</tbody>
+</table></div>
+<p>RSP over the same quarters: a Sharpe ratio of 0.870 and a worst fall of 39.0%.</p>
+<!-- /averages -->
+
+<p><strong>From 5 to 20 stocks and from 20 to 100, before trading costs.</strong> Each cell is the change with its 95% range. A change is clear when its range is on the same side of zero on all three sets of dates, which is the study's own rule (section 1). The plan compared each count with 10 stocks and with the best count. These two comparisons, 5 with 20 and 20 with 100, were added on December 26, 2026, after the results were known. For the worst falls, a minus sign means a smaller fall.</p>
+<!-- changes -->
+
+<p><strong>The whole market</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+<th>Average</th>
+<th>Clear on all three</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategies' Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.15 (+21.0%) [+0.04, +0.35]</td>
+<td>+0.19 (+26.8%) [+0.06, +0.43]</td>
+<td>+0.24 (+32.7%) [+0.07, +0.57]</td>
+<td>+0.19 (+26.9%)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 20 to 100 stocks</td>
+<td>+0.02 (+2.6%) [−0.09, +0.20]</td>
+<td>+0.05 (+5.8%) [−0.08, +0.29]</td>
+<td>+0.06 (+6.6%) [−0.07, +0.34]</td>
+<td>+0.05 (+5.0%)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.12 (+28.5%) [+0.03, +0.24]</td>
+<td>+0.14 (+30.8%) [+0.02, +0.35]</td>
+<td>+0.15 (+32.4%) [+0.03, +0.39]</td>
+<td>+0.13 (+30.6%)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 20 to 100 stocks</td>
+<td>+0.05 (+10.0%) [+0.01, +0.13]</td>
+<td>+0.06 (+11.2%) [+0.00, +0.23]</td>
+<td>+0.08 (+13.0%) [+0.01, +0.27]</td>
+<td>+0.07 (+11.5%)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>The gap in Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.04 [−0.03, +0.14]</td>
+<td>+0.05 [−0.02, +0.13]</td>
+<td>+0.09 [−0.00, +0.23]</td>
+<td>+0.06</td>
+<td>no</td>
+</tr>
+<tr>
+<td>The gap in Sharpe ratio, 20 to 100 stocks</td>
+<td>−0.03 [−0.13, +0.09]</td>
+<td>−0.01 [−0.12, +0.10]</td>
+<td>−0.02 [−0.12, +0.09]</td>
+<td>−0.02</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' worst fall, 5 to 20 stocks, points</td>
+<td>−4.3 [−9.2, −2.3]</td>
+<td>−6.1 [−10.9, −1.5]</td>
+<td>−6.5 [−9.8, −2.2]</td>
+<td>−5.6</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' worst fall, 20 to 100 stocks, points</td>
+<td>−0.9 [−4.8, +1.6]</td>
+<td>−0.4 [−4.9, +1.7]</td>
+<td>−1.5 [−3.6, +0.8]</td>
+<td>−0.9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' worst fall, 5 to 20 stocks, points</td>
+<td>−8.6 [−14.6, −4.9]</td>
+<td>−8.6 [−13.5, −4.5]</td>
+<td>−8.4 [−13.4, −4.6]</td>
+<td>−8.5</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' worst fall, 20 to 100 stocks, points</td>
+<td>−2.4 [−5.7, −1.0]</td>
+<td>−2.3 [−5.1, −0.9]</td>
+<td>−2.3 [−5.4, −0.9]</td>
+<td>−2.3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Strategies' return per year, 5 to 20 stocks, points</td>
+<td>+0.4 [−0.6, +1.8]</td>
+<td>+1.4 [−0.1, +2.8]</td>
+<td>+2.1 [+0.4, +3.3]</td>
+<td>+1.3</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' return per year, 20 to 100 stocks, points</td>
+<td>−0.8 [−2.2, +0.6]</td>
+<td>−0.3 [−2.1, +1.3]</td>
+<td>−0.1 [−1.6, +1.0]</td>
+<td>−0.4</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Companies worth $10 billion or more</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+<th>Average</th>
+<th>Clear on all three</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategies' Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.13 (+15.3%) [+0.01, +0.27]</td>
+<td>+0.14 (+18.7%) [−0.01, +0.37]</td>
+<td>+0.17 (+21.0%) [+0.03, +0.39]</td>
+<td>+0.14 (+18.3%)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' Sharpe ratio, 20 to 100 stocks</td>
+<td>−0.06 (−6.0%) [−0.16, +0.12]</td>
+<td>+0.04 (+4.0%) [−0.08, +0.24]</td>
+<td>+0.06 (+6.7%) [−0.07, +0.24]</td>
+<td>+0.01 (+1.5%)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 5 to 20 stocks</td>
+<td>+0.14 (+22.9%) [+0.05, +0.32]</td>
+<td>+0.14 (+22.6%) [+0.02, +0.46]</td>
+<td>+0.17 (+25.6%) [+0.05, +0.52]</td>
+<td>+0.15 (+23.8%)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' Sharpe ratio, 20 to 100 stocks</td>
+<td>+0.05 (+6.7%) [+0.01, +0.16]</td>
+<td>+0.06 (+7.2%) [+0.00, +0.27]</td>
+<td>+0.07 (+8.4%) [+0.01, +0.33]</td>
+<td>+0.06 (+7.5%)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>The gap in Sharpe ratio, 5 to 20 stocks</td>
+<td>−0.01 [−0.13, +0.07]</td>
+<td>−0.00 [−0.17, +0.08]</td>
+<td>−0.01 [−0.20, +0.09]</td>
+<td>−0.01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>The gap in Sharpe ratio, 20 to 100 stocks</td>
+<td>−0.11 [−0.19, −0.00]</td>
+<td>−0.02 [−0.12, +0.07]</td>
+<td>−0.01 [−0.15, +0.06]</td>
+<td>−0.05</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' worst fall, 5 to 20 stocks, points</td>
+<td>−2.1 [−5.5, +0.6]</td>
+<td>−4.0 [−7.0, +0.1]</td>
+<td>−4.7 [−7.9, −1.2]</td>
+<td>−3.6</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' worst fall, 20 to 100 stocks, points</td>
+<td>−0.7 [−3.9, +1.4]</td>
+<td>−1.3 [−5.2, +1.2]</td>
+<td>−2.5 [−5.6, +1.1]</td>
+<td>−1.5</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Random portfolios' worst fall, 5 to 20 stocks, points</td>
+<td>−2.9 [−8.4, −1.4]</td>
+<td>−3.0 [−7.6, −1.2]</td>
+<td>−2.9 [−8.0, −1.2]</td>
+<td>−2.9</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Random portfolios' worst fall, 20 to 100 stocks, points</td>
+<td>−0.3 [−2.7, +0.0]</td>
+<td>−0.2 [−2.5, −0.1]</td>
+<td>−0.2 [−2.7, −0.1]</td>
+<td>−0.2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' return per year, 5 to 20 stocks, points</td>
+<td>+0.4 [−1.2, +1.8]</td>
+<td>+0.5 [−1.8, +2.0]</td>
+<td>+0.5 [−1.4, +2.5]</td>
+<td>+0.5</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Strategies' return per year, 20 to 100 stocks, points</td>
+<td>−2.1 [−3.5, −0.4]</td>
+<td>−0.9 [−2.8, +0.9]</td>
+<td>−1.0 [−3.1, +0.8]</td>
+<td>−1.3</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /changes -->
+
+<p>Among companies worth $10 billion or more, the strategies' Sharpe ratio rose from 5 to 20 stocks on all three sets of dates, and clearly on two of them.</p>
+<p><strong>How far apart the results are, before trading costs.</strong> The width of the range that holds the middle 80% of the Sharpe ratios, from the 10th to the 90th percentile, in the whole market. The study has no rule for calling a change in this width clear. It got narrower from 5 to 20 and from 20 to 100 stocks on all three sets of dates.</p>
+<!-- spread -->
+
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies: October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+<th>Average</th>
+<th>Random portfolios: October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+<th>Average</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>0.683</td>
+<td>0.751</td>
+<td>0.752</td>
+<td>0.729</td>
+<td>0.583</td>
+<td>0.601</td>
+<td>0.618</td>
+<td>0.601</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.660</td>
+<td>0.646</td>
+<td>0.695</td>
+<td>0.667</td>
+<td>0.491</td>
+<td>0.518</td>
+<td>0.534</td>
+<td>0.514</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0.554</td>
+<td>0.559</td>
+<td>0.599</td>
+<td>0.571</td>
+<td>0.438</td>
+<td>0.467</td>
+<td>0.482</td>
+<td>0.462</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.542</td>
+<td>0.524</td>
+<td>0.569</td>
+<td>0.545</td>
+<td>0.400</td>
+<td>0.430</td>
+<td>0.445</td>
+<td>0.425</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.483</td>
+<td>0.457</td>
+<td>0.522</td>
+<td>0.488</td>
+<td>0.351</td>
+<td>0.381</td>
+<td>0.395</td>
+<td>0.376</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.449</td>
+<td>0.409</td>
+<td>0.452</td>
+<td>0.437</td>
+<td>0.295</td>
+<td>0.324</td>
+<td>0.340</td>
+<td>0.320</td>
+</tr>
+<tr>
+<td>75</td>
+<td>0.380</td>
+<td>0.405</td>
+<td>0.428</td>
+<td>0.404</td>
+<td>0.255</td>
+<td>0.282</td>
+<td>0.306</td>
+<td>0.281</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.369</td>
+<td>0.386</td>
+<td>0.402</td>
+<td>0.385</td>
+<td>0.230</td>
+<td>0.256</td>
+<td>0.285</td>
+<td>0.257</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.304</td>
+<td>0.298</td>
+<td>0.313</td>
+<td>0.305</td>
+<td>0.180</td>
+<td>0.196</td>
+<td>0.238</td>
+<td>0.205</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /spread -->
+
+<p><strong>Return per year.</strong> The median strategy's and the median random portfolio's return per year in the whole market: the average of the three sets of dates, and in brackets the value on each set (the October study's dates, 30 days earlier, 60 days earlier). The columns after costs are at $1 per trade and 0.50% slippage. RSP's return comes from the fund's own price, with no trading costs.</p>
+<!-- returns -->
+
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies, before costs</th>
+<th>Strategies, after costs on $250,000</th>
+<th>Strategies, after costs on $25,000</th>
+<th>Random portfolios, before costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>12.7% (13.4, 12.4, 12.3)</td>
+<td>9.8% (10.4, 9.4, 9.4)</td>
+<td>9.7% (10.4, 9.3, 9.3)</td>
+<td>8.6% (8.1, 8.6, 9.1)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>13.5% (13.8, 13.2, 13.6)</td>
+<td>10.7% (11.0, 10.3, 10.7)</td>
+<td>10.6% (10.9, 10.2, 10.6)</td>
+<td>9.6% (9.2, 9.6, 10.1)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>14.0% (14.0, 13.6, 14.3)</td>
+<td>11.2% (11.3, 10.8, 11.5)</td>
+<td>11.0% (11.1, 10.6, 11.3)</td>
+<td>10.0% (9.6, 10.0, 10.4)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>14.1% (13.9, 13.8, 14.5)</td>
+<td>11.4% (11.4, 10.9, 11.8)</td>
+<td>11.1% (11.1, 10.7, 11.6)</td>
+<td>10.2% (9.8, 10.1, 10.6)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>14.0% (13.7, 13.9, 14.6)</td>
+<td>11.5% (11.4, 11.2, 12.0)</td>
+<td>11.2% (11.1, 10.9, 11.6)</td>
+<td>10.4% (10.0, 10.3, 10.8)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>14.0% (13.7, 13.9, 14.3)</td>
+<td>11.5% (11.2, 11.4, 11.9)</td>
+<td>10.9% (10.6, 10.9, 11.4)</td>
+<td>10.5% (10.1, 10.5, 11.0)</td>
+</tr>
+<tr>
+<td>75</td>
+<td>13.8% (13.4, 13.8, 14.3)</td>
+<td>11.5% (11.0, 11.3, 12.0)</td>
+<td>10.7% (10.3, 10.5, 11.2)</td>
+<td>10.6% (10.2, 10.5, 11.1)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>13.6% (13.1, 13.5, 14.3)</td>
+<td>11.4% (11.0, 11.2, 12.0)</td>
+<td>10.4% (10.0, 10.1, 11.0)</td>
+<td>10.6% (10.2, 10.6, 11.1)</td>
+</tr>
+<tr>
+<td>200</td>
+<td>13.3% (12.6, 13.2, 14.0)</td>
+<td>11.2% (10.6, 11.0, 11.9)</td>
+<td>9.2% (8.7, 9.0, 10.0)</td>
+<td>10.7% (10.3, 10.6, 11.2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>RSP over the same quarters: 11.7% (11.3, 11.6, 12.3) per year.</p>
+<!-- /returns -->
+
+<h2 id="1-the-rules-and-when-they-were-set">1. The rules and when they were set</h2>
+<p>The question, the measures and the rules for each verdict were written in the study's plan and committed on December 19, 2026, before the run. The headline sentence was fixed then as "From 10 to 100 stocks, the strategies' lead over random portfolios of the same size [grew / shrank / did not clearly change]", read on the whole market, before costs, on all three sets of dates.</p>
+<ul>
+<li><strong>The lead's verdict.</strong> For each count, the lead's difference from the lead at 10 stocks was computed on each reshuffle. It GROWS when the 95% range of that difference is above zero on all three sets of dates, SHRINKS when it is below zero on all three, and otherwise shows NO CLEAR CHANGE.</li>
+<li><strong>Where more stocks stop helping.</strong> For the strategies and for the random portfolios separately, the best count is the one with the highest median Sharpe ratio. A count passes when the 95% range of its difference from the best count includes zero. The answer is the smallest count that passes on all three sets of dates.</li>
+<li><strong>Said in advance about "no effect."</strong> If the lead showed NO CLEAR CHANGE at every count, the article would say that more stocks raised the Sharpe ratio about as much for random portfolios as for the strategies, so the count is a choice about costs and account size, not about the strategy's lead.</li>
+<li><strong>No switching.</strong> A NO CLEAR CHANGE headline would not switch to the return, the score, the second group of companies, another set of dates, another cost setting or one two-year period.</li>
+<li><strong>Changed after the first scoring: the limit on gains.</strong> The app's backtest engine counts one stock's gain in a quarter as at most 100%, and the plan kept that limit. It was taken out on December 22, 2026, after the first results were known and before publication, because it held the random portfolios back more than the strategies. The headline verdict was NO CLEAR CHANGE both ways. With the limit, more than about 15 stocks didn't clearly raise the random portfolios' Sharpe ratio; without it, they did. For the strategies, that number was about 15 both ways.</li>
+</ul>
+<h2 id="2-the-companies-the-dates-and-the-benchmarks">2. The companies, the dates and the benchmarks</h2>
+<p><strong>The whole market:</strong> every stock traded in the US with a share price above $5 on the rebalance date and a financial statement filed in the last 135 days. <strong>Companies worth $10 billion or more:</strong> the same rule, limited to that size. Only data public on each date was used. Each set of dates has 41 quarterly rebalances; quarters before them were used only to build the strategies.</p>
+<p><em>The funds' own prices. No trading costs are taken off.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Set of dates</th>
+<th>Span</th>
+<th>SPY Sharpe ratio</th>
+<th>SPY return per year</th>
+<th>SPY worst fall</th>
+<th>RSP Sharpe ratio</th>
+<th>RSP return per year</th>
+<th>RSP worst fall</th>
+<th>Companies per quarter (median / fewest): whole market, $10 billion or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The October study's dates</td>
+<td>2016-08-31 to 2026-07-10</td>
+<td>1.09</td>
+<td>+15.0%</td>
+<td>-33.7%</td>
+<td>0.80</td>
+<td>+11.3%</td>
+<td>-39.0%</td>
+<td>3338 / 3115, 725 / 543</td>
+</tr>
+<tr>
+<td>Every date 30 days earlier</td>
+<td>2016-08-01 to 2026-06-10</td>
+<td>1.09</td>
+<td>+14.9%</td>
+<td>-33.7%</td>
+<td>0.86</td>
+<td>+11.6%</td>
+<td>-39.0%</td>
+<td>3364 / 2991, 718 / 538</td>
+</tr>
+<tr>
+<td>Every date 60 days earlier</td>
+<td>2016-07-02 to 2026-05-11</td>
+<td>1.27</td>
+<td>+15.4%</td>
+<td>-33.7%</td>
+<td>0.95</td>
+<td>+12.3%</td>
+<td>-39.0%</td>
+<td>3405 / 3000, 741 / 527</td>
+</tr>
+</tbody>
+</table></div>
+<p>SPY is a fund that holds the S&amp;P 500 in proportion to company size, and RSP holds the same companies in equal amounts. RSP is the article's benchmark, because the strategies and the random portfolios hold equal amounts too. Both are measured over the same quarters, from their own prices. Their worst falls are the same on all three sets of dates, because both hit their low on March 23, 2020.</p>
+<h2 id="3-the-strategies-the-random-portfolios-and-the-measures">3. The strategies, the random portfolios and the measures</h2>
+<ol>
+<li><strong>Strategies.</strong> The same strategies the October study tested in each group: 500 in the whole market and 498 among companies worth $10 billion or more (the sweep tool drew 500 settings there, and two repeated an earlier draw, so each was counted once). The app's sweep tool made them: each blends one or more of the app's seven factors (ways to score companies, such as Momentum or Value), with settings picked at random and the builder's statistical test on. Each strategy was tested at 5, 10, 15, 20, 30, 50, 75 and 100 stocks, and at 200 in the whole market. Only the number of stocks changed. All of them were tested at every count on every set of dates, with no errors.</li>
+<li><strong>Returns.</strong> In this study, each quarter a strategy held its top-scoring stocks in equal amounts. A stock's return for the quarter is the app's backtest engine's own quarterly return for it, without the engine's limit of 100% on a gain. The limit stays only on gains where I could confirm the price was wrong: 10, 13 and 8 of them on the three sets of dates, out of 875, 753 and 694 gains above 100%. Losses that came from a wrong price were left as they are.</li>
+<li><strong>Random portfolios.</strong> For each strategy at each count, 500 random portfolios. Each quarter, a random portfolio holds as many stocks as the strategy held that quarter, drawn from the same companies with no company twice, in equal amounts. Each strategy has its own random seed. A quarter in which a strategy held only cash is left out for the strategy and its random portfolios alike.</li>
+<li><strong>Sharpe ratio.</strong> The average quarterly return divided by the standard deviation of the quarterly returns, times 2, over the quarters a strategy held stocks. No cash rate is subtracted (the app's own measure). It uses quarterly returns, so it misses the swings inside a quarter. A strategy that held stocks in fewer than 4 quarters isn't scored; that left 494 to 496 of the 500 in the whole market and 494 to 497 of the 498 in the second group (the "Strategies scored" column).</li>
+<li><strong>Lead over random.</strong> A strategy's Sharpe ratio minus the median Sharpe ratio of its own 500 random portfolios; the tables give the median over strategies. The article calls it the gap and measures it between the two medians in its chart, which gives about the same values. The lead in return is the same in points of return per year.</li>
+<li><strong>Worst fall.</strong> The largest drop from a previous high, measured on each day's closing prices, with dividends. A single close more than three times the closes on both sides of it, and above twice the price paid, was held down: 2, 1 and 7 days on the three sets of dates. One of them was the close reported that day. Leaving all of them in moves the medians by at most 0.2 points and changes none of the results. The plan measured it at quarter ends, with no verdict. The change to daily prices, and the ranges for the differences in falls in section 7, were added on December 22, 2026, after the quarter-end results were known. The table by period in section 7 starts each period with a new high.</li>
+<li><strong>Costs.</strong> The app's own rule: $1 per trade plus slippage on the money traded, 0.50% in the whole market and 0.10% for companies worth $10 billion or more (the other setting is in section 8), on accounts of $25,000 and $250,000. The two articles use the app's default instead, 0.10% for all companies on a $25,000 account. A random portfolio carries the same cost each quarter as the median strategy of its count, as on the app's sweep page. No taxes.</li>
+<li><strong>Whole shares.</strong> The returns don't account for buying whole shares. The tables give the share of picks whose price for one share was above one position's money on a $25,000 account.</li>
+<li><strong>Score.</strong> How many of 100 random portfolios a strategy beat; random picks score 50. It is before trading costs. Section 9 explains why the article doesn't use it.</li>
+</ol>
+<h2 id="4-the-lead-over-random-portfolios-the-verdicts">4. The lead over random portfolios: the verdicts</h2>
+<h3 id="the-whole-market">The whole market</h3>
+<p><strong>Headline rule (lead over random, Sharpe, before costs, 10 to 100 stocks): NO CLEAR CHANGE</strong> (grids 0, -30, -60: NO CLEAR CHANGE, NO CLEAR CHANGE, NO CLEAR CHANGE).</p>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-0.03 [-0.07, +0.02] NO CLEAR CHANGE</td>
+<td>-0.04 [-0.09, +0.01] NO CLEAR CHANGE</td>
+<td>-0.05 [-0.11, +0.01] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.01 [-0.02, +0.06] NO CLEAR CHANGE</td>
+<td>+0.01 [-0.02, +0.05] NO CLEAR CHANGE</td>
+<td>+0.05 [-0.01, +0.10] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.00 [-0.04, +0.07] NO CLEAR CHANGE</td>
+<td>+0.00 [-0.03, +0.06] NO CLEAR CHANGE</td>
+<td>+0.05 [-0.02, +0.14] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.01 [-0.05, +0.11] NO CLEAR CHANGE</td>
+<td>+0.02 [-0.04, +0.10] NO CLEAR CHANGE</td>
+<td>+0.05 [-0.02, +0.17] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>50</td>
+<td>-0.00 [-0.09, +0.13] NO CLEAR CHANGE</td>
+<td>+0.03 [-0.07, +0.13] NO CLEAR CHANGE</td>
+<td>+0.03 [-0.06, +0.18] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>75</td>
+<td>-0.02 [-0.12, +0.13] NO CLEAR CHANGE</td>
+<td>+0.01 [-0.11, +0.14] NO CLEAR CHANGE</td>
+<td>+0.02 [-0.09, +0.20] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>100</td>
+<td>-0.03 [-0.14, +0.13] NO CLEAR CHANGE</td>
+<td>-0.01 [-0.13, +0.15] NO CLEAR CHANGE</td>
+<td>+0.02 [-0.10, +0.20] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>200</td>
+<td>-0.07 [-0.21, +0.12] NO CLEAR CHANGE</td>
+<td>-0.04 [-0.21, +0.15] NO CLEAR CHANGE</td>
+<td>-0.01 [-0.17, +0.21] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="companies-worth-10-billion-or-more">Companies worth $10 billion or more</h3>
+<p><strong>Headline rule (lead over random, Sharpe, before costs, 10 to 100 stocks): NO CLEAR CHANGE</strong> (grids 0, -30, -60: SHRINKS, NO CLEAR CHANGE, NO CLEAR CHANGE).</p>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.01 [-0.05, +0.08] NO CLEAR CHANGE</td>
+<td>+0.00 [-0.05, +0.11] NO CLEAR CHANGE</td>
+<td>-0.01 [-0.07, +0.09] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>-0.00 [-0.05, +0.03] NO CLEAR CHANGE</td>
+<td>-0.01 [-0.04, +0.04] NO CLEAR CHANGE</td>
+<td>-0.01 [-0.07, +0.03] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td>-0.00 [-0.07, +0.03] NO CLEAR CHANGE</td>
+<td>-0.01 [-0.07, +0.04] NO CLEAR CHANGE</td>
+<td>-0.03 [-0.12, +0.04] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>30</td>
+<td>-0.04 [-0.10, +0.03] NO CLEAR CHANGE</td>
+<td>-0.00 [-0.09, +0.08] NO CLEAR CHANGE</td>
+<td>-0.03 [-0.18, +0.06] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>50</td>
+<td>-0.06 [-0.15, +0.02] NO CLEAR CHANGE</td>
+<td>-0.02 [-0.13, +0.08] NO CLEAR CHANGE</td>
+<td>-0.02 [-0.21, +0.08] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>75</td>
+<td>-0.09 [-0.19, -0.00] SHRINKS</td>
+<td>-0.03 [-0.15, +0.09] NO CLEAR CHANGE</td>
+<td>-0.04 [-0.22, +0.08] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+<tr>
+<td>100</td>
+<td>-0.10 [-0.22, -0.01] SHRINKS</td>
+<td>-0.03 [-0.16, +0.09] NO CLEAR CHANGE</td>
+<td>-0.05 [-0.25, +0.06] NO CLEAR CHANGE</td>
+<td><strong>NO CLEAR CHANGE</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>At 100 stocks the strategies in this group pick from a median of 718 to 741 companies per quarter (527 to 543 in the quarter with the fewest), so a strategy and its random portfolios hold more and more of the same companies as the count grows, and the lead has to shrink. On the October study's dates it shrank clearly at 100 stocks; on the other two sets of dates it did not.</p>
+<p><img alt="The strategies' lead over random portfolios by number of stocks, both groups" src="/assets/holdings-count/hc2_lead_over_random.png" /></p>
+<p><em>The lead over random portfolios by number of stocks, before trading costs. The shaded band is the 95% range of the lead itself on the October study's dates. It is not the range the verdict uses: the verdict uses the range of each count's lead minus the lead at 10 stocks, in the tables above.</em></p>
+<p><img alt="Histograms of Sharpe ratio at 10, 30 and 100 stocks for both groups" src="/assets/holdings-count/hc3_histograms_10_30_100.png" /></p>
+<p><em>Every strategy's Sharpe ratio (green) and its random portfolios' (gray) at 10, 30 and 100 stocks, both groups, before trading costs, the three sets of dates together.</em></p>
+<h2 id="5-where-more-stocks-stop-helping">5. Where more stocks stop helping</h2>
+<p><img alt="Median Sharpe ratio by number of stocks on each set of dates, both groups, with RSP" src="/assets/holdings-count/hc1_sharpe_by_count.png" /></p>
+<p><em>Median Sharpe ratio by number of stocks, before trading costs, on each set of dates.</em></p>
+<h3 id="the-whole-market_1">The whole market</h3>
+<p><em>Each row names its costs. After costs means $1 per trade and 0.50% slippage.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Side</th>
+<th>Costs</th>
+<th>Best count (October study's dates, 30 days earlier, 60 days earlier)</th>
+<th>Smallest count passing on all three</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>strategies</td>
+<td>before costs</td>
+<td>50, 50, 100</td>
+<td><strong>15</strong></td>
+</tr>
+<tr>
+<td>strategies</td>
+<td>$25,000 account</td>
+<td>50, 50, 50</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td>strategies</td>
+<td>$250,000 account</td>
+<td>75, 75, 100</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td>random</td>
+<td>before costs</td>
+<td>200, 200, 200</td>
+<td><strong>200</strong></td>
+</tr>
+<tr>
+<td>random</td>
+<td>$25,000 account</td>
+<td>75, 75, 75</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td>random</td>
+<td>$250,000 account</td>
+<td>200, 200, 200</td>
+<td><strong>200</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="companies-worth-10-billion-or-more_1">Companies worth $10 billion or more</h3>
+<p><em>Each row names its costs. After costs means $1 per trade and 0.10% slippage.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Side</th>
+<th>Costs</th>
+<th>Best count (October study's dates, 30 days earlier, 60 days earlier)</th>
+<th>Smallest count passing on all three</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>strategies</td>
+<td>before costs</td>
+<td>20, 75, 75</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td>strategies</td>
+<td>$25,000 account</td>
+<td>20, 30, 50</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td>strategies</td>
+<td>$250,000 account</td>
+<td>20, 75, 75</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td>random</td>
+<td>before costs</td>
+<td>100, 100, 100</td>
+<td><strong>100</strong></td>
+</tr>
+<tr>
+<td>random</td>
+<td>$25,000 account</td>
+<td>50, 75, 75</td>
+<td><strong>20</strong></td>
+</tr>
+<tr>
+<td>random</td>
+<td>$250,000 account</td>
+<td>100, 100, 100</td>
+<td><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="The strategies' median Sharpe ratio before costs and after costs on $250,000 and $25,000 accounts, both groups, with RSP" src="/assets/holdings-count/hc5_sharpe_after_costs.png" /></p>
+<p><em>The strategies' median Sharpe ratio before trading costs, and after costs on two account sizes at $1 per trade and the slippage named in the chart, on each set of dates.</em></p>
+<p>For the strategies in the whole market, before costs and on both accounts, the count sits close to the rule's line, so a slightly different draw could move it. For the random portfolios before costs in the whole market, the gains past 50 stocks are small: the median Sharpe ratio at 50, 75 and 100 stocks is 0.01 to 0.04 below the one at 200, too small a difference to say whether it's clear.</p>
+<h2 id="6-the-whole-market-on-each-set-of-dates">6. The whole market, on each set of dates</h2>
+<h3 id="on-the-october-studys-dates">On the October study's dates</h3>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies scored</th>
+<th>Lead over random (Sharpe ratio)</th>
+<th>Strategies' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Random portfolios' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Lead over random (return, points per year)</th>
+<th>Score (of 100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>494</td>
+<td>+0.31 [+0.13, +0.51]</td>
+<td>+0.73 [+0.32, +1.13]</td>
+<td>0.35 to 1.03</td>
+<td>+0.41 [+0.07, +0.73]</td>
+<td>0.12 to 0.70</td>
+<td>+5.4 [+0.1, +9.8]</td>
+<td>93 [66, 95]</td>
+</tr>
+<tr>
+<td>10</td>
+<td>494</td>
+<td>+0.34 [+0.15, +0.56]</td>
+<td>+0.82 [+0.36, +1.30]</td>
+<td>0.45 to 1.11</td>
+<td>+0.48 [+0.09, +0.85]</td>
+<td>0.24 to 0.73</td>
+<td>+4.9 [-0.7, +9.3]</td>
+<td>97 [71, 98]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>494</td>
+<td>+0.35 [+0.16, +0.59]</td>
+<td>+0.86 [+0.38, +1.41]</td>
+<td>0.55 to 1.11</td>
+<td>+0.51 [+0.09, +0.91]</td>
+<td>0.30 to 0.74</td>
+<td>+4.6 [-1.0, +9.0]</td>
+<td>98 [76, 99]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>494</td>
+<td>+0.34 [+0.15, +0.61]</td>
+<td>+0.88 [+0.39, +1.47]</td>
+<td>0.59 to 1.13</td>
+<td>+0.53 [+0.10, +0.95]</td>
+<td>0.34 to 0.74</td>
+<td>+4.2 [-1.2, +8.8]</td>
+<td>99 [77, 100]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>494</td>
+<td>+0.35 [+0.16, +0.64]</td>
+<td>+0.91 [+0.40, +1.53]</td>
+<td>0.64 to 1.12</td>
+<td>+0.55 [+0.11, +0.99]</td>
+<td>0.38 to 0.74</td>
+<td>+3.7 [-1.7, +8.4]</td>
+<td>100 [82, 100]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>494</td>
+<td>+0.34 [+0.15, +0.64]</td>
+<td>+0.91 [+0.41, +1.61]</td>
+<td>0.67 to 1.12</td>
+<td>+0.56 [+0.11, +1.03]</td>
+<td>0.43 to 0.73</td>
+<td>+3.5 [-2.1, +7.8]</td>
+<td>100 [86, 100]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>494</td>
+<td>+0.32 [+0.14, +0.63]</td>
+<td>+0.91 [+0.41, +1.61]</td>
+<td>0.70 to 1.08</td>
+<td>+0.57 [+0.11, +1.05]</td>
+<td>0.46 to 0.72</td>
+<td>+3.2 [-2.5, +7.3]</td>
+<td>100 [89, 100]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>494</td>
+<td>+0.31 [+0.13, +0.63]</td>
+<td>+0.90 [+0.40, +1.62]</td>
+<td>0.70 to 1.07</td>
+<td>+0.58 [+0.11, +1.06]</td>
+<td>0.48 to 0.71</td>
+<td>+2.8 [-2.6, +7.0]</td>
+<td>100 [90, 100]</td>
+</tr>
+<tr>
+<td>200</td>
+<td>494</td>
+<td>+0.27 [+0.10, +0.58]</td>
+<td>+0.87 [+0.38, +1.59]</td>
+<td>0.71 to 1.02</td>
+<td>+0.59 [+0.12, +1.08]</td>
+<td>0.51 to 0.69</td>
+<td>+2.3 [-2.9, +6.1]</td>
+<td>100 [92, 100]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' median worst fall</th>
+<th>middle 80%</th>
+<th>Random portfolios' median worst fall</th>
+<th>middle 80%</th>
+<th>Median return per year (strategies / random portfolios)</th>
+<th>Picks priced above one position at $25,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-42.9% [-53.3%, -27.3%]</td>
+<td>-59.7% to -33.2%</td>
+<td>-53.6% [-66.0%, -38.6%]</td>
+<td>-66.4% to -41.0%</td>
+<td>+13.4% / +8.1%</td>
+<td>0.2%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>-40.3% [-49.8%, -23.5%]</td>
+<td>-52.2% to -32.2%</td>
+<td>-47.9% [-61.4%, -31.3%]</td>
+<td>-57.6% to -37.9%</td>
+<td>+13.8% / +9.2%</td>
+<td>0.6%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>-39.0% [-48.1%, -22.1%]</td>
+<td>-48.8% to -31.3%</td>
+<td>-46.0% [-59.1%, -28.6%]</td>
+<td>-54.1% to -37.2%</td>
+<td>+14.0% / +9.6%</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>-38.6% [-47.8%, -21.7%]</td>
+<td>-48.5% to -31.7%</td>
+<td>-45.0% [-58.3%, -27.1%]</td>
+<td>-52.3% to -37.1%</td>
+<td>+13.9% / +9.8%</td>
+<td>1.6%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>-38.3% [-47.4%, -20.9%]</td>
+<td>-47.2% to -32.4%</td>
+<td>-44.1% [-57.4%, -25.8%]</td>
+<td>-50.2% to -37.3%</td>
+<td>+13.7% / +10.0%</td>
+<td>2.2%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>-37.5% [-47.2%, -20.1%]</td>
+<td>-46.3% to -32.5%</td>
+<td>-43.3% [-56.7%, -24.4%]</td>
+<td>-47.9% to -37.9%</td>
+<td>+13.7% / +10.1%</td>
+<td>4.3%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>-37.6% [-47.3%, -19.6%]</td>
+<td>-45.4% to -32.7%</td>
+<td>-42.9% [-56.5%, -23.9%]</td>
+<td>-46.5% to -38.5%</td>
+<td>+13.4% / +10.2%</td>
+<td>8.4%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>-37.7% [-47.3%, -19.2%]</td>
+<td>-44.6% to -32.6%</td>
+<td>-42.6% [-56.4%, -23.7%]</td>
+<td>-45.5% to -38.9%</td>
+<td>+13.1% / +10.2%</td>
+<td>12.6%</td>
+</tr>
+<tr>
+<td>200</td>
+<td>-38.3% [-47.5%, -18.8%]</td>
+<td>-43.5% to -33.0%</td>
+<td>-42.3% [-56.3%, -23.1%]</td>
+<td>-44.3% to -39.6%</td>
+<td>+12.6% / +10.3%</td>
+<td>27.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>After trading costs of $1 per trade and 0.50% slippage, on two account sizes.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Sharpe ratio at $250,000 (strategies / random portfolios)</th>
+<th>Sharpe ratio at $25,000 (strategies / random portfolios)</th>
+<th>Cost at $250,000 (points per year)</th>
+<th>Cost at $25,000 (points per year)</th>
+<th>Trades per year</th>
+<th>Share of the portfolio traded per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.60 [+0.19, +0.99] / +0.31 [-0.03, +0.64]</td>
+<td>+0.59 [+0.19, +0.98] / +0.31 [-0.04, +0.63]</td>
+<td>2.98 [2.65, 3.32]</td>
+<td>3.07 [2.72, 3.40]</td>
+<td>26</td>
+<td>259%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0.68 [+0.23, +1.13] / +0.38 [-0.02, +0.75]</td>
+<td>+0.67 [+0.22, +1.12] / +0.37 [-0.02, +0.74]</td>
+<td>2.85 [2.50, 3.14]</td>
+<td>2.99 [2.63, 3.29]</td>
+<td>49</td>
+<td>245%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.73 [+0.25, +1.24] / +0.41 [-0.01, +0.81]</td>
+<td>+0.72 [+0.24, +1.22] / +0.40 [-0.02, +0.80]</td>
+<td>2.75 [2.42, 3.04]</td>
+<td>2.94 [2.59, 3.25]</td>
+<td>70</td>
+<td>233%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.74 [+0.24, +1.30] / +0.42 [-0.01, +0.84]</td>
+<td>+0.72 [+0.23, +1.28] / +0.41 [-0.02, +0.83]</td>
+<td>2.69 [2.35, 2.97]</td>
+<td>2.94 [2.58, 3.24]</td>
+<td>90</td>
+<td>224%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.76 [+0.27, +1.37] / +0.44 [-0.00, +0.88]</td>
+<td>+0.74 [+0.25, +1.34] / +0.43 [-0.02, +0.86]</td>
+<td>2.60 [2.28, 2.89]</td>
+<td>2.95 [2.60, 3.28]</td>
+<td>130</td>
+<td>217%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.78 [+0.27, +1.42] / +0.46 [+0.00, +0.91]</td>
+<td>+0.74 [+0.24, +1.37] / +0.44 [-0.02, +0.89]</td>
+<td>2.44 [2.14, 2.75]</td>
+<td>3.01 [2.63, 3.37]</td>
+<td>206</td>
+<td>206%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+0.78 [+0.27, +1.46] / +0.48 [+0.01, +0.93]</td>
+<td>+0.74 [+0.24, +1.39] / +0.44 [-0.03, +0.90]</td>
+<td>2.34 [2.03, 2.65]</td>
+<td>3.17 [2.74, 3.55]</td>
+<td>289</td>
+<td>193%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+0.78 [+0.28, +1.45] / +0.48 [+0.01, +0.95]</td>
+<td>+0.72 [+0.22, +1.37] / +0.44 [-0.04, +0.90]</td>
+<td>2.26 [1.97, 2.56]</td>
+<td>3.32 [2.88, 3.74]</td>
+<td>369</td>
+<td>184%</td>
+</tr>
+<tr>
+<td>200</td>
+<td>+0.75 [+0.27, +1.42] / +0.50 [+0.02, +0.97]</td>
+<td>+0.63 [+0.17, +1.28] / +0.42 [-0.08, +0.89]</td>
+<td>2.10 [1.81, 2.36]</td>
+<td>4.02 [3.47, 4.52]</td>
+<td>648</td>
+<td>162%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two-year periods, lead (Sharpe) at 100 minus at 10: S1 -0.34, H1 -0.11, H2 +0.12, H3 -0.01, H4 -0.06 (up in 1 of 5, down in 4 of 5).</p>
+<h3 id="on-every-date-30-days-earlier">On every date 30 days earlier</h3>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies scored</th>
+<th>Lead over random (Sharpe ratio)</th>
+<th>Strategies' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Random portfolios' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Lead over random (return, points per year)</th>
+<th>Score (of 100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>494</td>
+<td>+0.25 [+0.06, +0.47]</td>
+<td>+0.69 [+0.24, +1.20]</td>
+<td>0.32 to 1.07</td>
+<td>+0.44 [+0.04, +0.85]</td>
+<td>0.14 to 0.74</td>
+<td>+3.9 [-1.4, +9.3]</td>
+<td>88 [58, 93]</td>
+</tr>
+<tr>
+<td>10</td>
+<td>494</td>
+<td>+0.29 [+0.10, +0.53]</td>
+<td>+0.81 [+0.30, +1.40]</td>
+<td>0.47 to 1.12</td>
+<td>+0.52 [+0.06, +1.02]</td>
+<td>0.27 to 0.79</td>
+<td>+3.9 [-1.2, +8.5]</td>
+<td>94 [64, 97]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>494</td>
+<td>+0.30 [+0.11, +0.55]</td>
+<td>+0.85 [+0.33, +1.51]</td>
+<td>0.56 to 1.12</td>
+<td>+0.56 [+0.06, +1.10]</td>
+<td>0.34 to 0.80</td>
+<td>+3.7 [-1.1, +8.0]</td>
+<td>96 [68, 98]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>494</td>
+<td>+0.29 [+0.13, +0.55]</td>
+<td>+0.88 [+0.34, +1.59]</td>
+<td>0.61 to 1.14</td>
+<td>+0.58 [+0.06, +1.16]</td>
+<td>0.38 to 0.81</td>
+<td>+3.5 [-1.1, +7.8]</td>
+<td>97 [71, 99]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>494</td>
+<td>+0.31 [+0.15, +0.55]</td>
+<td>+0.92 [+0.36, +1.68]</td>
+<td>0.68 to 1.13</td>
+<td>+0.60 [+0.06, +1.23]</td>
+<td>0.43 to 0.81</td>
+<td>+3.5 [-1.2, +7.3]</td>
+<td>99 [79, 100]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>494</td>
+<td>+0.32 [+0.16, +0.57]</td>
+<td>+0.95 [+0.37, +1.77]</td>
+<td>0.73 to 1.14</td>
+<td>+0.62 [+0.06, +1.27]</td>
+<td>0.48 to 0.80</td>
+<td>+3.5 [-1.4, +7.2]</td>
+<td>100 [86, 100]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>494</td>
+<td>+0.30 [+0.16, +0.56]</td>
+<td>+0.94 [+0.37, +1.82]</td>
+<td>0.74 to 1.15</td>
+<td>+0.64 [+0.06, +1.31]</td>
+<td>0.51 to 0.80</td>
+<td>+3.2 [-1.4, +6.8]</td>
+<td>100 [88, 100]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>494</td>
+<td>+0.28 [+0.15, +0.55]</td>
+<td>+0.93 [+0.36, +1.84]</td>
+<td>0.76 to 1.14</td>
+<td>+0.64 [+0.06, +1.34]</td>
+<td>0.54 to 0.79</td>
+<td>+2.9 [-1.8, +6.5]</td>
+<td>100 [90, 100]</td>
+</tr>
+<tr>
+<td>200</td>
+<td>494</td>
+<td>+0.25 [+0.12, +0.51]</td>
+<td>+0.91 [+0.34, +1.84]</td>
+<td>0.78 to 1.08</td>
+<td>+0.65 [+0.06, +1.37]</td>
+<td>0.57 to 0.77</td>
+<td>+2.5 [-2.1, +6.0]</td>
+<td>100 [93, 100]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' median worst fall</th>
+<th>middle 80%</th>
+<th>Random portfolios' median worst fall</th>
+<th>middle 80%</th>
+<th>Median return per year (strategies / random portfolios)</th>
+<th>Picks priced above one position at $25,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-43.8% [-55.9%, -28.4%]</td>
+<td>-62.2% to -31.4%</td>
+<td>-53.4% [-68.2%, -37.0%]</td>
+<td>-65.7% to -41.3%</td>
+<td>+12.4% / +8.6%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>-39.7% [-51.7%, -23.8%]</td>
+<td>-54.5% to -30.8%</td>
+<td>-47.8% [-64.3%, -30.0%]</td>
+<td>-56.9% to -38.4%</td>
+<td>+13.2% / +9.6%</td>
+<td>0.5%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>-37.8% [-51.1%, -21.9%]</td>
+<td>-52.3% to -31.2%</td>
+<td>-45.8% [-63.0%, -27.2%]</td>
+<td>-53.4% to -37.7%</td>
+<td>+13.6% / +10.0%</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>-37.7% [-50.5%, -21.0%]</td>
+<td>-50.3% to -31.5%</td>
+<td>-44.8% [-62.3%, -26.0%]</td>
+<td>-51.4% to -37.5%</td>
+<td>+13.8% / +10.1%</td>
+<td>1.7%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>-37.1% [-49.3%, -19.7%]</td>
+<td>-47.6% to -31.6%</td>
+<td>-43.8% [-61.6%, -24.6%]</td>
+<td>-49.3% to -37.6%</td>
+<td>+13.9% / +10.3%</td>
+<td>2.5%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>-36.8% [-48.2%, -18.9%]</td>
+<td>-45.6% to -31.9%</td>
+<td>-43.1% [-61.2%, -23.7%]</td>
+<td>-47.3% to -38.1%</td>
+<td>+13.9% / +10.5%</td>
+<td>4.8%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>-37.0% [-48.3%, -18.8%]</td>
+<td>-44.8% to -32.6%</td>
+<td>-42.7% [-61.0%, -23.4%]</td>
+<td>-46.1% to -38.6%</td>
+<td>+13.8% / +10.5%</td>
+<td>8.6%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>-37.3% [-49.1%, -18.6%]</td>
+<td>-44.4% to -32.7%</td>
+<td>-42.5% [-60.9%, -23.2%]</td>
+<td>-45.4% to -38.9%</td>
+<td>+13.5% / +10.6%</td>
+<td>12.8%</td>
+</tr>
+<tr>
+<td>200</td>
+<td>-37.9% [-50.0%, -18.5%]</td>
+<td>-43.1% to -34.2%</td>
+<td>-42.2% [-60.7%, -22.9%]</td>
+<td>-44.2% to -39.7%</td>
+<td>+13.2% / +10.6%</td>
+<td>27.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>After trading costs of $1 per trade and 0.50% slippage, on two account sizes.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Sharpe ratio at $250,000 (strategies / random portfolios)</th>
+<th>Sharpe ratio at $25,000 (strategies / random portfolios)</th>
+<th>Cost at $250,000 (points per year)</th>
+<th>Cost at $25,000 (points per year)</th>
+<th>Trades per year</th>
+<th>Share of the portfolio traded per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.55 [+0.10, +1.05] / +0.33 [-0.08, +0.73]</td>
+<td>+0.55 [+0.10, +1.04] / +0.33 [-0.09, +0.72]</td>
+<td>3.19 [2.92, 3.50]</td>
+<td>3.27 [3.00, 3.59]</td>
+<td>28</td>
+<td>280%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0.66 [+0.14, +1.23] / +0.40 [-0.08, +0.88]</td>
+<td>+0.65 [+0.14, +1.22] / +0.39 [-0.09, +0.87]</td>
+<td>3.06 [2.78, 3.35]</td>
+<td>3.20 [2.93, 3.51]</td>
+<td>52</td>
+<td>262%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.70 [+0.18, +1.32] / +0.43 [-0.08, +0.96]</td>
+<td>+0.69 [+0.16, +1.31] / +0.42 [-0.09, +0.95]</td>
+<td>2.98 [2.71, 3.24]</td>
+<td>3.18 [2.91, 3.47]</td>
+<td>77</td>
+<td>255%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.73 [+0.20, +1.40] / +0.45 [-0.08, +1.01]</td>
+<td>+0.71 [+0.18, +1.38] / +0.44 [-0.09, +1.00]</td>
+<td>2.93 [2.65, 3.16]</td>
+<td>3.19 [2.90, 3.46]</td>
+<td>99</td>
+<td>248%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.76 [+0.22, +1.48] / +0.47 [-0.08, +1.07]</td>
+<td>+0.74 [+0.20, +1.45] / +0.46 [-0.10, +1.05]</td>
+<td>2.80 [2.56, 3.05]</td>
+<td>3.18 [2.90, 3.49]</td>
+<td>142</td>
+<td>237%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.79 [+0.23, +1.57] / +0.50 [-0.08, +1.14]</td>
+<td>+0.76 [+0.20, +1.52] / +0.47 [-0.10, +1.10]</td>
+<td>2.65 [2.40, 2.90]</td>
+<td>3.26 [2.94, 3.58]</td>
+<td>221</td>
+<td>221%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+0.80 [+0.23, +1.63] / +0.51 [-0.07, +1.18]</td>
+<td>+0.75 [+0.19, +1.55] / +0.47 [-0.11, +1.12]</td>
+<td>2.54 [2.29, 2.79]</td>
+<td>3.38 [3.05, 3.77]</td>
+<td>313</td>
+<td>209%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+0.79 [+0.23, +1.64] / +0.52 [-0.07, +1.20]</td>
+<td>+0.72 [+0.17, +1.54] / +0.47 [-0.12, +1.13]</td>
+<td>2.45 [2.22, 2.69]</td>
+<td>3.53 [3.20, 3.98]</td>
+<td>397</td>
+<td>199%</td>
+</tr>
+<tr>
+<td>200</td>
+<td>+0.78 [+0.23, +1.67] / +0.54 [-0.06, +1.23]</td>
+<td>+0.66 [+0.11, +1.49] / +0.44 [-0.16, +1.11]</td>
+<td>2.25 [2.03, 2.50]</td>
+<td>4.28 [3.81, 4.86]</td>
+<td>702</td>
+<td>175%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two-year periods, lead (Sharpe) at 100 minus at 10: S1 -0.10, H1 -0.20, H2 +0.14, H3 +0.09, H4 +0.07 (up in 3 of 5, down in 2 of 5).</p>
+<h3 id="on-every-date-60-days-earlier">On every date 60 days earlier</h3>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies scored</th>
+<th>Lead over random (Sharpe ratio)</th>
+<th>Strategies' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Random portfolios' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Lead over random (return, points per year)</th>
+<th>Score (of 100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>496</td>
+<td>+0.27 [+0.08, +0.55]</td>
+<td>+0.74 [+0.34, +1.24]</td>
+<td>0.37 to 1.12</td>
+<td>+0.46 [+0.08, +0.89]</td>
+<td>0.16 to 0.78</td>
+<td>+3.5 [-3.0, +9.0]</td>
+<td>89 [59, 95]</td>
+</tr>
+<tr>
+<td>10</td>
+<td>496</td>
+<td>+0.32 [+0.10, +0.61]</td>
+<td>+0.86 [+0.38, +1.49]</td>
+<td>0.49 to 1.18</td>
+<td>+0.55 [+0.10, +1.08]</td>
+<td>0.29 to 0.83</td>
+<td>+3.5 [-2.7, +8.7]</td>
+<td>95 [64, 98]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>496</td>
+<td>+0.37 [+0.13, +0.67]</td>
+<td>+0.95 [+0.43, +1.66]</td>
+<td>0.63 to 1.23</td>
+<td>+0.59 [+0.11, +1.18]</td>
+<td>0.37 to 0.85</td>
+<td>+3.9 [-2.2, +8.9]</td>
+<td>98 [70, 99]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>496</td>
+<td>+0.37 [+0.13, +0.68]</td>
+<td>+0.98 [+0.44, +1.76]</td>
+<td>0.68 to 1.25</td>
+<td>+0.61 [+0.11, +1.25]</td>
+<td>0.41 to 0.85</td>
+<td>+3.8 [-2.2, +8.6]</td>
+<td>99 [74, 100]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>496</td>
+<td>+0.38 [+0.14, +0.69]</td>
+<td>+1.02 [+0.45, +1.85]</td>
+<td>0.73 to 1.26</td>
+<td>+0.64 [+0.11, +1.33]</td>
+<td>0.46 to 0.86</td>
+<td>+3.7 [-2.0, +8.2]</td>
+<td>100 [78, 100]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>496</td>
+<td>+0.35 [+0.14, +0.67]</td>
+<td>+1.02 [+0.45, +1.94]</td>
+<td>0.79 to 1.24</td>
+<td>+0.67 [+0.11, +1.41]</td>
+<td>0.52 to 0.86</td>
+<td>+3.4 [-2.2, +7.7]</td>
+<td>100 [81, 100]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>496</td>
+<td>+0.34 [+0.14, +0.67]</td>
+<td>+1.04 [+0.44, +2.04]</td>
+<td>0.81 to 1.24</td>
+<td>+0.69 [+0.12, +1.47]</td>
+<td>0.56 to 0.86</td>
+<td>+3.3 [-2.1, +7.4]</td>
+<td>100 [85, 100]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>496</td>
+<td>+0.34 [+0.14, +0.68]</td>
+<td>+1.04 [+0.44, +2.06]</td>
+<td>0.83 to 1.23</td>
+<td>+0.69 [+0.12, +1.50]</td>
+<td>0.58 to 0.86</td>
+<td>+3.2 [-2.2, +7.1]</td>
+<td>100 [88, 100]</td>
+</tr>
+<tr>
+<td>200</td>
+<td>496</td>
+<td>+0.32 [+0.14, +0.64]</td>
+<td>+1.03 [+0.42, +2.12]</td>
+<td>0.86 to 1.17</td>
+<td>+0.71 [+0.12, +1.55]</td>
+<td>0.62 to 0.86</td>
+<td>+2.8 [-2.3, +6.3]</td>
+<td>100 [93, 100]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' median worst fall</th>
+<th>middle 80%</th>
+<th>Random portfolios' median worst fall</th>
+<th>middle 80%</th>
+<th>Median return per year (strategies / random portfolios)</th>
+<th>Picks priced above one position at $25,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-44.3% [-50.4%, -28.4%]</td>
+<td>-59.8% to -33.0%</td>
+<td>-53.7% [-65.5%, -37.4%]</td>
+<td>-66.0% to -41.8%</td>
+<td>+12.3% / +9.1%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>-40.0% [-46.1%, -24.8%]</td>
+<td>-51.7% to -32.6%</td>
+<td>-48.1% [-61.4%, -30.6%]</td>
+<td>-57.4% to -38.8%</td>
+<td>+13.6% / +10.1%</td>
+<td>0.6%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>-38.3% [-44.8%, -23.0%]</td>
+<td>-49.2% to -31.8%</td>
+<td>-46.2% [-59.5%, -28.1%]</td>
+<td>-54.0% to -37.9%</td>
+<td>+14.3% / +10.4%</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>-37.8% [-44.0%, -22.3%]</td>
+<td>-47.1% to -32.0%</td>
+<td>-45.3% [-58.6%, -26.9%]</td>
+<td>-52.1% to -37.6%</td>
+<td>+14.5% / +10.6%</td>
+<td>1.6%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>-36.9% [-43.7%, -21.6%]</td>
+<td>-45.1% to -32.0%</td>
+<td>-44.4% [-58.1%, -25.5%]</td>
+<td>-49.9% to -37.5%</td>
+<td>+14.6% / +10.8%</td>
+<td>2.4%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>-36.3% [-43.6%, -20.9%]</td>
+<td>-43.4% to -32.2%</td>
+<td>-43.6% [-57.6%, -24.6%]</td>
+<td>-47.7% to -37.7%</td>
+<td>+14.3% / +11.0%</td>
+<td>4.6%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>-36.1% [-43.7%, -20.7%]</td>
+<td>-42.3% to -32.6%</td>
+<td>-43.2% [-57.2%, -23.9%]</td>
+<td>-46.4% to -37.6%</td>
+<td>+14.3% / +11.1%</td>
+<td>8.3%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>-36.2% [-43.9%, -20.4%]</td>
+<td>-42.5% to -32.8%</td>
+<td>-42.9% [-57.1%, -23.7%]</td>
+<td>-45.7% to -37.4%</td>
+<td>+14.3% / +11.1%</td>
+<td>12.3%</td>
+</tr>
+<tr>
+<td>200</td>
+<td>-37.0% [-44.9%, -20.0%]</td>
+<td>-41.6% to -33.0%</td>
+<td>-42.6% [-56.8%, -23.3%]</td>
+<td>-44.5% to -36.5%</td>
+<td>+14.0% / +11.2%</td>
+<td>27.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>After trading costs of $1 per trade and 0.50% slippage, on two account sizes.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Sharpe ratio at $250,000 (strategies / random portfolios)</th>
+<th>Sharpe ratio at $25,000 (strategies / random portfolios)</th>
+<th>Cost at $250,000 (points per year)</th>
+<th>Cost at $25,000 (points per year)</th>
+<th>Trades per year</th>
+<th>Share of the portfolio traded per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.59 [+0.19, +1.07] / +0.36 [-0.03, +0.77]</td>
+<td>+0.59 [+0.19, +1.06] / +0.35 [-0.04, +0.77]</td>
+<td>3.08 [2.76, 3.37]</td>
+<td>3.16 [2.84, 3.46]</td>
+<td>27</td>
+<td>268%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0.71 [+0.25, +1.30] / +0.43 [-0.02, +0.94]</td>
+<td>+0.71 [+0.24, +1.29] / +0.42 [-0.03, +0.94]</td>
+<td>2.93 [2.64, 3.22]</td>
+<td>3.07 [2.76, 3.37]</td>
+<td>50</td>
+<td>252%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.79 [+0.28, +1.45] / +0.47 [-0.02, +1.04]</td>
+<td>+0.78 [+0.27, +1.44] / +0.46 [-0.03, +1.03]</td>
+<td>2.86 [2.56, 3.13]</td>
+<td>3.06 [2.74, 3.35]</td>
+<td>72</td>
+<td>241%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.82 [+0.30, +1.53] / +0.49 [-0.02, +1.09]</td>
+<td>+0.81 [+0.28, +1.52] / +0.48 [-0.03, +1.08]</td>
+<td>2.79 [2.49, 3.06]</td>
+<td>3.04 [2.72, 3.34]</td>
+<td>94</td>
+<td>236%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.86 [+0.31, +1.62] / +0.52 [-0.01, +1.18]</td>
+<td>+0.84 [+0.29, +1.59] / +0.50 [-0.03, +1.16]</td>
+<td>2.66 [2.38, 2.95]</td>
+<td>3.03 [2.72, 3.35]</td>
+<td>135</td>
+<td>225%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.88 [+0.31, +1.73] / +0.55 [+0.00, +1.26]</td>
+<td>+0.84 [+0.28, +1.69] / +0.52 [-0.03, +1.23]</td>
+<td>2.51 [2.25, 2.80]</td>
+<td>3.07 [2.76, 3.42]</td>
+<td>210</td>
+<td>210%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+0.89 [+0.31, +1.81] / +0.57 [+0.01, +1.31]</td>
+<td>+0.84 [+0.27, +1.72] / +0.53 [-0.04, +1.26]</td>
+<td>2.40 [2.15, 2.68]</td>
+<td>3.17 [2.85, 3.58]</td>
+<td>298</td>
+<td>199%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+0.91 [+0.31, +1.84] / +0.58 [+0.01, +1.35]</td>
+<td>+0.84 [+0.26, +1.76] / +0.53 [-0.04, +1.28]</td>
+<td>2.32 [2.08, 2.59]</td>
+<td>3.31 [2.97, 3.73]</td>
+<td>378</td>
+<td>189%</td>
+</tr>
+<tr>
+<td>200</td>
+<td>+0.90 [+0.30, +1.92] / +0.60 [+0.02, +1.40]</td>
+<td>+0.78 [+0.20, +1.75] / +0.50 [-0.08, +1.28]</td>
+<td>2.13 [1.90, 2.39]</td>
+<td>3.97 [3.51, 4.49]</td>
+<td>662</td>
+<td>166%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two-year periods, lead (Sharpe) at 100 minus at 10: S1 -0.21, H1 -0.09, H2 +0.21, H3 +0.04, H4 -0.09 (up in 2 of 5, down in 3 of 5).</p>
+<p>The two-year periods are the October study's five, which together cover the ten years in order (S1 first, then H1 to H4). Each period uses the full span's strategies and random portfolios on that period's quarters, and leaves out a strategy that held stocks in fewer than 4 of them.</p>
+<h2 id="7-companies-worth-10-billion-or-more-on-each-set-of-dates">7. Companies worth $10 billion or more, on each set of dates</h2>
+<h3 id="on-the-october-studys-dates_1">On the October study's dates</h3>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies scored</th>
+<th>Lead over random (Sharpe ratio)</th>
+<th>Strategies' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Random portfolios' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Lead over random (return, points per year)</th>
+<th>Score (of 100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>495</td>
+<td>+0.24 [-0.06, +0.59]</td>
+<td>+0.84 [+0.33, +1.36]</td>
+<td>0.46 to 1.18</td>
+<td>+0.60 [+0.26, +1.00]</td>
+<td>0.31 to 0.94</td>
+<td>+4.3 [-1.0, +9.7]</td>
+<td>85 [43, 96]</td>
+</tr>
+<tr>
+<td>10</td>
+<td>495</td>
+<td>+0.22 [-0.09, +0.61]</td>
+<td>+0.91 [+0.35, +1.48]</td>
+<td>0.59 to 1.24</td>
+<td>+0.69 [+0.29, +1.16]</td>
+<td>0.44 to 0.98</td>
+<td>+3.7 [-1.1, +9.2]</td>
+<td>88 [38, 98]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>495</td>
+<td>+0.22 [-0.10, +0.62]</td>
+<td>+0.95 [+0.36, +1.54]</td>
+<td>0.62 to 1.22</td>
+<td>+0.72 [+0.30, +1.24]</td>
+<td>0.51 to 0.99</td>
+<td>+3.9 [-1.0, +9.1]</td>
+<td>90 [35, 99]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>495</td>
+<td>+0.22 [-0.12, +0.62]</td>
+<td>+0.96 [+0.36, +1.56]</td>
+<td>0.64 to 1.22</td>
+<td>+0.74 [+0.31, +1.28]</td>
+<td>0.55 to 0.99</td>
+<td>+3.6 [-0.9, +8.9]</td>
+<td>93 [31, 100]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>495</td>
+<td>+0.19 [-0.14, +0.59]</td>
+<td>+0.94 [+0.33, +1.61]</td>
+<td>0.67 to 1.25</td>
+<td>+0.76 [+0.32, +1.33]</td>
+<td>0.60 to 0.99</td>
+<td>+3.2 [-1.3, +8.3]</td>
+<td>94 [23, 100]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>495</td>
+<td>+0.16 [-0.17, +0.55]</td>
+<td>+0.93 [+0.33, +1.63]</td>
+<td>0.72 to 1.26</td>
+<td>+0.78 [+0.32, +1.39]</td>
+<td>0.64 to 0.98</td>
+<td>+2.6 [-1.3, +7.4]</td>
+<td>95 [15, 100]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>495</td>
+<td>+0.13 [-0.19, +0.50]</td>
+<td>+0.91 [+0.32, +1.65]</td>
+<td>0.72 to 1.23</td>
+<td>+0.79 [+0.32, +1.42]</td>
+<td>0.67 to 0.97</td>
+<td>+1.9 [-1.7, +6.3]</td>
+<td>95 [8, 100]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>495</td>
+<td>+0.13 [-0.19, +0.45]</td>
+<td>+0.91 [+0.31, +1.64]</td>
+<td>0.72 to 1.21</td>
+<td>+0.79 [+0.32, +1.43]</td>
+<td>0.69 to 0.97</td>
+<td>+1.5 [-1.8, +5.5]</td>
+<td>96 [5, 100]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' median worst fall</th>
+<th>middle 80%</th>
+<th>Random portfolios' median worst fall</th>
+<th>middle 80%</th>
+<th>Median return per year (strategies / random portfolios)</th>
+<th>Picks priced above one position at $25,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-36.9% [-51.2%, -25.1%]</td>
+<td>-51.6% to -29.6%</td>
+<td>-41.6% [-51.3%, -26.1%]</td>
+<td>-50.8% to -32.4%</td>
+<td>+14.3% / +10.3%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>-35.3% [-50.4%, -22.1%]</td>
+<td>-47.7% to -29.2%</td>
+<td>-39.4% [-48.7%, -22.0%]</td>
+<td>-45.7% to -32.4%</td>
+<td>+14.3% / +10.8%</td>
+<td>1.0%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>-34.7% [-50.0%, -21.3%]</td>
+<td>-44.5% to -29.4%</td>
+<td>-38.9% [-47.7%, -20.5%]</td>
+<td>-43.9% to -33.1%</td>
+<td>+14.6% / +11.0%</td>
+<td>2.1%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>-34.8% [-50.7%, -21.0%]</td>
+<td>-43.2% to -29.2%</td>
+<td>-38.7% [-47.1%, -19.9%]</td>
+<td>-43.0% to -33.6%</td>
+<td>+14.7% / +11.0%</td>
+<td>3.2%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>-34.6% [-50.7%, -20.5%]</td>
+<td>-42.5% to -29.5%</td>
+<td>-38.5% [-46.8%, -19.2%]</td>
+<td>-42.0% to -34.4%</td>
+<td>+14.3% / +11.1%</td>
+<td>4.5%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>-34.5% [-50.2%, -20.0%]</td>
+<td>-41.5% to -29.2%</td>
+<td>-38.4% [-46.8%, -18.5%]</td>
+<td>-41.1% to -35.3%</td>
+<td>+13.7% / +11.1%</td>
+<td>8.3%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>-34.2% [-49.5%, -19.3%]</td>
+<td>-41.3% to -29.9%</td>
+<td>-38.4% [-46.8%, -18.1%]</td>
+<td>-40.5% to -35.9%</td>
+<td>+13.1% / +11.1%</td>
+<td>15.1%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>-34.1% [-49.1%, -19.1%]</td>
+<td>-40.8% to -30.1%</td>
+<td>-38.4% [-46.7%, -17.9%]</td>
+<td>-40.2% to -36.3%</td>
+<td>+12.6% / +11.1%</td>
+<td>22.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>After trading costs of $1 per trade and 0.10% slippage, on two account sizes.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Sharpe ratio at $250,000 (strategies / random portfolios)</th>
+<th>Sharpe ratio at $25,000 (strategies / random portfolios)</th>
+<th>Cost at $250,000 (points per year)</th>
+<th>Cost at $25,000 (points per year)</th>
+<th>Trades per year</th>
+<th>Share of the portfolio traded per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.81 [+0.30, +1.33] / +0.58 [+0.24, +0.97]</td>
+<td>+0.81 [+0.30, +1.33] / +0.58 [+0.23, +0.97]</td>
+<td>0.54 [0.45, 0.62]</td>
+<td>0.60 [0.49, 0.69]</td>
+<td>21</td>
+<td>213%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0.89 [+0.32, +1.45] / +0.66 [+0.27, +1.14]</td>
+<td>+0.88 [+0.32, +1.44] / +0.66 [+0.26, +1.13]</td>
+<td>0.51 [0.41, 0.58]</td>
+<td>0.61 [0.49, 0.71]</td>
+<td>39</td>
+<td>196%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.92 [+0.34, +1.51] / +0.70 [+0.28, +1.21]</td>
+<td>+0.92 [+0.34, +1.50] / +0.69 [+0.27, +1.21]</td>
+<td>0.48 [0.39, 0.56]</td>
+<td>0.63 [0.50, 0.75]</td>
+<td>56</td>
+<td>186%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.94 [+0.34, +1.53] / +0.72 [+0.28, +1.26]</td>
+<td>+0.93 [+0.33, +1.52] / +0.71 [+0.27, +1.25]</td>
+<td>0.46 [0.38, 0.55]</td>
+<td>0.65 [0.52, 0.79]</td>
+<td>72</td>
+<td>179%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.92 [+0.31, +1.57] / +0.74 [+0.29, +1.30]</td>
+<td>+0.90 [+0.30, +1.56] / +0.72 [+0.28, +1.29]</td>
+<td>0.44 [0.36, 0.53]</td>
+<td>0.71 [0.55, 0.87]</td>
+<td>101</td>
+<td>168%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.91 [+0.31, +1.60] / +0.76 [+0.30, +1.35]</td>
+<td>+0.89 [+0.29, +1.56] / +0.73 [+0.27, +1.31]</td>
+<td>0.42 [0.34, 0.51]</td>
+<td>0.83 [0.63, 1.03]</td>
+<td>151</td>
+<td>151%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+0.88 [+0.30, +1.61] / +0.77 [+0.30, +1.38]</td>
+<td>+0.85 [+0.27, +1.56] / +0.73 [+0.27, +1.33]</td>
+<td>0.40 [0.32, 0.48]</td>
+<td>0.97 [0.74, 1.21]</td>
+<td>208</td>
+<td>138%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+0.88 [+0.28, +1.60] / +0.77 [+0.30, +1.40]</td>
+<td>+0.84 [+0.25, +1.52] / +0.73 [+0.26, +1.33]</td>
+<td>0.39 [0.31, 0.47]</td>
+<td>1.10 [0.85, 1.37]</td>
+<td>258</td>
+<td>129%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two-year periods, lead (Sharpe) at 100 minus at 10: S1 -0.37, H1 -0.18, H2 -0.08, H3 -0.05, H4 -0.17 (up in 0 of 5, down in 5 of 5).</p>
+<h3 id="on-every-date-30-days-earlier_1">On every date 30 days earlier</h3>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies scored</th>
+<th>Lead over random (Sharpe ratio)</th>
+<th>Strategies' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Random portfolios' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Lead over random (return, points per year)</th>
+<th>Score (of 100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>497</td>
+<td>+0.13 [-0.14, +0.50]</td>
+<td>+0.75 [+0.22, +1.33]</td>
+<td>0.46 to 1.09</td>
+<td>+0.63 [+0.19, +1.16]</td>
+<td>0.34 to 0.97</td>
+<td>+3.1 [-2.1, +10.4]</td>
+<td>73 [34, 93]</td>
+</tr>
+<tr>
+<td>10</td>
+<td>497</td>
+<td>+0.13 [-0.18, +0.48]</td>
+<td>+0.85 [+0.23, +1.49]</td>
+<td>0.54 to 1.10</td>
+<td>+0.72 [+0.22, +1.40]</td>
+<td>0.48 to 1.02</td>
+<td>+3.0 [-1.9, +9.5]</td>
+<td>75 [27, 97]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>497</td>
+<td>+0.12 [-0.19, +0.48]</td>
+<td>+0.88 [+0.24, +1.61]</td>
+<td>0.61 to 1.13</td>
+<td>+0.76 [+0.22, +1.52]</td>
+<td>0.54 to 1.03</td>
+<td>+2.9 [-1.7, +9.3]</td>
+<td>77 [23, 98]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>497</td>
+<td>+0.11 [-0.21, +0.48]</td>
+<td>+0.89 [+0.24, +1.65]</td>
+<td>0.63 to 1.14</td>
+<td>+0.78 [+0.23, +1.59]</td>
+<td>0.58 to 1.03</td>
+<td>+3.0 [-1.6, +8.8]</td>
+<td>77 [19, 99]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>497</td>
+<td>+0.12 [-0.22, +0.49]</td>
+<td>+0.92 [+0.25, +1.75]</td>
+<td>0.67 to 1.17</td>
+<td>+0.80 [+0.23, +1.70]</td>
+<td>0.63 to 1.03</td>
+<td>+3.0 [-1.4, +8.3]</td>
+<td>84 [14, 100]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>497</td>
+<td>+0.10 [-0.25, +0.47]</td>
+<td>+0.91 [+0.26, +1.78]</td>
+<td>0.72 to 1.15</td>
+<td>+0.82 [+0.24, +1.80]</td>
+<td>0.68 to 1.01</td>
+<td>+2.3 [-1.4, +7.4]</td>
+<td>85 [7, 100]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>497</td>
+<td>+0.10 [-0.25, +0.45]</td>
+<td>+0.93 [+0.26, +1.80]</td>
+<td>0.75 to 1.14</td>
+<td>+0.83 [+0.24, +1.85]</td>
+<td>0.71 to 0.99</td>
+<td>+2.2 [-1.4, +6.6]</td>
+<td>90 [4, 100]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>497</td>
+<td>+0.09 [-0.26, +0.42]</td>
+<td>+0.92 [+0.26, +1.80]</td>
+<td>0.75 to 1.13</td>
+<td>+0.83 [+0.24, +1.88]</td>
+<td>0.73 to 0.98</td>
+<td>+1.9 [-1.4, +6.0]</td>
+<td>91 [2, 100]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' median worst fall</th>
+<th>middle 80%</th>
+<th>Random portfolios' median worst fall</th>
+<th>middle 80%</th>
+<th>Median return per year (strategies / random portfolios)</th>
+<th>Picks priced above one position at $25,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-38.3% [-55.6%, -26.8%]</td>
+<td>-54.3% to -29.7%</td>
+<td>-41.2% [-54.0%, -24.7%]</td>
+<td>-50.7% to -31.4%</td>
+<td>+13.6% / +10.6%</td>
+<td>0.5%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>-35.9% [-53.3%, -24.3%]</td>
+<td>-48.0% to -28.6%</td>
+<td>-38.9% [-51.9%, -21.0%]</td>
+<td>-45.4% to -31.2%</td>
+<td>+14.0% / +11.1%</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>-34.9% [-53.4%, -23.0%]</td>
+<td>-45.6% to -28.7%</td>
+<td>-38.4% [-51.3%, -19.6%]</td>
+<td>-43.6% to -31.9%</td>
+<td>+14.3% / +11.2%</td>
+<td>2.4%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>-34.3% [-52.9%, -22.3%]</td>
+<td>-45.3% to -28.5%</td>
+<td>-38.2% [-51.0%, -18.9%]</td>
+<td>-42.6% to -32.6%</td>
+<td>+14.1% / +11.2%</td>
+<td>3.3%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>-34.3% [-53.2%, -21.3%]</td>
+<td>-45.2% to -28.7%</td>
+<td>-38.1% [-51.0%, -18.2%]</td>
+<td>-41.6% to -33.5%</td>
+<td>+14.2% / +11.3%</td>
+<td>4.8%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>-33.9% [-51.8%, -20.6%]</td>
+<td>-42.4% to -28.9%</td>
+<td>-38.0% [-50.8%, -17.6%]</td>
+<td>-40.7% to -34.5%</td>
+<td>+13.7% / +11.3%</td>
+<td>9.1%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>-33.4% [-50.6%, -20.0%]</td>
+<td>-41.5% to -29.3%</td>
+<td>-38.0% [-50.8%, -17.4%]</td>
+<td>-40.2% to -35.2%</td>
+<td>+13.6% / +11.4%</td>
+<td>15.9%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>-33.0% [-50.0%, -19.6%]</td>
+<td>-40.0% to -29.5%</td>
+<td>-38.0% [-50.8%, -17.3%]</td>
+<td>-39.8% to -35.6%</td>
+<td>+13.3% / +11.4%</td>
+<td>23.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>After trading costs of $1 per trade and 0.10% slippage, on two account sizes.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Sharpe ratio at $250,000 (strategies / random portfolios)</th>
+<th>Sharpe ratio at $25,000 (strategies / random portfolios)</th>
+<th>Cost at $250,000 (points per year)</th>
+<th>Cost at $25,000 (points per year)</th>
+<th>Trades per year</th>
+<th>Share of the portfolio traded per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.73 [+0.20, +1.30] / +0.61 [+0.17, +1.13]</td>
+<td>+0.72 [+0.20, +1.29] / +0.60 [+0.17, +1.12]</td>
+<td>0.58 [0.51, 0.63]</td>
+<td>0.64 [0.57, 0.71]</td>
+<td>23</td>
+<td>233%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0.82 [+0.21, +1.46] / +0.69 [+0.19, +1.35]</td>
+<td>+0.81 [+0.20, +1.45] / +0.68 [+0.18, +1.35]</td>
+<td>0.54 [0.47, 0.59]</td>
+<td>0.66 [0.56, 0.72]</td>
+<td>43</td>
+<td>215%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.85 [+0.21, +1.57] / +0.73 [+0.20, +1.48]</td>
+<td>+0.85 [+0.20, +1.55] / +0.72 [+0.19, +1.46]</td>
+<td>0.52 [0.45, 0.58]</td>
+<td>0.68 [0.58, 0.76]</td>
+<td>61</td>
+<td>204%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.86 [+0.22, +1.61] / +0.75 [+0.20, +1.55]</td>
+<td>+0.85 [+0.21, +1.59] / +0.74 [+0.19, +1.53]</td>
+<td>0.50 [0.43, 0.56]</td>
+<td>0.71 [0.59, 0.79]</td>
+<td>77</td>
+<td>193%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.89 [+0.23, +1.71] / +0.77 [+0.21, +1.66]</td>
+<td>+0.88 [+0.22, +1.69] / +0.75 [+0.20, +1.63]</td>
+<td>0.48 [0.41, 0.54]</td>
+<td>0.76 [0.64, 0.87]</td>
+<td>108</td>
+<td>181%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.89 [+0.24, +1.75] / +0.79 [+0.21, +1.76]</td>
+<td>+0.87 [+0.21, +1.71] / +0.77 [+0.19, +1.72]</td>
+<td>0.44 [0.37, 0.50]</td>
+<td>0.88 [0.71, 1.03]</td>
+<td>161</td>
+<td>161%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+0.90 [+0.24, +1.76] / +0.80 [+0.22, +1.81]</td>
+<td>+0.87 [+0.21, +1.72] / +0.77 [+0.19, +1.74]</td>
+<td>0.43 [0.35, 0.48]</td>
+<td>1.02 [0.82, 1.20]</td>
+<td>217</td>
+<td>145%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+0.90 [+0.24, +1.77] / +0.81 [+0.22, +1.84]</td>
+<td>+0.85 [+0.20, +1.70] / +0.76 [+0.18, +1.75]</td>
+<td>0.42 [0.34, 0.47]</td>
+<td>1.15 [0.93, 1.36]</td>
+<td>270</td>
+<td>135%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two-year periods, lead (Sharpe) at 100 minus at 10: S1 -0.15, H1 -0.12, H2 +0.12, H3 +0.08, H4 -0.43 (up in 2 of 5, down in 3 of 5).</p>
+<h3 id="on-every-date-60-days-earlier_1">On every date 60 days earlier</h3>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies scored</th>
+<th>Lead over random (Sharpe ratio)</th>
+<th>Strategies' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Random portfolios' median Sharpe ratio</th>
+<th>middle 80%</th>
+<th>Lead over random (return, points per year)</th>
+<th>Score (of 100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>494</td>
+<td>+0.12 [-0.21, +0.51]</td>
+<td>+0.79 [+0.26, +1.39]</td>
+<td>0.48 to 1.14</td>
+<td>+0.68 [+0.26, +1.19]</td>
+<td>0.38 to 1.02</td>
+<td>+3.5 [-3.0, +9.4]</td>
+<td>70 [28, 93]</td>
+</tr>
+<tr>
+<td>10</td>
+<td>494</td>
+<td>+0.14 [-0.24, +0.55]</td>
+<td>+0.91 [+0.32, +1.59]</td>
+<td>0.60 to 1.17</td>
+<td>+0.78 [+0.30, +1.46]</td>
+<td>0.53 to 1.09</td>
+<td>+3.7 [-2.2, +9.3]</td>
+<td>75 [22, 97]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>494</td>
+<td>+0.13 [-0.28, +0.56]</td>
+<td>+0.94 [+0.32, +1.66]</td>
+<td>0.68 to 1.20</td>
+<td>+0.83 [+0.31, +1.59]</td>
+<td>0.60 to 1.10</td>
+<td>+3.5 [-2.1, +8.9]</td>
+<td>75 [16, 99]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>494</td>
+<td>+0.11 [-0.32, +0.57]</td>
+<td>+0.96 [+0.33, +1.71]</td>
+<td>0.68 to 1.20</td>
+<td>+0.85 [+0.32, +1.68]</td>
+<td>0.65 to 1.11</td>
+<td>+3.3 [-2.0, +8.4]</td>
+<td>77 [12, 99]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>494</td>
+<td>+0.10 [-0.35, +0.54]</td>
+<td>+0.99 [+0.36, +1.77]</td>
+<td>0.75 to 1.21</td>
+<td>+0.88 [+0.32, +1.78]</td>
+<td>0.70 to 1.11</td>
+<td>+3.1 [-1.8, +8.3]</td>
+<td>78 [7, 100]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>494</td>
+<td>+0.12 [-0.35, +0.55]</td>
+<td>+1.03 [+0.39, +1.84]</td>
+<td>0.79 to 1.22</td>
+<td>+0.90 [+0.33, +1.89]</td>
+<td>0.76 to 1.09</td>
+<td>+2.9 [-1.6, +7.6]</td>
+<td>86 [4, 100]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>494</td>
+<td>+0.10 [-0.36, +0.51]</td>
+<td>+1.03 [+0.39, +1.86]</td>
+<td>0.80 to 1.22</td>
+<td>+0.92 [+0.33, +1.96]</td>
+<td>0.79 to 1.08</td>
+<td>+2.4 [-1.7, +6.9]</td>
+<td>87 [1, 100]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>494</td>
+<td>+0.09 [-0.39, +0.47]</td>
+<td>+1.02 [+0.39, +1.85]</td>
+<td>0.83 to 1.18</td>
+<td>+0.92 [+0.33, +1.99]</td>
+<td>0.81 to 1.07</td>
+<td>+2.1 [-1.7, +6.2]</td>
+<td>89 [1, 100]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies' median worst fall</th>
+<th>middle 80%</th>
+<th>Random portfolios' median worst fall</th>
+<th>middle 80%</th>
+<th>Median return per year (strategies / random portfolios)</th>
+<th>Picks priced above one position at $25,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-40.8% [-55.7%, -28.0%]</td>
+<td>-53.6% to -32.0%</td>
+<td>-41.2% [-50.1%, -25.9%]</td>
+<td>-50.1% to -32.0%</td>
+<td>+14.6% / +11.2%</td>
+<td>0.5%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>-37.2% [-51.7%, -25.2%]</td>
+<td>-47.6% to -30.9%</td>
+<td>-39.0% [-47.6%, -22.2%]</td>
+<td>-44.9% to -31.7%</td>
+<td>+15.3% / +11.7%</td>
+<td>1.7%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>-36.2% [-50.4%, -24.1%]</td>
+<td>-45.5% to -30.9%</td>
+<td>-38.5% [-46.7%, -20.9%]</td>
+<td>-43.2% to -32.2%</td>
+<td>+15.1% / +11.8%</td>
+<td>2.7%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>-36.1% [-50.0%, -23.4%]</td>
+<td>-43.7% to -30.4%</td>
+<td>-38.4% [-46.3%, -20.3%]</td>
+<td>-42.4% to -32.7%</td>
+<td>+15.1% / +11.9%</td>
+<td>3.5%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>-35.2% [-48.8%, -22.3%]</td>
+<td>-42.6% to -30.2%</td>
+<td>-38.3% [-46.0%, -19.7%]</td>
+<td>-41.5% to -33.6%</td>
+<td>+15.0% / +11.9%</td>
+<td>5.1%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>-34.3% [-47.6%, -21.2%]</td>
+<td>-40.1% to -30.0%</td>
+<td>-38.2% [-45.9%, -19.0%]</td>
+<td>-40.6% to -34.6%</td>
+<td>+14.9% / +12.0%</td>
+<td>9.1%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>-33.7% [-46.9%, -20.3%]</td>
+<td>-40.0% to -29.7%</td>
+<td>-38.2% [-45.9%, -18.9%]</td>
+<td>-40.1% to -35.3%</td>
+<td>+14.5% / +12.0%</td>
+<td>15.4%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>-33.5% [-46.3%, -19.9%]</td>
+<td>-39.2% to -30.2%</td>
+<td>-38.2% [-45.9%, -18.6%]</td>
+<td>-39.8% to -35.8%</td>
+<td>+14.1% / +12.0%</td>
+<td>22.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>After trading costs of $1 per trade and 0.10% slippage, on two account sizes.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Sharpe ratio at $250,000 (strategies / random portfolios)</th>
+<th>Sharpe ratio at $25,000 (strategies / random portfolios)</th>
+<th>Cost at $250,000 (points per year)</th>
+<th>Cost at $25,000 (points per year)</th>
+<th>Trades per year</th>
+<th>Share of the portfolio traded per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.77 [+0.24, +1.36] / +0.65 [+0.24, +1.16]</td>
+<td>+0.77 [+0.24, +1.36] / +0.65 [+0.24, +1.16]</td>
+<td>0.52 [0.45, 0.59]</td>
+<td>0.58 [0.49, 0.65]</td>
+<td>21</td>
+<td>207%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0.89 [+0.29, +1.56] / +0.76 [+0.27, +1.42]</td>
+<td>+0.89 [+0.29, +1.56] / +0.75 [+0.27, +1.41]</td>
+<td>0.48 [0.41, 0.55]</td>
+<td>0.58 [0.49, 0.66]</td>
+<td>38</td>
+<td>189%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.92 [+0.30, +1.63] / +0.80 [+0.29, +1.55]</td>
+<td>+0.91 [+0.29, +1.63] / +0.79 [+0.28, +1.55]</td>
+<td>0.46 [0.39, 0.53]</td>
+<td>0.60 [0.50, 0.69]</td>
+<td>53</td>
+<td>176%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.94 [+0.30, +1.69] / +0.83 [+0.29, +1.64]</td>
+<td>+0.93 [+0.30, +1.67] / +0.82 [+0.28, +1.63]</td>
+<td>0.45 [0.38, 0.51]</td>
+<td>0.63 [0.52, 0.73]</td>
+<td>67</td>
+<td>168%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.97 [+0.34, +1.74] / +0.86 [+0.30, +1.75]</td>
+<td>+0.95 [+0.33, +1.72] / +0.84 [+0.29, +1.73]</td>
+<td>0.43 [0.35, 0.49]</td>
+<td>0.68 [0.55, 0.80]</td>
+<td>94</td>
+<td>156%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+1.01 [+0.37, +1.81] / +0.88 [+0.31, +1.86]</td>
+<td>+0.99 [+0.35, +1.79] / +0.86 [+0.29, +1.82]</td>
+<td>0.41 [0.33, 0.47]</td>
+<td>0.79 [0.62, 0.95]</td>
+<td>142</td>
+<td>142%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+1.01 [+0.37, +1.83] / +0.89 [+0.32, +1.93]</td>
+<td>+0.98 [+0.33, +1.78] / +0.86 [+0.29, +1.87]</td>
+<td>0.39 [0.31, 0.45]</td>
+<td>0.93 [0.72, 1.13]</td>
+<td>195</td>
+<td>130%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+1.00 [+0.37, +1.83] / +0.90 [+0.32, +1.96]</td>
+<td>+0.95 [+0.33, +1.76] / +0.86 [+0.28, +1.89]</td>
+<td>0.38 [0.31, 0.45]</td>
+<td>1.07 [0.82, 1.29]</td>
+<td>244</td>
+<td>122%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two-year periods, lead (Sharpe) at 100 minus at 10: S1 -0.28, H1 -0.12, H2 -0.00, H3 +0.45, H4 -0.54 (up in 1 of 5, down in 4 of 5).</p>
+<h3 id="differences-in-worst-fall-day-by-day">Differences in worst fall, day by day</h3>
+<p><img alt="Median worst fall by number of stocks on each set of dates, both groups, with RSP" src="/assets/holdings-count/hc4_worst_fall_by_count.png" /></p>
+<p><em>Median worst fall by number of stocks, before trading costs, on each set of dates.</em></p>
+<p>Among companies worth $10 billion or more, there was no clear difference between the strategies' falls and their random portfolios' at any count. Over the ten years, the median strategy fell less because of early 2020. From July 2020 on, it fell further than the median random portfolio at every count.</p>
+<p>The falls in this section are before trading costs. In points, with 95% ranges. Above zero means the strategies fell less than their own random portfolios (first table), or that the median fall was smaller than at 10 stocks (second and third). A result is clear only if its range is on the same side of zero on all three sets of dates.</p>
+<!-- fall differences -->
+
+<p><strong>The whole market:</strong> the strategies against their own random portfolios</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+10.4 [+6.2, +17.2]</td>
+<td>+9.7 [+4.3, +18.9]</td>
+<td>+9.4 [+5.6, +18.6]</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+7.2 [+3.6, +14.8]</td>
+<td>+8.0 [+3.1, +17.2]</td>
+<td>+7.6 [+3.0, +17.2]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+6.3 [+3.1, +13.9]</td>
+<td>+7.3 [+2.3, +16.0]</td>
+<td>+7.5 [+2.5, +17.3]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+5.7 [+2.5, +12.9]</td>
+<td>+6.5 [+2.0, +15.5]</td>
+<td>+7.1 [+1.8, +16.7]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+5.5 [+2.5, +12.5]</td>
+<td>+6.2 [+2.0, +15.0]</td>
+<td>+7.0 [+1.0, +16.3]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+4.9 [+2.1, +11.6]</td>
+<td>+6.0 [+1.6, +14.9]</td>
+<td>+6.6 [+0.5, +15.7]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+4.7 [+1.9, +11.5]</td>
+<td>+5.4 [+1.7, +14.4]</td>
+<td>+6.4 [+0.4, +15.3]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+4.4 [+2.0, +11.1]</td>
+<td>+4.9 [+1.6, +14.0]</td>
+<td>+6.2 [+0.3, +15.0]</td>
+</tr>
+<tr>
+<td>200</td>
+<td>+3.6 [+2.3, +11.0]</td>
+<td>+4.0 [+1.8, +13.5]</td>
+<td>+5.4 [+0.5, +14.2]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The whole market:</strong> the strategies' change from 10 stocks</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-2.6 [-5.5, -1.6]</td>
+<td>-4.1 [-6.9, -1.2]</td>
+<td>-4.3 [-5.9, -1.6]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+1.3 [+0.2, +3.2]</td>
+<td>+1.9 [+0.2, +2.9]</td>
+<td>+1.7 [+0.5, +3.1]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+1.7 [+0.3, +4.2]</td>
+<td>+1.9 [+0.2, +4.3]</td>
+<td>+2.2 [+0.4, +4.4]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+2.1 [-0.0, +5.9]</td>
+<td>+2.6 [+0.1, +6.2]</td>
+<td>+3.1 [+0.5, +5.4]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+2.8 [-0.1, +7.2]</td>
+<td>+2.9 [-0.2, +7.5]</td>
+<td>+3.7 [+0.8, +6.6]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+2.7 [-0.6, +8.1]</td>
+<td>+2.6 [-0.9, +8.3]</td>
+<td>+3.8 [+0.5, +7.2]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+2.6 [-1.1, +8.6]</td>
+<td>+2.3 [-1.2, +8.6]</td>
+<td>+3.7 [+0.2, +7.6]</td>
+</tr>
+<tr>
+<td>200</td>
+<td>+2.0 [-1.8, +9.6]</td>
+<td>+1.8 [-2.5, +9.6]</td>
+<td>+3.0 [-1.3, +8.5]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The whole market:</strong> the random portfolios' change from 10 stocks</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-5.7 [-8.9, -3.4]</td>
+<td>-5.6 [-8.4, -3.1]</td>
+<td>-5.5 [-8.3, -3.1]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+1.9 [+1.0, +3.7]</td>
+<td>+2.0 [+1.0, +3.4]</td>
+<td>+1.9 [+1.0, +3.4]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+2.9 [+1.4, +5.7]</td>
+<td>+3.0 [+1.4, +5.2]</td>
+<td>+2.9 [+1.5, +5.2]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+3.8 [+1.9, +7.8]</td>
+<td>+3.9 [+1.8, +7.2]</td>
+<td>+3.8 [+1.9, +7.3]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+4.6 [+2.2, +9.8]</td>
+<td>+4.7 [+2.1, +9.0]</td>
+<td>+4.6 [+2.2, +9.0]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+5.0 [+2.4, +10.8]</td>
+<td>+5.0 [+2.2, +9.8]</td>
+<td>+5.0 [+2.4, +10.0]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+5.3 [+2.5, +11.3]</td>
+<td>+5.3 [+2.3, +10.3]</td>
+<td>+5.2 [+2.5, +10.6]</td>
+</tr>
+<tr>
+<td>200</td>
+<td>+5.6 [+2.6, +12.3]</td>
+<td>+5.6 [+2.3, +11.0]</td>
+<td>+5.5 [+2.6, +11.5]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Companies worth $10 billion or more:</strong> the strategies against their own random portfolios</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+4.5 [-8.0, +10.6]</td>
+<td>+2.4 [-10.6, +11.5]</td>
+<td>+0.5 [-15.1, +10.5]</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+3.7 [-10.6, +9.4]</td>
+<td>+2.5 [-11.9, +10.8]</td>
+<td>+1.9 [-15.6, +10.4]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+3.7 [-11.5, +9.1]</td>
+<td>+2.6 [-12.6, +10.2]</td>
+<td>+2.3 [-16.0, +10.0]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+3.3 [-13.1, +8.7]</td>
+<td>+2.6 [-12.6, +10.0]</td>
+<td>+2.2 [-16.2, +9.5]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+3.5 [-13.4, +8.2]</td>
+<td>+3.0 [-12.6, +9.8]</td>
+<td>+2.8 [-15.8, +9.3]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+3.5 [-13.7, +7.6]</td>
+<td>+3.4 [-12.0, +9.7]</td>
+<td>+3.3 [-15.1, +9.3]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+3.9 [-12.7, +7.4]</td>
+<td>+4.0 [-10.7, +9.4]</td>
+<td>+4.0 [-13.4, +9.7]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+3.9 [-12.1, +6.7]</td>
+<td>+4.3 [-9.9, +9.5]</td>
+<td>+4.2 [-13.0, +9.1]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Companies worth $10 billion or more:</strong> the strategies' change from 10 stocks</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-1.7 [-4.1, -0.1]</td>
+<td>-2.5 [-4.6, -0.4]</td>
+<td>-3.6 [-5.1, -1.0]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.6 [-0.4, +1.6]</td>
+<td>+1.0 [-0.8, +2.0]</td>
+<td>+1.0 [-0.0, +2.3]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.4 [-1.1, +1.9]</td>
+<td>+1.5 [-1.2, +2.8]</td>
+<td>+1.1 [-0.1, +3.2]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.7 [-1.4, +2.4]</td>
+<td>+1.5 [-1.5, +4.2]</td>
+<td>+2.0 [-0.2, +4.5]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.8 [-1.5, +3.4]</td>
+<td>+1.9 [-1.8, +5.6]</td>
+<td>+2.9 [-0.3, +6.3]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+1.1 [-1.3, +4.3]</td>
+<td>+2.5 [-2.0, +6.7]</td>
+<td>+3.5 [-0.5, +7.6]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+1.1 [-1.5, +5.0]</td>
+<td>+2.8 [-2.0, +7.6]</td>
+<td>+3.7 [-0.9, +8.2]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Companies worth $10 billion or more:</strong> the random portfolios' change from 10 stocks</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>October study's dates</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>-2.2 [-5.4, -1.1]</td>
+<td>-2.3 [-4.9, -0.9]</td>
+<td>-2.2 [-5.1, -0.9]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.5 [+0.2, +2.0]</td>
+<td>+0.5 [+0.2, +1.8]</td>
+<td>+0.5 [+0.2, +1.9]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.7 [+0.3, +3.1]</td>
+<td>+0.7 [+0.2, +2.8]</td>
+<td>+0.7 [+0.3, +2.9]</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.9 [+0.4, +4.1]</td>
+<td>+0.8 [+0.3, +3.7]</td>
+<td>+0.8 [+0.3, +4.0]</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.9 [+0.4, +5.0]</td>
+<td>+0.9 [+0.3, +4.6]</td>
+<td>+0.8 [+0.3, +4.9]</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+1.0 [+0.4, +5.4]</td>
+<td>+0.9 [+0.3, +5.0]</td>
+<td>+0.8 [+0.3, +5.4]</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+1.0 [+0.4, +5.7]</td>
+<td>+0.9 [+0.3, +5.2]</td>
+<td>+0.9 [+0.3, +5.6]</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /fall differences -->
+
+<h3 id="median-worst-fall-in-each-part-of-the-ten-years">Median worst fall in each part of the ten years</h3>
+<p>Before trading costs. Each cell is the lowest to the highest of the three sets of dates.</p>
+<!-- falls by period -->
+
+<p><strong>The whole market</strong> (strategies / random portfolios)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>2016 to 2019</th>
+<th>January to June 2020</th>
+<th>July 2020 on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>23.4–26.5% / 29.5–29.7%</td>
+<td>36.0–37.0% / 44.3–44.6%</td>
+<td>34.9–36.5% / 44.2–44.6%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>22.1–23.6% / 26.1–26.4%</td>
+<td>35.3–36.3% / 43.4–43.7%</td>
+<td>30.6–31.7% / 37.0–37.5%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>21.5–22.3% / 25.0–25.3%</td>
+<td>35.1–35.9% / 42.9–43.3%</td>
+<td>29.0–29.5% / 34.0–34.5%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>21.2–21.9% / 24.5–24.8%</td>
+<td>35.4–36.0% / 42.7–43.1%</td>
+<td>27.7–28.7% / 32.5–32.9%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>20.9–21.0% / 23.9–24.3%</td>
+<td>35.5–36.3% / 42.5–42.9%</td>
+<td>26.6–28.1% / 30.8–31.1%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>20.6–20.7% / 23.6–23.8%</td>
+<td>35.2–36.5% / 42.3–42.7%</td>
+<td>25.7–27.2% / 29.4–29.6%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>20.2–20.5% / 23.4–23.6%</td>
+<td>35.7–37.1% / 42.2–42.5%</td>
+<td>25.3–26.4% / 28.7–28.8%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>20.1–20.5% / 23.3–23.5%</td>
+<td>36.1–37.5% / 42.1–42.5%</td>
+<td>24.9–26.2% / 28.3–28.4%</td>
+</tr>
+<tr>
+<td>200</td>
+<td>19.9–20.4% / 23.2–23.4%</td>
+<td>36.9–38.2% / 42.0–42.4%</td>
+<td>24.1–25.3% / 27.5–27.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Companies worth $10 billion or more</strong> (strategies / random portfolios)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>2016 to 2019</th>
+<th>January to June 2020</th>
+<th>July 2020 on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>21.6–24.1% / 22.2–22.6%</td>
+<td>29.3–31.6% / 38.6–39.1%</td>
+<td>34.9–40.4% / 30.6–31.5%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>20.9–22.6% / 20.8–21.2%</td>
+<td>29.7–31.6% / 38.3–38.7%</td>
+<td>33.7–36.8% / 26.4–27.4%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>20.5–21.9% / 20.4–20.7%</td>
+<td>30.1–31.7% / 38.1–38.6%</td>
+<td>33.4–35.9% / 25.0–25.9%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>20.2–21.5% / 20.2–20.5%</td>
+<td>30.1–31.7% / 38.1–38.5%</td>
+<td>33.6–35.7% / 24.3–25.2%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>20.0–21.0% / 19.9–20.3%</td>
+<td>30.4–31.9% / 38.1–38.4%</td>
+<td>32.9–34.8% / 23.6–24.6%</td>
+</tr>
+<tr>
+<td>50</td>
+<td>19.4–20.1% / 19.7–20.1%</td>
+<td>30.6–32.2% / 38.0–38.4%</td>
+<td>32.3–33.7% / 23.1–24.1%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>19.1–19.6% / 19.6–19.9%</td>
+<td>31.1–32.3% / 38.0–38.4%</td>
+<td>31.2–32.3% / 22.9–23.9%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>18.8–19.3% / 19.5–19.9%</td>
+<td>31.4–32.6% / 38.0–38.3%</td>
+<td>30.7–31.9% / 22.9–23.8%</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /falls by period -->
+
+<h2 id="8-the-other-slippage-setting-on-the-october-studys-dates">8. The other slippage setting, on the October study's dates</h2>
+<h3 id="the-whole-market-at-010">The whole market at 0.10%</h3>
+<p><em>After trading costs of $1 per trade and 0.10% slippage, on two account sizes.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Sharpe ratio at $250,000 (strategies / random portfolios)</th>
+<th>Sharpe ratio at $25,000 (strategies / random portfolios)</th>
+<th>Cost at $250,000</th>
+<th>Cost at $25,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.70 / +0.39</td>
+<td>+0.70 / +0.39</td>
+<td>0.61</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0.79 / +0.46</td>
+<td>+0.78 / +0.45</td>
+<td>0.59</td>
+<td>0.71</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.84 / +0.49</td>
+<td>+0.83 / +0.48</td>
+<td>0.57</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.85 / +0.50</td>
+<td>+0.84 / +0.50</td>
+<td>0.56</td>
+<td>0.79</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.87 / +0.53</td>
+<td>+0.85 / +0.51</td>
+<td>0.55</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.89 / +0.54</td>
+<td>+0.85 / +0.52</td>
+<td>0.54</td>
+<td>1.06</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+0.88 / +0.55</td>
+<td>+0.84 / +0.52</td>
+<td>0.54</td>
+<td>1.30</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+0.87 / +0.56</td>
+<td>+0.82 / +0.52</td>
+<td>0.54</td>
+<td>1.53</td>
+</tr>
+<tr>
+<td>200</td>
+<td>+0.84 / +0.56</td>
+<td>+0.73 / +0.49</td>
+<td>0.57</td>
+<td>2.41</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="companies-worth-10-billion-or-more-at-050">Companies worth $10 billion or more at 0.50%</h3>
+<p><em>After trading costs of $1 per trade and 0.50% slippage, on two account sizes.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Sharpe ratio at $250,000 (strategies / random portfolios)</th>
+<th>Sharpe ratio at $25,000 (strategies / random portfolios)</th>
+<th>Cost at $250,000</th>
+<th>Cost at $25,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+0.71 / +0.48</td>
+<td>+0.71 / +0.48</td>
+<td>2.66</td>
+<td>2.72</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0.78 / +0.57</td>
+<td>+0.78 / +0.56</td>
+<td>2.48</td>
+<td>2.59</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0.82 / +0.60</td>
+<td>+0.81 / +0.60</td>
+<td>2.33</td>
+<td>2.49</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0.84 / +0.62</td>
+<td>+0.83 / +0.61</td>
+<td>2.23</td>
+<td>2.42</td>
+</tr>
+<tr>
+<td>30</td>
+<td>+0.83 / +0.65</td>
+<td>+0.81 / +0.63</td>
+<td>2.10</td>
+<td>2.37</td>
+</tr>
+<tr>
+<td>50</td>
+<td>+0.83 / +0.67</td>
+<td>+0.80 / +0.65</td>
+<td>1.93</td>
+<td>2.35</td>
+</tr>
+<tr>
+<td>75</td>
+<td>+0.81 / +0.69</td>
+<td>+0.77 / +0.66</td>
+<td>1.76</td>
+<td>2.34</td>
+</tr>
+<tr>
+<td>100</td>
+<td>+0.81 / +0.70</td>
+<td>+0.76 / +0.66</td>
+<td>1.64</td>
+<td>2.38</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-why-the-article-doesnt-use-the-score">9. Why the article doesn't use the score</h2>
+<p>The score rises with the number of stocks even when the lead stays the same, because random portfolios of 100 stocks vary much less from each other than random portfolios of 10. A strategy with the same lead then beats more of them. The study's plan said before the run that a higher score would not be called a bigger lead. The scores are in the tables in sections 6 and 7.</p>
+<h2 id="10-checks">10. Checks</h2>
+<ul>
+<li><strong>The earlier test, reproduced.</strong> After the October study, the same strategies were tested at 10, 30, 50 and 100 stocks, with the limit on gains. From this study's rows, with that test's arithmetic and the limit, its medians came out exactly the same:</li>
+</ul>
+<p><em>Before trading costs.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stocks</th>
+<th>Strategies scored (this study / earlier test)</th>
+<th>Median return per year</th>
+<th>Spread between strategies (standard deviation, points)</th>
+<th>Median worst fall, quarter ends</th>
+<th>Identical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>494 / 494</td>
+<td>+13.3% / +13.3%</td>
+<td>4.74 / 4.74</td>
+<td>-26.4% / -26.4%</td>
+<td>True</td>
+</tr>
+<tr>
+<td>30</td>
+<td>494 / 494</td>
+<td>+13.2% / +13.2%</td>
+<td>3.21 / 3.21</td>
+<td>-22.0% / -22.0%</td>
+<td>True</td>
+</tr>
+<tr>
+<td>50</td>
+<td>494 / 494</td>
+<td>+13.0% / +13.0%</td>
+<td>2.88 / 2.88</td>
+<td>-21.2% / -21.2%</td>
+<td>True</td>
+</tr>
+<tr>
+<td>100</td>
+<td>494 / 494</td>
+<td>+12.5% / +12.5%</td>
+<td>2.51 / 2.51</td>
+<td>-21.2% / -21.2%</td>
+<td>True</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The October study's random portfolios.</strong> With the October study's own random portfolios (one seed for every strategy, companies allowed twice), the lead at 10, 30, 50 and 100 stocks, without the limit, was within 0.01 of this study's lead in both groups.</li>
+<li><strong>The scores, twice.</strong> The scores without the limit were computed twice, and the two runs were identical.</li>
+<li><strong>The daily falls.</strong> The same script also computed the falls at quarter ends, and they matched the study's stored ones. A second script, written separately, recomputed the medians of the daily falls at every count, and they agreed.</li>
+<li><strong>The inputs.</strong> The database and the price panels were checked against their recorded fingerprints (SHA-256) before and after the run. One panel file, for the 30-days-earlier dates, changed by two bits on disk, in a research-and-development expense value for one company on two dates, a column the scoring never reads. A copy with those two bits restored matches the run's recorded fingerprint, and the scores for those dates come from that copy.</li>
+<li><strong>The rows.</strong> Every strategy at every count on every set of dates was present, with no error rows, and every strategy held as many stocks as it asked for in every quarter.</li>
+</ul>
+<h2 id="11-data-and-sources">11. Data and sources</h2>
+<p>The study used the same database, price panel and app code as the October study's final run: the weekly database of December 13, 2026, and app code 4538b67c. Every number on this page and in the article comes from the study's scored results, computed from the run's stored rows and not edited by hand. The numbers after trading costs, at the top of this page, were computed on December 26, 2026, from the same stored picks and random portfolios, with the app's cost code of that day. The daily falls also use the daily closing prices in the same database.</p>
+<p>Coverage of companies that failed or were delisted is thin before 2016, which is why no earlier quarter is scored, and some are still missing after that, most of the known ones from 2016 to 2020. How much this changes the results was not measured.</p>
+<hr />
+<p><em>Hypothetical backtested research statistics about our software, before taxes and, unless costs are stated, before trading costs; not investment, financial, or tax advice. Past or simulated performance does not predict future results.</em></p></article>
+</div></main>
+<footer><div class="wrap">
+<p class="links"><a href="https://quantascent.io">quantascent.io</a><a href="https://docs.quantascent.io">Documentation</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a><a href="https://quantascent.substack.com">Substack</a><a href="https://www.linkedin.com/company/quantascent">LinkedIn</a><a href="https://github.com/quantascent">GitHub</a></p>
+<p>&copy; 2026 QuantAscent Technologies LLC. QuantAscent is portfolio management and strategy backtesting software for self-directed investors. It is a software company, not an investment adviser, and nothing here is investment, financial, or tax advice.</p>
+</div></footer>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), tags = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) tags.push([k, v]); });
+    if (!tags.length) {
+      var host = '';
+      try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+      if (!host || /(^|\.)quantascent\.(io|github\.io)$/.test(host) ||
+          !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 100) return;
+      tags = [['utm_source', host], ['utm_medium', 'referral']];
+    }
+    document.querySelectorAll('a[href^="https://quantascent.io"], a[href^="/"]').forEach(function (a) {
+      var u = new URL(a.href);
+      tags.forEach(function (t) { if (!u.searchParams.has(t[0])) u.searchParams.set(t[0], t[1]); });
+      a.href = u.toString();
+    });
+  } catch (e) {}
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2dee3647d02142dc9465d656bad56b8a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

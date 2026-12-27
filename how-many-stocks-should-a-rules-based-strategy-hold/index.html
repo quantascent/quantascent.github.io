@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many stocks should a rules-based strategy hold? The full study of 500 strategies at 5 to 200 stocks.</title>
+<meta name="description" content="Going from 5 to 20 stocks raised the strategies&#x27; Sharpe ratio by 26%. This is the full study, with the falls in dollars, the trading costs and the returns.">
+<link rel="canonical" href="https://quantascent.github.io/how-many-stocks-should-a-rules-based-strategy-hold/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuantAscent">
+<meta property="og:title" content="How many stocks should a rules-based strategy hold? The full study of 500 strategies at 5 to 200 stocks.">
+<meta property="og:description" content="Going from 5 to 20 stocks raised the strategies&#x27; Sharpe ratio by 26%. This is the full study, with the falls in dollars, the trading costs and the returns.">
+<meta property="og:url" content="https://quantascent.github.io/how-many-stocks-should-a-rules-based-strategy-hold/">
+<meta property="og:image" content="https://quantascent.github.io/assets/og-how-many-stocks-should-a-rules-based-strategy-hold.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How many stocks should a rules-based strategy hold? The full study of 500 strategies at 5 to 200 stocks.">
+<meta name="twitter:description" content="Going from 5 to 20 stocks raised the strategies&#x27; Sharpe ratio by 26%. This is the full study, with the falls in dollars, the trading costs and the returns.">
+<meta name="twitter:image" content="https://quantascent.github.io/assets/og-how-many-stocks-should-a-rules-based-strategy-hold.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --body:#c9d1d9;
+        --muted:#8b949e; --accent:#00d4aa; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--body); font-family:Inter, system-ui, -apple-system,
+       "Segoe UI", Roboto, sans-serif; font-size:18px; line-height:1.7; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:hover { color:#5ff0cf; }
+.wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+header.top { border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px;
+                   min-height:64px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+.brand { font-size:20px; font-weight:600; color:var(--accent); text-decoration:none; letter-spacing:-0.01em; }
+.brand b { color:#fff; font-weight:600; }
+nav { display:flex; flex-wrap:wrap; gap:4px 18px; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; }
+nav a:hover { color:var(--text); }
+main { padding:48px 0 32px; }
+.eyebrow { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+           font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; }
+h1 { color:#fff; font-size:38px; line-height:1.18; letter-spacing:-0.02em; margin:0 0 16px; font-weight:700; }
+.subtitle { color:var(--muted); font-size:20px; line-height:1.5; margin:0 0 22px; }
+.meta { color:var(--muted); font-size:15px; margin:0 0 34px; padding-bottom:26px; border-bottom:1px solid var(--line); }
+.meta a { color:var(--muted); }
+.meta a:hover { color:var(--accent); }
+article h2 { color:#fff; font-size:25px; line-height:1.3; margin:44px 0 12px; letter-spacing:-0.01em; }
+article p { margin:0 0 20px; }
+article ul, article ol { margin:0 0 22px; padding-left:24px; }
+article li { margin:0 0 8px; }
+article li p { margin:0; }
+article em { color:var(--muted); font-size:16px; }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:24px 26px; text-decoration:none; color:var(--body); margin:0 0 18px; }
+.card:hover { border-color:var(--accent); color:var(--body); }
+.card .eyebrow { margin-bottom:10px; }
+.card h2 { color:#fff; font-size:23px; line-height:1.3; margin:0 0 10px; }
+.card p { margin:0; color:var(--muted); font-size:17px; }
+.intro { font-size:19px; color:var(--body); margin:0 0 36px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; line-height:1.6; padding:28px 0 44px; }
+footer a { color:var(--muted); }
+footer .links { display:flex; flex-wrap:wrap; gap:6px 18px; }
+footer a:hover { color:var(--accent); }
+footer p { margin:0 0 10px; }
+@media (max-width:560px) {
+  body { font-size:17px; }
+  h1 { font-size:30px; }
+  .subtitle { font-size:18px; }
+  article h2 { font-size:22px; }
+  nav { gap:4px 14px; }
+}
+
+
+.wrap img { max-width: 100%; height: auto; display: block; margin: 1.4em auto; }
+article h3 { color:#fff; font-size:21px; margin:32px 0 10px; }
+article code { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+               font-size:0.92em; background:var(--panel); border:1px solid var(--line);
+               border-radius:5px; padding:1px 6px; color:var(--text); }
+article hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+article strong { color:#fff; }
+.katex { font-size:1.08em; }
+.katex-display { margin:14px 0 18px; overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+article li .katex-display { margin:10px 0 12px; }
+.draft-note { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent);
+              border-radius:8px; padding:14px 18px; color:var(--muted); font-size:16px; margin:0 0 30px; }
+.tbl { overflow-x:auto; margin:22px 0 26px; }
+article table { width:100%; border-collapse:separate; border-spacing:0; background:var(--panel);
+                border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15.5px;
+                font-variant-numeric:tabular-nums; line-height:1.4; }
+article th { text-align:left; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+             color:var(--accent); padding:12px 12px 10px; border-bottom:1px solid var(--line);
+             background:rgba(255,255,255,0.03); vertical-align:bottom; }
+article td { padding:10px 12px; border-top:1px solid rgba(48,54,61,0.55); color:var(--body); vertical-align:top; }
+article tr:first-child td { border-top:0; }
+article tbody tr:nth-child(even) td { background:rgba(255,255,255,0.025); }
+article td:first-child { color:var(--text); }
+.v { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11.5px; letter-spacing:0.05em;
+     font-weight:600; margin-left:5px; vertical-align:1px; white-space:nowrap; }
+.v-good { color:#0d1117; background:var(--accent); }
+.v-mid { color:var(--text); background:#2d333b; border:1px solid var(--line); }
+.v-bad { color:#fff; background:#b23b3b; }
+@media print {
+  html, body, .wrap, article, main { background:#fff !important; color:#111 !important; }
+  body { font-size:12.5pt; }
+  article p, article li, article td, article th, article blockquote { color:#111 !important; }
+  h1, article h2, article h3, article strong, article th { color:#000 !important; }
+  .eyebrow, a { color:#0a7a62 !important; }
+  header.top, footer { display:none; }
+  article code { background:#f3f3f3 !important; border-color:#ddd !important; color:#000 !important; }
+  .draft-note { background:#f7f7f7 !important; border-color:#ccc !important; color:#333 !important; }
+  article em { color:#444 !important; }
+  article table { border-color:#ccc !important; }
+  article td, article th { border-color:#ddd !important; }
+  .wrap img { border:1px solid #ddd; }
+  article table { background:#fff !important; border-color:#ccc !important; }
+  article th { color:#0a7a62 !important; background:#f3f3f3 !important; border-bottom-color:#ccc !important; }
+  article td { color:#111 !important; border-top-color:#e6e6e6 !important; }
+  article tbody tr:nth-child(even) td { background:#fafafa !important; }
+  .v-good { background:#0a7a62 !important; color:#fff !important; }
+  .v-mid { background:#eee !important; color:#333 !important; border-color:#ccc !important; }
+  .v-bad { background:#b23b3b !important; color:#fff !important; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How many stocks should a rules-based strategy hold? The full study of 500 strategies at 5 to 200 stocks.", "description": "Going from 5 to 20 stocks raised the strategies' Sharpe ratio by 26%. This is the full study, with the falls in dollars, the trading costs and the returns.", "image": "https://quantascent.github.io/assets/og-how-many-stocks-should-a-rules-based-strategy-hold.png", "datePublished": "2026-12-27", "author": {"@type": "Person", "name": "Brandon Wilson"}, "publisher": {"@type": "Organization", "name": "QuantAscent Technologies LLC", "url": "https://quantascent.io", "logo": "https://quantascent.github.io/assets/apple-touch-icon.png", "sameAs": ["https://www.linkedin.com/company/quantascent", "https://www.crunchbase.com/organization/quantascent", "https://www.youtube.com/@QuantAscent", "https://github.com/quantascent", "https://quantascent.substack.com"]}, "mainEntityOfPage": "https://quantascent.github.io/how-many-stocks-should-a-rules-based-strategy-hold/", "url": "https://quantascent.github.io/how-many-stocks-should-a-rules-based-strategy-hold/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><b>Quant</b>Ascent</a>
+<nav><a href="https://quantascent.io">Website</a><a href="https://docs.quantascent.io">Docs</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">QuantAscent &middot; Article</p>
+<h1>How many stocks should a rules-based strategy hold? The full study of 500 strategies at 5 to 200 stocks.</h1>
+<p class="subtitle">Going from 5 to 20 stocks raised the strategies&#x27; Sharpe ratio by 26%. This is the full study, with the falls in dollars, the trading costs and the returns.</p>
+<p class="meta">Brandon Wilson &middot; December 27, 2026</p>
+<article>
+<h2 id="the-answer">The answer</h2>
+<p>In this test, most of the gain came from the first 15 to 20 stocks. Going from 5 to 20 stocks raised the strategies' Sharpe ratio by 26%. Going from 20 to 100 didn't raise it any further: the cost of more trades used up what more stocks added. The Sharpe ratio measures a portfolio's return against how much that return swings, so higher is better.</p>
+<p><img alt="Sharpe ratio by number of stocks, from 5 to 200, after trading costs: the strategies, random portfolios and RSP, with the gap between the strategies and random portfolios marked" src="/assets/holdings-count/after1_sharpe.png" /></p>
+<p><em>Chart 1. Sharpe ratio by number of stocks, after trading costs. The green and gray lines show the median: half did better and half did worse.</em></p>
+<p>A strategy here is a set of rules. QuantAscent, the software I created, scores companies on their financial statements and price history. The strategy buys the top scorers and picks again every quarter. I compared each strategy with 500 random portfolios that held the same number of stocks, picked from the same companies on the same dates.</p>
+<p>Every number here is after the app's default trading costs: $1 per trade and 0.10% slippage on a $25,000 account. Slippage is the difference between the quoted price and the price you get.</p>
+<h2 id="results">Results</h2>
+<p>More stocks raised the Sharpe ratio and made the worst fall smaller, and most of that came from the first 15 to 20 stocks. Random portfolios gained in the same way, so the gain comes from holding more stocks, with a strategy or without one. The results of different strategies also got closer together. These portfolios pick from the whole US market and put the same amount in every stock. That's why I compare them with RSP, a fund that holds the S&amp;P 500 companies in equal amounts.</p>
+<h3 id="1-from-5-to-20-stocks-the-sharpe-ratio-rose-by-26">1. From 5 to 20 stocks, the Sharpe ratio rose by 26%</h3>
+<p>The first stocks added the most. Going from 5 to 10 stocks raised the strategies' Sharpe ratio by 15%, going from 10 to 15 raised it by 7%, and going from 15 to 20 raised it by only 2%.</p>
+<p>From 5 to 20 stocks, the strategies gained 26% and random portfolios gained 30%. So picking more stocks raised the Sharpe ratio about equally for random picks and for strategies. From 20 to 100 stocks, the strategies gained nothing more.</p>
+<p>The gain from 5 to 20 stocks held in almost every one of 1,000 other versions of the ten years, which I put together from one-year pieces picked at random. So it isn't just a few lucky quarters.</p>
+<p>The arrow in Chart 1 marks the gap between the strategies and random portfolios. The strategies were ahead at every number of stocks from 5 to 200, with a gap of about 0.3. With 20 stocks, the strategies' Sharpe ratio was about the same as RSP's, 0.87.</p>
+<h3 id="2-with-more-stocks-the-results-got-closer-together">2. With more stocks, the results got closer together</h3>
+<p><img alt="Three histograms of Sharpe ratio at 5, 20 and 100 stocks, after trading costs: the strategies over their random portfolios, with the middle 80% of the strategies marked" src="/assets/holdings-count/after2_spread.png" /></p>
+<p><em>Chart 2. Every strategy and every random portfolio at 5, 20 and 100 stocks, after trading costs.</em></p>
+<p>The range that holds the middle 80% of the strategies' Sharpe ratios was 0.72 wide at 5 stocks, 0.54 at 20 and 0.38 at 100. So it kept getting narrower from 20 to 100 stocks, while the median was about the same at both. The random portfolios did the same, from 0.60 to 0.42 and 0.25. With more stocks, your result depends less on which strategy you happened to pick.</p>
+<h3 id="3-the-strategies-worst-fall-got-smaller-up-to-about-15-to-20-stocks">3. The strategies' worst fall got smaller up to about 15 to 20 stocks</h3>
+<p>A worst fall is the largest drop from a previous high. From 5 to 20 stocks, the strategies' worst fall shrank from 44.1% to 38.2%. At 100 stocks, it was a little smaller, 37.4%.</p>
+<p><img alt="Worst fall by number of stocks, from 5 to 200, after trading costs: the strategies, random portfolios and RSP" src="/assets/holdings-count/after3_worst_fall.png" /></p>
+<p><em>Chart 3. Worst fall by number of stocks, after trading costs. The green and gray lines show the median.</em></p>
+<p>The strategies' worst fall was 44.1% with 5 stocks, 38.2% with 20 and 37.4% with 100. The random portfolios' was 54.1%, 45.5% and 43.3%, and RSP's was 39.0%. The strategies fell less than the random portfolios at every number of stocks.</p>
+<h3 id="4-in-dollars-20-stocks-kept-about-600-more-of-10000-than-5-stocks">4. In dollars, 20 stocks kept about $600 more of $10,000 than 5 stocks</h3>
+<p>This is the same worst fall in dollars. I started every portfolio with $10,000 at the high before its worst fall, and looked at what was left at the low.</p>
+<p><img alt="Bar chart of what was left of $10,000 after the worst fall, after trading costs, strategies and random portfolios: 5 stocks $5,600 and $4,600, 10 stocks $5,950 and $5,150, 20 stocks $6,200 and $5,450, 30 stocks $6,250 and $5,550, 100 stocks $6,250 and $5,650; RSP $6,100" src="/assets/holdings-count/after4_left_of_10000.png" /></p>
+<p><em>Chart 4. What was left of $10,000 after the worst fall, after trading costs. The bars show the median.</em></p>
+<p>The median strategy had about $5,600 left with 5 stocks, $6,200 with 20 and $6,250 with 100. With random picks, it was about $4,600, $5,450 and $5,650.</p>
+<p>How the stocks were picked made a difference too. With 20 stocks, the median strategy had about $700 more left than the median random portfolio. Even with 10 stocks it had about $5,950 left, more than 100 stocks picked at random.</p>
+<p>RSP had about $6,100 left. Its worst fall was from February 12 to March 23, 2020, when the pandemic started.</p>
+<h3 id="5-on-a-25000-account-the-cost-of-more-trades-used-up-what-more-stocks-added">5. On a $25,000 account, the cost of more trades used up what more stocks added</h3>
+<p>Each trade costs $1, and more stocks mean more trades: about 94 per year with 20 stocks and 671 with 200. Trading costs took 0.8 percentage points per year off the strategies' return at 20 stocks, 1.6 at 100 and 2.4 at 200. With 200 stocks, the return was lower than with 20, 10.9% per year against 13.3%, and most of that difference was trading costs.</p>
+<p>On a larger account, $1 per trade matters less, so holding more than 20 stocks still helped a little. With $250,000, the strategies' Sharpe ratio was about 6% higher with 50 stocks than with 20, and about 5% higher with 100. With $25,000, it was about 4% higher with 50 stocks, and that gain was gone at 100.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Account</th>
+<th>Sharpe ratio, 20 stocks</th>
+<th>30 stocks</th>
+<th>50 stocks</th>
+<th>100 stocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$25,000 (used here)</td>
+<td>0.87</td>
+<td>0.89</td>
+<td>0.90</td>
+<td>0.87</td>
+</tr>
+<tr>
+<td>$250,000</td>
+<td>0.88</td>
+<td>0.91</td>
+<td>0.93</td>
+<td>0.93</td>
+</tr>
+</tbody>
+</table></div>
+<p>Slippage is an estimate, and it can be higher for small companies. So I ran the test with two higher settings too. For the strategies, the answer stays the same: from 5 to 20 stocks, the Sharpe ratio rose by 26%, 29% and 30%, and from 20 to 100, it hardly changed.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Slippage</th>
+<th>Sharpe ratio, 5 stocks</th>
+<th>20 stocks</th>
+<th>100 stocks</th>
+<th>From 5 to 20</th>
+<th>From 20 to 100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.10% (used here)</td>
+<td>0.69</td>
+<td>0.87</td>
+<td>0.87</td>
+<td>+26%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>0.25%</td>
+<td>0.64</td>
+<td>0.83</td>
+<td>0.83</td>
+<td>+29%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>0.50%</td>
+<td>0.58</td>
+<td>0.75</td>
+<td>0.76</td>
+<td>+30%</td>
+<td>+1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>RSP's Sharpe ratio was 0.87, about the same as the strategies' with 20 stocks at 0.10% slippage. With more slippage, the strategies' was lower.</p>
+<h3 id="6-with-200-stocks-the-return-was-lower-than-with-20">6. With 200 stocks, the return was lower than with 20</h3>
+<p>The median strategy made 12.1% per year with 5 stocks, 13.3% with 20, 12.1% with 100 and 10.9% with 200. The median random portfolio made 7.9% with 5, 9.4% with 20 and 9.2% with 100, and RSP made 11.7%.</p>
+<p><img alt="Return per year by number of stocks, from 5 to 200, after trading costs: the strategies, random portfolios and RSP" src="/assets/holdings-count/after5_return.png" /></p>
+<p><em>Chart 5. Return per year by number of stocks, after trading costs. The green and gray lines show the median.</em></p>
+<p>So the higher Sharpe ratio at 20 stocks came mostly from smaller swings, and less of it from a higher return.</p>
+<p>The strategies also had a higher Sharpe ratio and a smaller worst fall than the random portfolios at every number of stocks.</p>
+<h3 id="7-with-companies-worth-10-billion-or-more-the-gain-was-smaller">7. With companies worth $10 billion or more, the gain was smaller</h3>
+<p>I repeated the test with only the companies worth $10 billion or more, about 730 of them in a typical quarter. From 5 to 20 stocks, the strategies' Sharpe ratio rose by 18%. From 20 to 100, it hardly changed.</p>
+<h2 id="how-i-tested-it">How I tested it</h2>
+<p>I took the 500 strategies from <a href="https://quantascent.substack.com/p/can-financial-statements-tell-you">my October study</a>, which QuantAscent built with settings picked at random. Each one mixes one to six kinds of measures: how cheap the stock is, how good the business is, growth, financial strength, recent price gains and small price swings. It uses only measures that had ranked companies the right way in earlier years, and it holds cash when too few of them did. I tested each one at nine sizes, from 5 to 200 stocks, on every stock traded in the US above $5 per share with a recent financial statement, from 2016 to 2026.</p>
+<p>The dates a strategy buys on can change its result. So I ran the whole test three times, starting 30 days apart, and the numbers here are the averages. RSP has no trading costs taken off, because you'd only buy it once. The full method and every table are in <a href="/how-many-stocks-should-a-rules-based-strategy-hold/appendix/">the appendix</a>.</p>
+<h2 id="limits">Limits</h2>
+<p>This is one decade of backtests. Some companies that failed or were delisted are missing from the data, so the strategies may look better next to RSP than they should. The trading costs are an estimate, and nothing is taken off for taxes. The returns also assume you can buy part of a share. Other ways of dividing the money, and picking less often, are separate questions.</p>
+<h2 id="in-the-app">In the app</h2>
+<p>In <a href="https://quantascent.io">QuantAscent</a>, you set the number of stocks yourself. The sweep page builds and tests many strategies at once, compares each one with random portfolios holding as many stocks, and shows returns and worst falls after the commission, slippage and account size you enter.</p>
+<hr />
+<p><em>Hypothetical backtested research statistics about our software, after trading costs and before taxes; not investment, financial, or tax advice. Past or simulated performance does not predict future results.</em></p>
+<p>The full tables and method: <a href="/how-many-stocks-should-a-rules-based-strategy-hold/appendix/">the appendix</a>.</p></article>
+</div></main>
+<footer><div class="wrap">
+<p class="links"><a href="https://quantascent.io">quantascent.io</a><a href="https://docs.quantascent.io">Documentation</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a><a href="https://quantascent.substack.com">Substack</a><a href="https://www.linkedin.com/company/quantascent">LinkedIn</a><a href="https://github.com/quantascent">GitHub</a></p>
+<p>&copy; 2026 QuantAscent Technologies LLC. QuantAscent is portfolio management and strategy backtesting software for self-directed investors. It is a software company, not an investment adviser, and nothing here is investment, financial, or tax advice.</p>
+</div></footer>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), tags = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) tags.push([k, v]); });
+    if (!tags.length) {
+      var host = '';
+      try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+      if (!host || /(^|\.)quantascent\.(io|github\.io)$/.test(host) ||
+          !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 100) return;
+      tags = [['utm_source', host], ['utm_medium', 'referral']];
+    }
+    document.querySelectorAll('a[href^="https://quantascent.io"], a[href^="/"]').forEach(function (a) {
+      var u = new URL(a.href);
+      tags.forEach(function (t) { if (!u.searchParams.has(t[0])) u.searchParams.set(t[0], t[1]); });
+      a.href = u.toString();
+    });
+  } catch (e) {}
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2dee3647d02142dc9465d656bad56b8a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
