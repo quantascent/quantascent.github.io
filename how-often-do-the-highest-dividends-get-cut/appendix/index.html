@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full tables and method</title>
+<meta name="description" content="Every table behind the QuantAscent study of dividend cuts: three separate counts on four sets of dates, the cuts by size of dividend, the price a year later, the years 2013 to 2016, the score&#x27;s settings, and how a cut was counted.">
+<link rel="canonical" href="https://quantascent.github.io/how-often-do-the-highest-dividends-get-cut/appendix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuantAscent">
+<meta property="og:title" content="Full tables and method">
+<meta property="og:description" content="Every table behind the QuantAscent study of dividend cuts: three separate counts on four sets of dates, the cuts by size of dividend, the price a year later, the years 2013 to 2016, the score&#x27;s settings, and how a cut was counted.">
+<meta property="og:url" content="https://quantascent.github.io/how-often-do-the-highest-dividends-get-cut/appendix/">
+<meta property="og:image" content="https://quantascent.github.io/assets/og-how-often-do-the-highest-dividends-get-cut.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Full tables and method">
+<meta name="twitter:description" content="Every table behind the QuantAscent study of dividend cuts: three separate counts on four sets of dates, the cuts by size of dividend, the price a year later, the years 2013 to 2016, the score&#x27;s settings, and how a cut was counted.">
+<meta name="twitter:image" content="https://quantascent.github.io/assets/og-how-often-do-the-highest-dividends-get-cut.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --body:#c9d1d9;
+        --muted:#8b949e; --accent:#00d4aa; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--body); font-family:Inter, system-ui, -apple-system,
+       "Segoe UI", Roboto, sans-serif; font-size:18px; line-height:1.7; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:hover { color:#5ff0cf; }
+.wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+header.top { border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px;
+                   min-height:64px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+.brand { font-size:20px; font-weight:600; color:var(--accent); text-decoration:none; letter-spacing:-0.01em; }
+.brand b { color:#fff; font-weight:600; }
+nav { display:flex; flex-wrap:wrap; gap:4px 18px; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; }
+nav a:hover { color:var(--text); }
+main { padding:48px 0 32px; }
+.eyebrow { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+           font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; }
+h1 { color:#fff; font-size:38px; line-height:1.18; letter-spacing:-0.02em; margin:0 0 16px; font-weight:700; }
+.subtitle { color:var(--muted); font-size:20px; line-height:1.5; margin:0 0 22px; }
+.meta { color:var(--muted); font-size:15px; margin:0 0 34px; padding-bottom:26px; border-bottom:1px solid var(--line); }
+.meta a { color:var(--muted); }
+.meta a:hover { color:var(--accent); }
+article h2 { color:#fff; font-size:25px; line-height:1.3; margin:44px 0 12px; letter-spacing:-0.01em; }
+article p { margin:0 0 20px; }
+article ul, article ol { margin:0 0 22px; padding-left:24px; }
+article li { margin:0 0 8px; }
+article li p { margin:0; }
+article em { color:var(--muted); font-size:16px; }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:24px 26px; text-decoration:none; color:var(--body); margin:0 0 18px; }
+.card:hover { border-color:var(--accent); color:var(--body); }
+.card .eyebrow { margin-bottom:10px; }
+.card h2 { color:#fff; font-size:23px; line-height:1.3; margin:0 0 10px; }
+.card p { margin:0; color:var(--muted); font-size:17px; }
+.intro { font-size:19px; color:var(--body); margin:0 0 36px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; line-height:1.6; padding:28px 0 44px; }
+footer a { color:var(--muted); }
+footer .links { display:flex; flex-wrap:wrap; gap:6px 18px; }
+footer a:hover { color:var(--accent); }
+footer p { margin:0 0 10px; }
+@media (max-width:560px) {
+  body { font-size:17px; }
+  h1 { font-size:30px; }
+  .subtitle { font-size:18px; }
+  article h2 { font-size:22px; }
+  nav { gap:4px 14px; }
+}
+
+
+.wrap img { max-width: 100%; height: auto; display: block; margin: 1.4em auto; }
+article h3 { color:#fff; font-size:21px; margin:32px 0 10px; }
+article code { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+               font-size:0.92em; background:var(--panel); border:1px solid var(--line);
+               border-radius:5px; padding:1px 6px; color:var(--text); }
+article hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+article strong { color:#fff; }
+.katex { font-size:1.08em; }
+.katex-display { margin:14px 0 18px; overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+article li .katex-display { margin:10px 0 12px; }
+.draft-note { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent);
+              border-radius:8px; padding:14px 18px; color:var(--muted); font-size:16px; margin:0 0 30px; }
+.tbl { overflow-x:auto; margin:22px 0 26px; }
+article table { width:100%; border-collapse:separate; border-spacing:0; background:var(--panel);
+                border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15.5px;
+                font-variant-numeric:tabular-nums; line-height:1.4; }
+article th { text-align:left; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+             color:var(--accent); padding:12px 12px 10px; border-bottom:1px solid var(--line);
+             background:rgba(255,255,255,0.03); vertical-align:bottom; }
+article td { padding:10px 12px; border-top:1px solid rgba(48,54,61,0.55); color:var(--body); vertical-align:top; }
+article tr:first-child td { border-top:0; }
+article tbody tr:nth-child(even) td { background:rgba(255,255,255,0.025); }
+article td:first-child { color:var(--text); }
+.v { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11.5px; letter-spacing:0.05em;
+     font-weight:600; margin-left:5px; vertical-align:1px; white-space:nowrap; }
+.v-good { color:#0d1117; background:var(--accent); }
+.v-mid { color:var(--text); background:#2d333b; border:1px solid var(--line); }
+.v-bad { color:#fff; background:#b23b3b; }
+@media print {
+  html, body, .wrap, article, main { background:#fff !important; color:#111 !important; }
+  body { font-size:12.5pt; }
+  article p, article li, article td, article th, article blockquote { color:#111 !important; }
+  h1, article h2, article h3, article strong, article th { color:#000 !important; }
+  .eyebrow, a { color:#0a7a62 !important; }
+  header.top, footer { display:none; }
+  article code { background:#f3f3f3 !important; border-color:#ddd !important; color:#000 !important; }
+  .draft-note { background:#f7f7f7 !important; border-color:#ccc !important; color:#333 !important; }
+  article em { color:#444 !important; }
+  article table { border-color:#ccc !important; }
+  article td, article th { border-color:#ddd !important; }
+  .wrap img { border:1px solid #ddd; }
+  article table { background:#fff !important; border-color:#ccc !important; }
+  article th { color:#0a7a62 !important; background:#f3f3f3 !important; border-bottom-color:#ccc !important; }
+  article td { color:#111 !important; border-top-color:#e6e6e6 !important; }
+  article tbody tr:nth-child(even) td { background:#fafafa !important; }
+  .v-good { background:#0a7a62 !important; color:#fff !important; }
+  .v-mid { background:#eee !important; color:#333 !important; border-color:#ccc !important; }
+  .v-bad { background:#b23b3b !important; color:#fff !important; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Full tables and method", "description": "Every table behind the QuantAscent study of dividend cuts: three separate counts on four sets of dates, the cuts by size of dividend, the price a year later, the years 2013 to 2016, the score's settings, and how a cut was counted.", "url": "https://quantascent.github.io/how-often-do-the-highest-dividends-get-cut/appendix/", "isPartOf": "https://quantascent.github.io/how-often-do-the-highest-dividends-get-cut/", "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Brandon Wilson"}, "publisher": {"@type": "Organization", "name": "QuantAscent Technologies LLC", "url": "https://quantascent.io", "logo": "https://quantascent.github.io/assets/apple-touch-icon.png", "sameAs": ["https://www.linkedin.com/company/quantascent", "https://www.crunchbase.com/organization/quantascent", "https://www.youtube.com/@QuantAscent", "https://github.com/quantascent", "https://quantascent.substack.com"]}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><b>Quant</b>Ascent</a>
+<nav><a href="https://quantascent.io">Website</a><a href="https://docs.quantascent.io">Docs</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">QuantAscent &middot; Study data</p>
+<h1>Full tables and method</h1>
+<p class="meta">Published with <a href="/how-often-do-the-highest-dividends-get-cut/">How often do the highest dividends get cut within a year?</a> &middot; Brandon Wilson &middot; December 30, 2026</p>
+<article>
+<p>This page holds the full tables behind the article <a href="/how-often-do-the-highest-dividends-get-cut/">How often do the highest dividends get cut within a year?</a> No company is recommended here.</p>
+<p><strong>How to read the tables.</strong> Each number is how many of every 100 companies cut or stopped the dividend within a year of the date, unless the table says otherwise. "Main dates" are 36 dates, 90 days apart, from August 31, 2016 to April 16, 2025. The other columns are the same dates moved 7, 30 and 60 days earlier. A company is counted again on each date on which it was a steady payer.</p>
+<h2 id="1-three-counts">1. Three counts</h2>
+<p>The cuts were counted three times, with separate programs and slightly different lists of steady payers. Each cell is the lowest to the highest of the four sets of dates, and the last column is the average of all twelve values, three counts on four sets of dates. The article gives the averages.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>This study</th>
+<th>First check</th>
+<th>Second check</th>
+<th>Average of all twelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The highest dividends</td>
+<td>20.5 to 20.7</td>
+<td>21.9 to 22.2</td>
+<td>21.2 to 21.4</td>
+<td>21.3</td>
+</tr>
+<tr>
+<td>of these, lost money</td>
+<td>32.3 to 34.2</td>
+<td>32.7 to 35.2</td>
+<td>33.2 to 34.5</td>
+<td>33.8</td>
+</tr>
+<tr>
+<td>of these, lost money, last half</td>
+<td>22.8 to 24.5</td>
+<td>26.2 to 28.1</td>
+<td>23.7 to 25.6</td>
+<td>25.1</td>
+</tr>
+<tr>
+<td>of these, lost money, first half</td>
+<td>40.3 to 43.9</td>
+<td>39.3 to 42.9</td>
+<td>40.5 to 43.5</td>
+<td>42.2</td>
+</tr>
+<tr>
+<td>of these, made a profit</td>
+<td>17.8 to 18.2</td>
+<td>19.4 to 19.9</td>
+<td>18.7 to 19.1</td>
+<td>18.9</td>
+</tr>
+<tr>
+<td>of these, made a profit, last half</td>
+<td>14.0 to 14.9</td>
+<td>16.5 to 17.7</td>
+<td>15.3 to 16.6</td>
+<td>15.9</td>
+</tr>
+<tr>
+<td>of these, made a profit, first half</td>
+<td>21.2 to 22.0</td>
+<td>22.2 to 22.9</td>
+<td>21.8 to 22.6</td>
+<td>22.0</td>
+</tr>
+<tr>
+<td>of these, lower half by score</td>
+<td>23.6 to 24.3</td>
+<td>24.5 to 24.9</td>
+<td>24.5 to 25.0</td>
+<td>24.5</td>
+</tr>
+<tr>
+<td>of these, higher half by score</td>
+<td>17.0 to 17.4</td>
+<td>19.2 to 19.5</td>
+<td>17.7 to 18.0</td>
+<td>18.1</td>
+</tr>
+<tr>
+<td>The highest dividends without lending funds, mortgage companies, royalty trusts and shipping</td>
+<td>21.3 to 21.7</td>
+<td>23.0 to 23.5</td>
+<td>22.6 to 23.2</td>
+<td>22.6</td>
+</tr>
+<tr>
+<td>All steady payers</td>
+<td>5.7 to 5.9</td>
+<td>5.9 to 6.0</td>
+<td>5.9 to 6.0</td>
+<td>5.9</td>
+</tr>
+<tr>
+<td>All steady payers, lowest tenth by score</td>
+<td>18.1 to 18.5</td>
+<td>18.3 to 19.1</td>
+<td>18.5 to 18.9</td>
+<td>18.5</td>
+</tr>
+<tr>
+<td>All steady payers, highest tenth by score</td>
+<td>1.9 to 2.3</td>
+<td>2.2 to 2.5</td>
+<td>2.0 to 2.4</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>Price a year later, the ones that cut, %</td>
+<td>-23.4 to -26.8</td>
+<td>-20.9 to -24.8</td>
+<td>-21.7 to -25.4</td>
+<td>-24.2</td>
+</tr>
+<tr>
+<td>Price a year later, the others, %</td>
+<td>-0.1 to 0.7</td>
+<td>0.0 to 0.8</td>
+<td>-0.1 to 0.7</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>With dividends, the ones that cut, %</td>
+<td>-15.4 to -18.6</td>
+<td>-13.1 to -17.5</td>
+<td>-13.8 to -17.9</td>
+<td>-16.6</td>
+</tr>
+<tr>
+<td>With dividends, the others, %</td>
+<td>9.1 to 9.9</td>
+<td>9.0 to 10.1</td>
+<td>9.0 to 9.8</td>
+<td>9.5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-the-highest-dividends">2. The highest dividends</h2>
+<p>The tenth of the steady payers with the highest dividend yields on each date.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Main dates</th>
+<th>7 days earlier</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All of them</td>
+<td>20.7</td>
+<td>20.5</td>
+<td>20.5</td>
+<td>20.5</td>
+</tr>
+<tr>
+<td>Lost money</td>
+<td>34.0</td>
+<td>33.5</td>
+<td>32.3</td>
+<td>34.2</td>
+</tr>
+<tr>
+<td>Made a profit</td>
+<td>18.1</td>
+<td>18.0</td>
+<td>18.2</td>
+<td>17.8</td>
+</tr>
+<tr>
+<td>Lower half by score</td>
+<td>24.3</td>
+<td>24.0</td>
+<td>23.6</td>
+<td>24.0</td>
+</tr>
+<tr>
+<td>Higher half by score</td>
+<td>17.1</td>
+<td>17.0</td>
+<td>17.4</td>
+<td>17.0</td>
+</tr>
+<tr>
+<td>All of them, first half</td>
+<td>25.2</td>
+<td>24.9</td>
+<td>25.0</td>
+<td>25.3</td>
+</tr>
+<tr>
+<td>Lost money, first half</td>
+<td>43.9</td>
+<td>43.5</td>
+<td>40.3</td>
+<td>43.7</td>
+</tr>
+<tr>
+<td>Made a profit, first half</td>
+<td>21.5</td>
+<td>21.2</td>
+<td>22.0</td>
+<td>21.6</td>
+</tr>
+<tr>
+<td>Lower half by score, first half</td>
+<td>29.8</td>
+<td>29.2</td>
+<td>29.3</td>
+<td>29.8</td>
+</tr>
+<tr>
+<td>Higher half by score, first half</td>
+<td>20.6</td>
+<td>20.7</td>
+<td>20.8</td>
+<td>20.8</td>
+</tr>
+<tr>
+<td>All of them, last half</td>
+<td>16.2</td>
+<td>16.1</td>
+<td>16.0</td>
+<td>15.7</td>
+</tr>
+<tr>
+<td>Lost money, last half</td>
+<td>23.5</td>
+<td>22.8</td>
+<td>24.0</td>
+<td>24.5</td>
+</tr>
+<tr>
+<td>Made a profit, last half</td>
+<td>14.9</td>
+<td>14.9</td>
+<td>14.5</td>
+<td>14.0</td>
+</tr>
+<tr>
+<td>Lower half by score, last half</td>
+<td>18.9</td>
+<td>18.8</td>
+<td>18.0</td>
+<td>18.2</td>
+</tr>
+<tr>
+<td>Higher half by score, last half</td>
+<td>13.6</td>
+<td>13.4</td>
+<td>13.9</td>
+<td>13.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the main dates, the first half is the 18 dates from August 2016 to November 2020, and the last half is the 18 dates from February 2021 on. The article splits the dates by the calendar instead. For lost money against a profit, the average of all counts there is: up to 2020 it was 41.7 against 21.9, and from 2021 25.4 against 16.0.</p>
+<p>The number of times a company was counted:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Main dates</th>
+<th>7 days earlier</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All of them</td>
+<td>5,153</td>
+<td>5,160</td>
+<td>5,149</td>
+<td>5,168</td>
+</tr>
+<tr>
+<td>Lost money</td>
+<td>821</td>
+<td>824</td>
+<td>823</td>
+<td>848</td>
+</tr>
+<tr>
+<td>Made a profit</td>
+<td>4,332</td>
+<td>4,335</td>
+<td>4,323</td>
+<td>4,319</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="by-size-of-dividend">By size of dividend</h3>
+<p>All steady payers, grouped by their dividend yield on each date. The groups were chosen after the results were known. The first three number columns are the lowest to the highest of the four sets of dates in each count, and the fourth is the average of all twelve values. The other columns cover all the counts: three for the main years, and two for 2013 to 2016. "To 2020" and "From 2021" are the main years split by the date I looked.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dividend yield</th>
+<th>This study</th>
+<th>First check</th>
+<th>Second check</th>
+<th>Average</th>
+<th>To 2020</th>
+<th>From 2021</th>
+<th>Lost money</th>
+<th>2013 to 2016</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5 to 3%</td>
+<td>2.6 to 2.7</td>
+<td>2.6 to 2.8</td>
+<td>2.8 to 2.9</td>
+<td>2.7</td>
+<td>3.9 to 4.1</td>
+<td>1.2 to 1.4</td>
+<td>7.2 to 8.5</td>
+<td>2.1 to 2.2</td>
+</tr>
+<tr>
+<td>3 to 5%</td>
+<td>4.5 to 4.7</td>
+<td>4.5 to 4.6</td>
+<td>4.6 to 4.8</td>
+<td>4.6</td>
+<td>6.1 to 7.0</td>
+<td>2.8 to 3.2</td>
+<td>10.0 to 11.6</td>
+<td>3.7 to 4.3</td>
+</tr>
+<tr>
+<td>5 to 7%</td>
+<td>10.7 to 11.8</td>
+<td>10.6 to 11.7</td>
+<td>10.8 to 11.9</td>
+<td>11.2</td>
+<td>13.1 to 14.6</td>
+<td>8.3 to 9.7</td>
+<td>20.6 to 24.3</td>
+<td>10.3 to 12.9</td>
+</tr>
+<tr>
+<td>7 to 9%</td>
+<td>14.7 to 15.3</td>
+<td>14.7 to 15.6</td>
+<td>14.3 to 15.0</td>
+<td>14.9</td>
+<td>18.4 to 19.9</td>
+<td>10.0 to 11.9</td>
+<td>24.2 to 29.9</td>
+<td>11.3 to 14.3</td>
+</tr>
+<tr>
+<td>9 to 12%</td>
+<td>17.7 to 18.4</td>
+<td>18.0 to 19.2</td>
+<td>18.0 to 18.6</td>
+<td>18.4</td>
+<td>22.1 to 24.3</td>
+<td>11.8 to 14.6</td>
+<td>23.7 to 28.4</td>
+<td>13.5 to 17.8</td>
+</tr>
+<tr>
+<td>above 12%</td>
+<td>30.7 to 31.5</td>
+<td>32.0 to 33.2</td>
+<td>31.9 to 32.6</td>
+<td>31.9</td>
+<td>34.4 to 35.9</td>
+<td>26.2 to 31.0</td>
+<td>39.8 to 44.7</td>
+<td>26.2 to 29.2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-all-steady-payers">3. All steady payers</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Main dates</th>
+<th>7 days earlier</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All of them</td>
+<td>5.7</td>
+<td>5.7</td>
+<td>5.8</td>
+<td>5.9</td>
+</tr>
+<tr>
+<td>Lost money</td>
+<td>16.1</td>
+<td>15.8</td>
+<td>15.6</td>
+<td>16.3</td>
+</tr>
+<tr>
+<td>Made a profit</td>
+<td>4.9</td>
+<td>4.9</td>
+<td>5.0</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>Lower half by score</td>
+<td>8.9</td>
+<td>8.9</td>
+<td>9.0</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>Higher half by score</td>
+<td>2.5</td>
+<td>2.5</td>
+<td>2.7</td>
+<td>2.7</td>
+</tr>
+<tr>
+<td>Lowest tenth by score</td>
+<td>18.2</td>
+<td>18.1</td>
+<td>18.2</td>
+<td>18.5</td>
+</tr>
+<tr>
+<td>Highest tenth by score</td>
+<td>2.0</td>
+<td>1.9</td>
+<td>2.3</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>Made a profit, lowest tenth by score</td>
+<td>14.2</td>
+<td>14.2</td>
+<td>14.5</td>
+<td>14.3</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-the-price-a-year-later">4. The price a year later</h2>
+<p>The change of the typical stock (the median) among the highest dividends, from the date to a year later, or to its last price if it stopped trading.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Main dates</th>
+<th>7 days earlier</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cut the dividend, price only</td>
+<td>-26.8%</td>
+<td>-25.9%</td>
+<td>-24.3%</td>
+<td>-23.4%</td>
+</tr>
+<tr>
+<td>Kept paying, price only</td>
+<td>-0.1%</td>
+<td>+0.4%</td>
+<td>+0.7%</td>
+<td>+0.2%</td>
+</tr>
+<tr>
+<td>Cut the dividend, with dividends</td>
+<td>-18.1%</td>
+<td>-18.6%</td>
+<td>-17.3%</td>
+<td>-15.4%</td>
+</tr>
+<tr>
+<td>Kept paying, with dividends</td>
+<td>+9.1%</td>
+<td>+9.8%</td>
+<td>+9.9%</td>
+<td>+9.5%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-january-2013-to-june-2016">5. January 2013 to June 2016</h2>
+<p>These are 14 dates that nobody had looked at when the check for a loss was chosen. More of the companies that failed are missing from the data in these years.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Main dates</th>
+<th>7 days earlier</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All of them</td>
+<td>18.8</td>
+<td>18.7</td>
+<td>19.2</td>
+<td>18.6</td>
+</tr>
+<tr>
+<td>Lost money</td>
+<td>25.6</td>
+<td>24.2</td>
+<td>28.0</td>
+<td>24.7</td>
+</tr>
+<tr>
+<td>Made a profit</td>
+<td>17.9</td>
+<td>18.0</td>
+<td>18.3</td>
+<td>18.0</td>
+</tr>
+<tr>
+<td>Lower half by score</td>
+<td>20.8</td>
+<td>20.1</td>
+<td>21.1</td>
+<td>19.5</td>
+</tr>
+<tr>
+<td>Higher half by score</td>
+<td>16.8</td>
+<td>17.3</td>
+<td>17.4</td>
+<td>17.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second count for the same dates:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Main dates</th>
+<th>7 days earlier</th>
+<th>30 days earlier</th>
+<th>60 days earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All of them</td>
+<td>17.1</td>
+<td>17.1</td>
+<td>16.8</td>
+<td>16.6</td>
+</tr>
+<tr>
+<td>Lost money</td>
+<td>22.5</td>
+<td>21.0</td>
+<td>24.0</td>
+<td>22.9</td>
+</tr>
+<tr>
+<td>Made a profit</td>
+<td>16.4</td>
+<td>16.6</td>
+<td>16.0</td>
+<td>15.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the first half of these dates, the companies that had lost money cut less often than the others, in both counts.</p>
+<h2 id="6-the-score-and-its-settings-in-the-app">6. The score and its settings in the app</h2>
+<p>In the Static Builder, choose <strong>Multi-Factor: Percentile</strong>, with <strong>Stock Selection</strong> on <strong>Whole market</strong> and five criteria at 20% each:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What it measures</th>
+<th>Criterion</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cash left after expenses, compared with the dividend</td>
+<td>FCFYield above DividendYield</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Profit, compared with the dividend</td>
+<td>EarningsYield above DividendYield</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Debt, compared with the company's size</td>
+<td>DebtToMarketCap</td>
+<td>lower</td>
+</tr>
+<tr>
+<td>How the profit is growing</td>
+<td>NetIncomeGrowthRate</td>
+<td>higher</td>
+</tr>
+<tr>
+<td>How much the share price swings</td>
+<td>RealizedVol_60d</td>
+<td>lower</td>
+</tr>
+</tbody>
+</table></div>
+<p>The filters are Min Stock Price $5, Fresh Filings 135, and DividendYield of at least 0.5%.</p>
+<p>The settings were written down before any cut was counted by score.</p>
+<h2 id="7-the-method-in-detail">7. The method in detail</h2>
+<ol>
+<li><strong>Steady payers.</strong> One symbol per company, no closed-end funds, preferred stock or notes. The payments had to be complete for their schedule, with at most one fall of more than 10% in the last two years, and not already 20% lower than a year before. The last payment couldn't be late.</li>
+<li><strong>Reading the payments.</strong> On the day a stock trades without its dividend, the price adjusted for dividends changes against the plain price, and the size of the change is the payment. Prices are rounded to the cent, so companies with a yield below 0.5% are left out.</li>
+<li><strong>A lower payment</strong> counts as a cut when it is at least 20% below the usual payment and the payments due after it are also at least 20% short in total. A company that only changes the month or the number of its payments doesn't count.</li>
+<li><strong>A stopped dividend</strong> counts when no payment comes within 100 days for a monthly payer, 200 for a quarterly one, 300 for one that pays twice a year and 480 for one that pays once a year.</li>
+<li><strong>A failed company</strong> counts as a cut. A company that was bought doesn't, and it stays in the count.</li>
+<li><strong>Both currencies.</strong> For a company that reports in another currency, the payment had to be lower both in dollars and in that currency.</li>
+<li><strong>Not in the count.</strong> Companies whose payments are missing from the prices, most of which were later bought or closed, and most companies that change their dividend on purpose with their income, because they don't pay steadily. Some royalty trusts are still in it.</li>
+<li><strong>Also planned.</strong> I'd planned to check whether a company paid out more than it earned. That was no clear sign once losses were set apart.</li>
+</ol>
+<h2 id="8-corrections-and-checks">8. Corrections and checks</h2>
+<ul>
+<li>A first count had six faults, which an independent check found. They were fixed, everything was counted again twice with identical results, and the article uses only the corrected count.</li>
+<li>Another check held the counted cuts of quarterly payers against the companies' cash flow statements. On 118 cut days of 72 companies the statements show no fall. These cuts are still counted. Without them, eight numbers in the article would be different by one.</li>
+<li>Of 30 cuts known from the news and named before the count, 29 were found. The other one came soon after another cut by the same company, so the company wasn't a steady payer at the time.</li>
+<li>Of 30 cuts drawn at random from the corrected count, 25 agree with the payments, 3 are wrong and 2 are doubtful.</li>
+<li>For about 100 of the 3,000 or so counted cuts in each set of dates, the payments later came back at the old amount. Some were real stops, and some may be payments missing from the data. If none of them were cuts, the number for the highest dividends would be 19.9 to 20.1.</li>
+</ul>
+<hr />
+<p><em>This is a count of past dividends and prices, and it doesn't predict future ones. It isn't investment, financial, or tax advice.</em></p>
+</article>
+</div></main>
+<footer><div class="wrap">
+<p class="links"><a href="https://quantascent.io">quantascent.io</a><a href="https://docs.quantascent.io">Documentation</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a><a href="https://quantascent.substack.com">Substack</a><a href="https://www.linkedin.com/company/quantascent">LinkedIn</a><a href="https://github.com/quantascent">GitHub</a></p>
+<p>&copy; 2026 QuantAscent Technologies LLC. QuantAscent is portfolio management and strategy backtesting software for self-directed investors. It is a software company, not an investment adviser, and nothing here is investment, financial, or tax advice.</p>
+</div></footer>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), tags = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) tags.push([k, v]); });
+    if (!tags.length) {
+      var host = '';
+      try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+      if (!host || /(^|\.)quantascent\.(io|github\.io)$/.test(host) ||
+          !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 100) return;
+      tags = [['utm_source', host], ['utm_medium', 'referral']];
+    }
+    document.querySelectorAll('a[href^="https://quantascent.io"], a[href^="/"]').forEach(function (a) {
+      var u = new URL(a.href);
+      tags.forEach(function (t) { if (!u.searchParams.has(t[0])) u.searchParams.set(t[0], t[1]); });
+      a.href = u.toString();
+    });
+  } catch (e) {}
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2dee3647d02142dc9465d656bad56b8a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

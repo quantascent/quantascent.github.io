@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How often do the highest dividends get cut within a year?</title>
+<meta name="description" content="You can check two numbers before you buy: how high the dividend is, and whether the company lost money. About 1 in 5 of the highest dividends were cut or stopped within a year, and about 4 in 5 weren&#x27;t.">
+<link rel="canonical" href="https://quantascent.github.io/how-often-do-the-highest-dividends-get-cut/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuantAscent">
+<meta property="og:title" content="How often do the highest dividends get cut within a year?">
+<meta property="og:description" content="You can check two numbers before you buy: how high the dividend is, and whether the company lost money. About 1 in 5 of the highest dividends were cut or stopped within a year, and about 4 in 5 weren&#x27;t.">
+<meta property="og:url" content="https://quantascent.github.io/how-often-do-the-highest-dividends-get-cut/">
+<meta property="og:image" content="https://quantascent.github.io/assets/og-how-often-do-the-highest-dividends-get-cut.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How often do the highest dividends get cut within a year?">
+<meta name="twitter:description" content="You can check two numbers before you buy: how high the dividend is, and whether the company lost money. About 1 in 5 of the highest dividends were cut or stopped within a year, and about 4 in 5 weren&#x27;t.">
+<meta name="twitter:image" content="https://quantascent.github.io/assets/og-how-often-do-the-highest-dividends-get-cut.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --body:#c9d1d9;
+        --muted:#8b949e; --accent:#00d4aa; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--body); font-family:Inter, system-ui, -apple-system,
+       "Segoe UI", Roboto, sans-serif; font-size:18px; line-height:1.7; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:hover { color:#5ff0cf; }
+.wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+header.top { border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px;
+                   min-height:64px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+.brand { font-size:20px; font-weight:600; color:var(--accent); text-decoration:none; letter-spacing:-0.01em; }
+.brand b { color:#fff; font-weight:600; }
+nav { display:flex; flex-wrap:wrap; gap:4px 18px; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; }
+nav a:hover { color:var(--text); }
+main { padding:48px 0 32px; }
+.eyebrow { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+           font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; }
+h1 { color:#fff; font-size:38px; line-height:1.18; letter-spacing:-0.02em; margin:0 0 16px; font-weight:700; }
+.subtitle { color:var(--muted); font-size:20px; line-height:1.5; margin:0 0 22px; }
+.meta { color:var(--muted); font-size:15px; margin:0 0 34px; padding-bottom:26px; border-bottom:1px solid var(--line); }
+.meta a { color:var(--muted); }
+.meta a:hover { color:var(--accent); }
+article h2 { color:#fff; font-size:25px; line-height:1.3; margin:44px 0 12px; letter-spacing:-0.01em; }
+article p { margin:0 0 20px; }
+article ul, article ol { margin:0 0 22px; padding-left:24px; }
+article li { margin:0 0 8px; }
+article li p { margin:0; }
+article em { color:var(--muted); font-size:16px; }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:24px 26px; text-decoration:none; color:var(--body); margin:0 0 18px; }
+.card:hover { border-color:var(--accent); color:var(--body); }
+.card .eyebrow { margin-bottom:10px; }
+.card h2 { color:#fff; font-size:23px; line-height:1.3; margin:0 0 10px; }
+.card p { margin:0; color:var(--muted); font-size:17px; }
+.intro { font-size:19px; color:var(--body); margin:0 0 36px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; line-height:1.6; padding:28px 0 44px; }
+footer a { color:var(--muted); }
+footer .links { display:flex; flex-wrap:wrap; gap:6px 18px; }
+footer a:hover { color:var(--accent); }
+footer p { margin:0 0 10px; }
+@media (max-width:560px) {
+  body { font-size:17px; }
+  h1 { font-size:30px; }
+  .subtitle { font-size:18px; }
+  article h2 { font-size:22px; }
+  nav { gap:4px 14px; }
+}
+
+
+.wrap img { max-width: 100%; height: auto; display: block; margin: 1.4em auto; }
+article h3 { color:#fff; font-size:21px; margin:32px 0 10px; }
+article code { font-family:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+               font-size:0.92em; background:var(--panel); border:1px solid var(--line);
+               border-radius:5px; padding:1px 6px; color:var(--text); }
+article hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+article strong { color:#fff; }
+.katex { font-size:1.08em; }
+.katex-display { margin:14px 0 18px; overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+article li .katex-display { margin:10px 0 12px; }
+.draft-note { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent);
+              border-radius:8px; padding:14px 18px; color:var(--muted); font-size:16px; margin:0 0 30px; }
+.tbl { overflow-x:auto; margin:22px 0 26px; }
+article table { width:100%; border-collapse:separate; border-spacing:0; background:var(--panel);
+                border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15.5px;
+                font-variant-numeric:tabular-nums; line-height:1.4; }
+article th { text-align:left; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+             color:var(--accent); padding:12px 12px 10px; border-bottom:1px solid var(--line);
+             background:rgba(255,255,255,0.03); vertical-align:bottom; }
+article td { padding:10px 12px; border-top:1px solid rgba(48,54,61,0.55); color:var(--body); vertical-align:top; }
+article tr:first-child td { border-top:0; }
+article tbody tr:nth-child(even) td { background:rgba(255,255,255,0.025); }
+article td:first-child { color:var(--text); }
+.v { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11.5px; letter-spacing:0.05em;
+     font-weight:600; margin-left:5px; vertical-align:1px; white-space:nowrap; }
+.v-good { color:#0d1117; background:var(--accent); }
+.v-mid { color:var(--text); background:#2d333b; border:1px solid var(--line); }
+.v-bad { color:#fff; background:#b23b3b; }
+@media print {
+  html, body, .wrap, article, main { background:#fff !important; color:#111 !important; }
+  body { font-size:12.5pt; }
+  article p, article li, article td, article th, article blockquote { color:#111 !important; }
+  h1, article h2, article h3, article strong, article th { color:#000 !important; }
+  .eyebrow, a { color:#0a7a62 !important; }
+  header.top, footer { display:none; }
+  article code { background:#f3f3f3 !important; border-color:#ddd !important; color:#000 !important; }
+  .draft-note { background:#f7f7f7 !important; border-color:#ccc !important; color:#333 !important; }
+  article em { color:#444 !important; }
+  article table { border-color:#ccc !important; }
+  article td, article th { border-color:#ddd !important; }
+  .wrap img { border:1px solid #ddd; }
+  article table { background:#fff !important; border-color:#ccc !important; }
+  article th { color:#0a7a62 !important; background:#f3f3f3 !important; border-bottom-color:#ccc !important; }
+  article td { color:#111 !important; border-top-color:#e6e6e6 !important; }
+  article tbody tr:nth-child(even) td { background:#fafafa !important; }
+  .v-good { background:#0a7a62 !important; color:#fff !important; }
+  .v-mid { background:#eee !important; color:#333 !important; border-color:#ccc !important; }
+  .v-bad { background:#b23b3b !important; color:#fff !important; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How often do the highest dividends get cut within a year?", "description": "You can check two numbers before you buy: how high the dividend is, and whether the company lost money. About 1 in 5 of the highest dividends were cut or stopped within a year, and about 4 in 5 weren't.", "image": "https://quantascent.github.io/assets/og-how-often-do-the-highest-dividends-get-cut.png", "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Brandon Wilson"}, "publisher": {"@type": "Organization", "name": "QuantAscent Technologies LLC", "url": "https://quantascent.io", "logo": "https://quantascent.github.io/assets/apple-touch-icon.png", "sameAs": ["https://www.linkedin.com/company/quantascent", "https://www.crunchbase.com/organization/quantascent", "https://www.youtube.com/@QuantAscent", "https://github.com/quantascent", "https://quantascent.substack.com"]}, "mainEntityOfPage": "https://quantascent.github.io/how-often-do-the-highest-dividends-get-cut/", "url": "https://quantascent.github.io/how-often-do-the-highest-dividends-get-cut/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><b>Quant</b>Ascent</a>
+<nav><a href="https://quantascent.io">Website</a><a href="https://docs.quantascent.io">Docs</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">QuantAscent &middot; Article</p>
+<h1>How often do the highest dividends get cut within a year?</h1>
+<p class="subtitle">You can check two numbers before you buy: how high the dividend is, and whether the company lost money. About 1 in 5 of the highest dividends were cut or stopped within a year, and about 4 in 5 weren&#x27;t.</p>
+<p class="meta">Brandon Wilson &middot; December 30, 2026</p>
+<article>
+<h2 id="the-answer">The answer</h2>
+<p>About 4 in 5 of the companies with the highest dividends didn't cut them in the next year, and about 1 in 5 did. The higher the dividend, the more often it was cut: above 12%, it was about 1 in 3. Of all the companies that had been paying steadily, it was only about 6 in 100.</p>
+<p><img alt="Bar chart of how many of every 100 companies cut or stopped the dividend within a year: all steady payers 6, a dividend of 5 to 7% 11, 7 to 9% 15, 9 to 12% 18, above 12% 32, the highest tenth of dividends 21" src="/assets/dividend-cuts/2_higher_dividend.png" /></p>
+<p><em>Chart 1. How many of every 100 companies cut or stopped the dividend within a year, by the size of the dividend.</em></p>
+<p>The size of a dividend here is its yield, the dividends of the last 12 months divided by the share price. A yield of 10% is $10 per year for each $100 of stock. It goes up when the company pays more, and also when the share price falls.</p>
+<p>A steady payer is a company that has paid its dividend on schedule and hasn't lowered it much over the last two years. The highest dividends are the top tenth of the steady payers. Most of them paid more than about 7%, and the middle one paid a little over 10%.</p>
+<h2 id="results">Results</h2>
+<p>High dividends were cut more often than low ones, both before and after 2021. A cut usually came with a lower share price, while the typical high payer that kept paying was at about the same price a year later. Among the highest payers, the companies that had lost money made a cut more often than the ones with a profit. A score of five measures told all the steady payers apart well: of the tenth with the highest scores, only 2 in 100 cut the dividend.</p>
+<h3 id="1-the-higher-the-dividend-the-more-often-it-was-cut">1. The higher the dividend, the more often it was cut</h3>
+<p>Of the companies that paid 5 to 7%, 11 in 100 cut the dividend within a year. Above 12%, it was 32 in 100, almost three times as many.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dividend yield</th>
+<th>Cut within a year, of every 100 companies</th>
+<th>Dates from 2016 to 2020</th>
+<th>Dates from 2021 to 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below 3%</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3 to 5%</td>
+<td>5</td>
+<td>6</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5 to 7%</td>
+<td>11</td>
+<td>14</td>
+<td>9</td>
+</tr>
+<tr>
+<td>7 to 9%</td>
+<td>15</td>
+<td>19</td>
+<td>11</td>
+</tr>
+<tr>
+<td>9 to 12%</td>
+<td>18</td>
+<td>23</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Above 12%</td>
+<td>32</td>
+<td>35</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Close to 10% (9.5 to 10.5%)</td>
+<td>18</td>
+<td>23</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fewer dividends were cut in the later years, but the order stayed the same in both periods.</p>
+<p>I chose these groups after I'd seen the results. On older dates, from 2013 to 2016, the yields above 12% were again cut the most often, 28 times in 100. The groups from 5 to 9% were about the same as each other there, with 12 and 13.</p>
+<p>About a third of the highest payers were lending funds, mortgage companies, royalty trusts and shipping companies. Some of those pay out more or less as their income changes. When I left them out, 23 in 100 of the highest payers made a cut, so they aren't the reason for the result.</p>
+<h3 id="2-the-stocks-that-kept-paying-stayed-at-about-the-same-price-and-the-ones-that-cut-fell">2. The stocks that kept paying stayed at about the same price, and the ones that cut fell</h3>
+<p><img alt="Histogram of the price change a year later: most stocks that cut the dividend are below zero, with the middle one near minus 24%, and the ones that kept paying are centered near zero" src="/assets/dividend-cuts/price_a_year_later.png" /></p>
+<p><em>Chart 2. The highest dividends: the price change from the day I looked to a year later. The dashed lines are the middle stock of each group.</em></p>
+<p>A year after I looked, the typical high payer that kept paying was at about the same price, and up about 10% with its dividends. The typical one that cut its dividend had lost 24% of its price. With the dividends it had still paid, the loss was about 17%.</p>
+<p>On $10,000, a fall of 24% is $2,400, more than two years of a 10% dividend. Part of that fall can come before the cut.</p>
+<p>The results vary a lot. Of the stocks that cut the dividend, 71 in 100 were lower a year later, and the others were at the same price or higher.</p>
+<h3 id="3-companies-that-had-lost-money-cut-more-often">3. Companies that had lost money cut more often</h3>
+<p><img alt="Bar chart of cuts in every 100 of the highest dividends in three periods. Lost money: 24, 42 and 25. Made a profit: 17, 22 and 16" src="/assets/dividend-cuts/3_lost_money_or_profit.png" /></p>
+<p><em>Chart 3. The highest dividends, by whether the company had lost money over the last year. The years are the dates I looked at, and the cuts came in the year after each date.</em></p>
+<p>Of the highest payers that had lost money over the last year, 34 in 100 cut the dividend. Of the ones that had made a profit, it was 19 in 100.</p>
+<p>How much it matters depends on the years. On the dates from 2016 to 2020, it was 42 against 22 in 100, and from 2021 to 2025, it was 25 against 16.</p>
+<p>A profit doesn't mean the dividend will stay. Most of the highest payers had made one, so about three of every four cuts came from companies with a profit, even though they cut less often.</p>
+<p>I chose this check after I'd seen the results, so I tested it on dates I hadn't looked at, from January 2013 to June 2016. The companies that had lost money cut more often there too, 24 against 17 in 100. That was less clear, though, because in the first half of those dates they cut less often than the others.</p>
+<h3 id="4-a-score-of-five-measures-found-the-cuts-among-all-steady-payers">4. A score of five measures found the cuts among all steady payers</h3>
+<p>I also scored every steady payer on five things at once: whether cash covers the dividend, whether profit covers it, how much debt the company has, how its profit is growing, and how much its share price swings.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Of every 100 companies</th>
+<th>Cut within a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The tenth with the highest scores</td>
+<td>2</td>
+</tr>
+<tr>
+<td>All steady payers</td>
+<td>6</td>
+</tr>
+<tr>
+<td>The tenth with the lowest scores</td>
+<td>19</td>
+</tr>
+</tbody>
+</table></div>
+<p>The score shows something that a look at the profit doesn't. Among only the companies that had made a profit, 15 in 100 of the lowest-scoring tenth made a cut, against 5 in 100 of all of them.</p>
+<p>A very high dividend by itself found at least as many cuts as a low score did, 21 in 100. The score is useful for all the other payers, where the dividend itself doesn't stand out.</p>
+<p>Among the highest dividends, the score helped less. In the half with the lower scores, 24 in 100 made a cut, and in the half with the higher scores, 18. On the older dates, from 2013 to 2016, the difference was smaller: about 20 against 16 in 100.</p>
+<h2 id="how-to-find-these-companies">How to find these companies</h2>
+<p>The <strong>Company Screener</strong> in <a href="https://quantascent.io">QuantAscent</a>, the software I created, shows the dividend yield and the profit for more than 4,700 US-listed companies at once.</p>
+<ol>
+<li>In the sidebar, under <strong>Company Research</strong>, click <strong>Company Screener</strong>.</li>
+<li>In <strong>Filters</strong>, find <strong>Market cap</strong>, type 0.3 in <strong>from</strong> ($300 million) and press Enter, because the smallest companies' yields are often wrong or come from preferred stock.</li>
+<li>Find <strong>Dividend yield</strong>, type 7 in <strong>from</strong> and press Enter. That's about where the highest dividends in my study started. Type 12 instead to see only the very highest.</li>
+<li>In <strong>Find a measure</strong>, type <strong>profit</strong>. In the row called <strong>Profit</strong>, type 0 in <strong>to</strong> and press Enter. The table now has the companies with a high dividend yield that lost money over the last year.</li>
+<li>To see the ones that made a profit, clear that box, type 0 in <strong>from</strong> and press Enter.</li>
+<li>Click the <strong>Dividends</strong> tab to see each company's dividend figures. Double-click a company to open it in Company Analysis.</li>
+</ol>
+<p><img alt="Three filters of the Company Screener: market cap from $300 million, dividend yield from 7%, which leaves 219 companies, and profit up to $0, which leaves 47 of them" src="/assets/dividend-cuts/4_screener.png" /></p>
+<p>The screener's list isn't exactly mine. It leaves out the smallest companies, and it has some that haven't paid steadily, so the share that gets cut can be different.</p>
+<p>You can also build the score in the <strong>Static Builder</strong>, with the five measures at 20% each. The appendix has the settings.</p>
+<h2 id="how-i-tested-it">How I tested it</h2>
+<p>I looked at 36 dates, 90 days apart, from August 2016 to spring 2025. On each one, I took the US-listed stocks above $5 per share with a recent financial statement, a dividend yield of at least 0.5% and a steady dividend. That was about 1,470 companies, and about 147 of them were in the tenth with the highest yields. The yield, the profit and the score use only what had been published by each date.</p>
+<p>A cut is a payment at least 20% below the usual one, with the payments after it also at least 20% short in total, or no payment when one was due. A company that failed counts as a cut, and special dividends don't count either way.</p>
+<p>I did this on four sets of dates, the same ones moved 7, 30 and 60 days earlier. Two separate checks counted the cuts again with their own programs. The numbers here are the averages of all of them.</p>
+<p>I started with a different question, whether the score finds the cuts among all steady payers. Then I saw that the highest dividends were cut as often as the lowest-scoring ones, so I made them the main question. The check for a loss and the groups by size of dividend came last, after I'd seen those results. The full method and every table are in <a href="/how-often-do-the-highest-dividends-get-cut/appendix/">the appendix</a>.</p>
+<h2 id="limits">Limits</h2>
+<p>This is a count of past dividends, and the next years can be different. Some companies that failed or were bought are missing from the data, so some cuts are missing too, and more of them before 2016. The four sets of dates cover nearly the same years, so they aren't four separate tests.</p>
+<p>I read each payment from the difference between a stock's plain price and its price adjusted for dividends, and that isn't perfect. Of 30 cuts I drew at random and checked by hand, 25 were right, 3 were wrong and 2 were doubtful. The yield includes one-time dividends, so some companies are among the highest payers only because of one.</p>
+<hr />
+<p><em>This is a count of past dividends and prices, and it doesn't predict future ones. It isn't investment, financial, or tax advice.</em></p>
+</article>
+</div></main>
+<footer><div class="wrap">
+<p class="links"><a href="https://quantascent.io">quantascent.io</a><a href="https://docs.quantascent.io">Documentation</a><a href="https://www.youtube.com/@QuantAscent">YouTube</a><a href="https://quantascent.substack.com">Substack</a><a href="https://www.linkedin.com/company/quantascent">LinkedIn</a><a href="https://github.com/quantascent">GitHub</a></p>
+<p>&copy; 2026 QuantAscent Technologies LLC. QuantAscent is portfolio management and strategy backtesting software for self-directed investors. It is a software company, not an investment adviser, and nothing here is investment, financial, or tax advice.</p>
+</div></footer>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), tags = [];
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) tags.push([k, v]); });
+    if (!tags.length) {
+      var host = '';
+      try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+      if (!host || /(^|\.)quantascent\.(io|github\.io)$/.test(host) ||
+          !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 100) return;
+      tags = [['utm_source', host], ['utm_medium', 'referral']];
+    }
+    document.querySelectorAll('a[href^="https://quantascent.io"], a[href^="/"]').forEach(function (a) {
+      var u = new URL(a.href);
+      tags.forEach(function (t) { if (!u.searchParams.has(t[0])) u.searchParams.set(t[0], t[1]); });
+      a.href = u.toString();
+    });
+  } catch (e) {}
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2dee3647d02142dc9465d656bad56b8a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
